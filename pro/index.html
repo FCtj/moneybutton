@@ -2,441 +2,804 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>돈버튼 MONEY BUTTON · 돈 버는 이야기를 만드는 영상 제작팀</title>
-<meta name="description" content="직장인 부업부터 온라인 창업, 사업, 투자까지. 자신만의 방법으로 수익을 만들어가는 사람들의 실제 경험과 노하우를 롱폼 인터뷰로 제작합니다.">
-<meta property="og:title" content="돈버튼 MONEY BUTTON">
-<meta property="og:description" content="당신의 새로운 수익을 위한 첫 번째 버튼, 돈버튼">
-<meta name="theme-color" content="#0B0B0C">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230B0B0C'/%3E%3Ccircle cx='20' cy='20' r='11' fill='none' stroke='%23C9A45C' stroke-width='2.4'/%3E%3Ccircle cx='20' cy='20' r='5.5' fill='%23C9A45C'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>돈버튼 MONEY BUTTON · 롱폼 인터뷰 제작</title>
+<meta name="description" content="직장인 부업부터 온라인 창업, 사업, 투자까지. 돈버튼은 자신만의 방법으로 수익을 만든 사람들의 이야기를 롱폼 인터뷰로 제작합니다.">
+<meta name="theme-color" content="#050706">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
-  --bg:#0B0B0C;--bg2:#121214;--bg3:#18181B;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);
-  --paper:#F3F1EC;--paper2:#E9E6DF;--ink:#111112;--sub:#5F5B54;
-  --text:#ECEAE5;--muted:#9C978E;--gold:#C9A45C;--gold2:#E2C384;--red:#E5484D;
-  --serif:'Noto Serif KR',serif;
+  --bg:#050706;--bg2:#070D0B;--em:#0A3328;--em2:#0F4A39;--em3:#16614B;
+  --tx:#F2F3EF;--mu:rgba(242,243,239,.62);--mu2:rgba(242,243,239,.4);--ln:rgba(242,243,239,.11);
+  --gd:#D9B465;--gd2:rgba(217,180,101,.42);
+  --gold:linear-gradient(100deg,#8A6324 0%,#E4C171 26%,#FFF3CF 43%,#D6A84D 58%,#9B7230 78%,#E9CB80 100%);
+  --g:clamp(22px,5.2vw,72px);--max:1320px;--ease:cubic-bezier(.2,.75,.1,1);
+  --mi:'Michroma','Pretendard Variable',Pretendard,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{overflow-x:clip}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all;letter-spacing:-.01em}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:16px;line-height:1.7;letter-spacing:-.012em;word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 a{color:inherit;text-decoration:none}
 img,svg{display:block;max-width:100%}
-.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
-.label{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-.label.d{color:var(--sub)}
-.h2{font-size:clamp(32px,4vw,52px);font-weight:800;line-height:1.2;letter-spacing:-.035em}
-.lead{font-size:18px;color:var(--muted);max-width:620px}
-.btn{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 26px;font-family:inherit;font-weight:700;font-size:15px;border-radius:2px;cursor:pointer;transition:background .2s,color .2s,border-color .2s;border:1px solid transparent}
-.btn .ar{width:18px;height:10px;flex:none}
-.btn-gold{background:var(--gold);color:#111}.btn-gold:hover{background:var(--gold2)}
-.btn-line{border-color:var(--line2);color:var(--text)}.btn-line:hover{border-color:var(--gold);color:var(--gold2)}
-.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:#2a2a2c}
+button{font:inherit;color:inherit}
+::selection{background:#D9B465;color:#0A0A0A}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--g)}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.gt{background:var(--gold);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s linear infinite}
+@keyframes sheen{to{background-position:-220% 0}}
+.ic{fill:none;stroke:url(#gI);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+section{position:relative;scroll-margin-top:72px}
+
+/* eyebrow + headings */
+.eb{display:inline-flex;align-items:center;gap:16px;font:400 10.5px/1 var(--mi);letter-spacing:.3em;text-transform:uppercase;color:var(--gd);white-space:nowrap}
+.eb .n{color:var(--tx)}
+.eb i{display:block;width:44px;height:1px;background:linear-gradient(90deg,var(--gd),rgba(217,180,101,0))}
+.h2{font-size:clamp(34px,4.7vw,64px);font-weight:700;line-height:1.16;letter-spacing:-.045em;margin-top:28px}
+.lead{font-size:clamp(15.5px,1.25vw,18px);color:var(--mu);line-height:1.85;max-width:31em}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;height:58px;padding:0 30px;font-size:15px;font-weight:600;letter-spacing:-.01em;position:relative;overflow:hidden;cursor:pointer;border:0;transition:color .4s,background-position .9s var(--ease),border-color .4s,background-color .4s;white-space:nowrap}
+.btn .ar{width:20px;height:10px;transition:transform .5s var(--ease)}
+.btn:hover .ar{transform:translateX(5px)}
+.btn-gold{background:var(--gold);background-size:220% 100%;color:#120E07}
+.btn-gold:hover{background-position:100% 0}
+.btn-line{border:1px solid var(--gd2);background:rgba(5,7,6,.2)}
+.btn-line:hover{border-color:var(--gd);background:rgba(217,180,101,.07)}
+.btn:focus-visible,.tab:focus-visible,a:focus-visible{outline:1px solid var(--gd);outline-offset:4px}
+
+/* corner brackets utility */
+.cb{position:relative}
+.cb::before{content:"";position:absolute;inset:-6px;pointer-events:none;
+  background:
+   linear-gradient(var(--gd),var(--gd)) 0 0/10px 1px no-repeat,linear-gradient(var(--gd),var(--gd)) 0 0/1px 10px no-repeat,
+   linear-gradient(var(--gd),var(--gd)) 100% 0/10px 1px no-repeat,linear-gradient(var(--gd),var(--gd)) 100% 0/1px 10px no-repeat,
+   linear-gradient(var(--gd),var(--gd)) 0 100%/10px 1px no-repeat,linear-gradient(var(--gd),var(--gd)) 0 100%/1px 10px no-repeat,
+   linear-gradient(var(--gd),var(--gd)) 100% 100%/10px 1px no-repeat,linear-gradient(var(--gd),var(--gd)) 100% 100%/1px 10px no-repeat;opacity:.75}
 
 /* header */
-.hd{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-.hd.solid{background:rgba(11,11,12,.86);backdrop-filter:blur(12px);border-color:var(--line)}
-.hd .wrap{display:flex;align-items:center;height:76px;gap:40px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand svg{width:30px;height:30px}
-.brand b{font-size:19px;font-weight:800;letter-spacing:-.02em}
-.brand small{font-size:10.5px;letter-spacing:.24em;color:var(--muted);font-weight:600;margin-left:2px}
-.hd nav{display:flex;gap:32px;margin-left:auto}
-.hd nav a{font-size:14px;color:var(--muted);font-weight:600;transition:color .2s}
-.hd nav a:hover{color:var(--text)}
-.hd .btn{height:42px;padding:0 18px;font-size:13.5px}
-.mt{display:none;margin-left:auto;background:none;border:1px solid var(--line2);width:44px;height:44px;color:var(--text);cursor:pointer}
-.mt i{display:block;width:18px;height:1.5px;background:currentColor;margin:5px auto}
+.hd{position:fixed;inset:0 0 auto;z-index:60;border-bottom:1px solid transparent;transition:background .5s,border-color .5s,backdrop-filter .5s}
+.hd.solid{background:rgba(5,7,6,.8);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-color:var(--ln)}
+.hd .wrap{display:flex;align-items:center;height:84px;gap:44px}
+.brand{display:flex;align-items:center;gap:13px;flex:none}
+.brand svg{width:38px;height:38px}
+.brand b{font-size:19px;font-weight:800;letter-spacing:-.04em}
+.brand small{font:400 8.5px/1 var(--mi);letter-spacing:.32em;color:var(--mu);margin-left:2px}
+.nav{display:flex;gap:36px;margin-left:auto}
+.nav a{display:flex;align-items:baseline;gap:9px;font-size:14px;font-weight:500;color:var(--mu);transition:color .3s}
+.nav a span{font:400 9px/1 var(--mi);color:var(--gd);letter-spacing:.08em}
+.nav a:hover{color:var(--tx)}
+.hd .btn{height:44px;padding:0 22px;font-size:13.5px}
+.mt{display:none;margin-left:auto;width:48px;height:48px;border:1px solid var(--gd2);background:none;cursor:pointer;position:relative}
+.mt i{position:absolute;left:14px;right:14px;height:1px;background:var(--tx);transition:transform .45s var(--ease)}
+.mt i:nth-child(1){top:19px}.mt i:nth-child(2){top:27px}
+.hd.open .mt i:nth-child(1){transform:translateY(4px) rotate(45deg)}
+.hd.open .mt i:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:55;background:#040605;display:flex;flex-direction:column;justify-content:center;padding:104px var(--g) 40px;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+body.mopen .menu{opacity:1;visibility:visible}
+body.mopen .hd{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:transparent}
+.menu a.mi{display:grid;grid-template-columns:44px 1fr;align-items:baseline;font-size:30px;font-weight:700;letter-spacing:-.04em;padding:16px 0;border-bottom:1px solid var(--ln)}
+.menu a.mi span{font:400 10px/1 var(--mi);color:var(--gd);letter-spacing:.1em}
+.menu .btn{margin-top:36px;width:100%}
 
 /* hero */
-.hero{position:relative;padding:150px 0 100px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 500px at 85% 30%,rgba(201,164,92,.10),transparent 60%);pointer-events:none}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
-.hero h1{font-size:clamp(40px,5.2vw,72px);font-weight:800;line-height:1.14;letter-spacing:-.045em;margin:22px 0 28px}
-.hero h1 em{font-style:normal;color:var(--gold)}
-.hero .lead{font-size:17.5px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
-.facts{display:flex;gap:36px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
-.facts div{display:flex;flex-direction:column;gap:4px}
-.facts b{font-size:15px;font-weight:700}
-.facts span{font-size:12.5px;color:var(--muted)}
-
-.vf{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
-.vf img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05)}
-.vf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 30%,transparent 70%,rgba(0,0,0,.55))}
-.vf .grid{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,transparent calc(33.33% - .5px),rgba(255,255,255,.14) calc(33.33% - .5px),rgba(255,255,255,.14) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.14) calc(66.66% - .5px),rgba(255,255,255,.14) calc(66.66% + .5px),transparent calc(66.66% + .5px)),linear-gradient(180deg,transparent calc(33.33% - .5px),rgba(255,255,255,.14) calc(33.33% - .5px),rgba(255,255,255,.14) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.14) calc(66.66% - .5px),rgba(255,255,255,.14) calc(66.66% + .5px),transparent calc(66.66% + .5px))}
-.vf .c{position:absolute;z-index:3;width:28px;height:28px;border-color:#fff;border-style:solid;opacity:.9}
-.vf .c1{left:16px;top:16px;border-width:2px 0 0 2px}.vf .c2{right:16px;top:16px;border-width:2px 2px 0 0}
-.vf .c3{left:16px;bottom:16px;border-width:0 0 2px 2px}.vf .c4{right:16px;bottom:16px;border-width:0 2px 2px 0}
-.vf .osd{position:absolute;z-index:3;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;color:#fff}
-.vf .rec{left:56px;top:26px;display:flex;align-items:center;gap:8px}
-.vf .rec i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:blink 1.2s steps(2,start) infinite}
+.hero{min-height:100svh;display:flex;align-items:center;padding:140px 0 168px;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-1;background:radial-gradient(900px 700px at 72% 46%,rgba(15,74,57,.55),rgba(10,51,40,.12) 45%,transparent 70%)}
+.hero-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,rgba(5,7,6,0),var(--bg))}
+.hero-bg svg{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse at 60% 50%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 60% 50%,#000 20%,transparent 75%)}
+.hero-bg path{fill:none;stroke:rgba(217,180,101,.07);stroke-width:1}
+.frame{position:absolute;top:100px;bottom:28px;left:var(--g);right:var(--g);pointer-events:none}
+.frame i{position:absolute;width:20px;height:20px;border:0 solid rgba(217,180,101,.45)}
+.frame i:nth-child(1){top:0;left:0;border-width:1px 0 0 1px}.frame i:nth-child(2){top:0;right:0;border-width:1px 1px 0 0}
+.frame i:nth-child(3){bottom:0;left:0;border-width:0 0 1px 1px}.frame i:nth-child(4){bottom:0;right:0;border-width:0 1px 1px 0}
+.frame .vt{position:absolute;top:50%;right:-6px;transform:translate(50%,-50%) rotate(90deg);font:400 9px/1 var(--mi);letter-spacing:.42em;color:var(--mu2);white-space:nowrap}
+.hero .wrap{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:32px;width:100%}
+.hero h1{font-size:clamp(46px,6.3vw,96px);line-height:1.06;font-weight:800;letter-spacing:-.055em;margin:34px 0 34px}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .l>span{display:inline-block;transform:translateY(105%);transition:transform 1.3s var(--ease)}
+.ready .hero h1 .l>span{transform:none}
+.hero h1 .l:nth-child(2)>span{transition-delay:.12s}.hero h1 .l:nth-child(3)>span{transition-delay:.24s}
+.hero .lead{max-width:29em}
+.cta{display:flex;gap:12px;margin-top:46px;flex-wrap:wrap}
+.hfade{opacity:0;transform:translateY(16px);transition:opacity 1.2s .5s,transform 1.2s .5s var(--ease)}
+.ready .hfade{opacity:1;transform:none}
+.medal-wrap{position:relative;width:min(100%,620px);aspect-ratio:1;justify-self:end;perspective:1400px}
+.medal{position:relative;width:100%;height:100%;transition:transform .9s var(--ease);opacity:0;scale:.94;transform-style:preserve-3d}
+.ready .medal{opacity:1;scale:1;transition:transform .9s var(--ease),opacity 1.8s .2s,scale 2.2s .2s var(--ease)}
+.medal .ly{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.medal .rot{will-change:transform}
+.medal .gl{fill:none;stroke:url(#gM);stroke-width:.9}
+.medal .hl{fill:none;stroke:rgba(217,180,101,.38);stroke-width:.7}
+.medal .tk{fill:none;stroke:url(#gM);stroke-width:1.1}
+.medal .bn{font:400 10.5px var(--mi);fill:#E7CB86;letter-spacing:.05em}
+.medal .ring-t{font:400 10.5px var(--mi);fill:rgba(242,243,239,.7);letter-spacing:.32em}
+#band path{fill:none;stroke:url(#gM);stroke-width:.55;opacity:.75}
+#rosette path{fill:none;stroke:url(#gM);stroke-width:.55;opacity:.8}
+#sun path{stroke:rgba(255,255,255,.075);stroke-width:.8}
+.medal .btnface{cursor:pointer;transform-origin:300px 300px;transform-box:view-box;transition:transform .35s var(--ease);outline:none}
+.medal .btnface:active,.medal .btnface.press{transform:scale(.965)}
+.medal .ripple{fill:none;stroke:#E7CB86;stroke-width:1.2;opacity:0;transform-origin:300px 300px;transform-box:view-box}
+.medal .ripple.go{animation:rip 1.6s var(--ease)}
+@keyframes rip{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.45)}}
+.medal .sweep{animation:sweep 7s 2.5s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-420px)}38%,100%{transform:translateX(420px)}}
+.press-cue{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;font:400 9.5px/1 var(--mi);letter-spacing:.34em;color:var(--mu2);white-space:nowrap}
+.press-cue i{width:28px;height:1px;background:var(--gd2)}
+.hbar{position:absolute;left:0;right:0;bottom:56px}
+.hbar .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+.scroll{display:flex;align-items:center;gap:14px;font:400 9.5px/1 var(--mi);letter-spacing:.34em;color:var(--mu2)}
+.scroll i{position:relative;width:1px;height:46px;background:var(--ln);overflow:hidden}
+.scroll i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--gd);animation:drip 2.4s var(--ease) infinite}
+@keyframes drip{to{top:110%}}
+.specs{display:flex;gap:0}
+.specs>div{display:flex;align-items:center;gap:16px;padding:0 34px;border-left:1px solid var(--ln)}
+.specs>div:first-child{border-left:0;padding-left:0}
+.specs svg{width:30px;height:30px;flex:none}
+.specs b{display:block;font-size:14.5px;font-weight:600;line-height:1.35;letter-spacing:-.02em}
+.specs small{display:block;font:400 8.5px/1.2 var(--mi);letter-spacing:.24em;color:var(--gd);margin-top:6px}
+.rec{display:flex;align-items:center;gap:12px;font:400 10px/1 var(--mi);letter-spacing:.18em;color:var(--mu)}
+.rec i{width:7px;height:7px;border-radius:50%;background:#E5484D;box-shadow:0 0 12px #E5484D;animation:blink 1.4s steps(2,start) infinite}
 @keyframes blink{to{visibility:hidden}}
-.vf .tc{right:56px;top:26px}
-.vf .bt{left:56px;bottom:26px;opacity:.85}
-.vf .br{right:56px;bottom:26px;opacity:.85}
-.vf .cross{position:absolute;z-index:3;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%)}
-.vf .cross::before,.vf .cross::after{content:"";position:absolute;background:rgba(255,255,255,.7)}
-.vf .cross::before{left:50%;top:0;bottom:0;width:1px}.vf .cross::after{top:50%;left:0;right:0;height:1px}
-.vf-cap{display:flex;justify-content:space-between;gap:20px;margin-top:16px;font-size:13px;color:var(--muted)}
-.vf-cap b{color:var(--text);font-weight:600}
-.vf-wrap a:hover .vf img{filter:none}
 
-/* category strip */
-.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-.strip div{padding:30px 0 30px 28px;border-left:1px solid var(--line);display:flex;align-items:baseline;gap:14px}
-.strip div:first-child{border-left:0;padding-left:0}
-.strip span{font:600 12px ui-monospace,Menlo,monospace;color:var(--gold)}
-.strip b{font-size:19px;font-weight:700}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.2s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.1s}.js .rv.d2{transition-delay:.2s}.js .rv.d3{transition-delay:.3s}
 
-section{padding:130px 0}
-.light{background:var(--paper);color:var(--ink)}
-.light .lead{color:var(--sub)}
-.shead{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:64px}
-.shead .label{margin-bottom:18px;display:block}
+/* manifesto */
+.mf{padding:clamp(110px,13vw,190px) 0 clamp(110px,13vw,170px)}
+.mf .big{font-size:clamp(31px,5.1vw,74px);font-weight:700;letter-spacing:-.05em;line-height:1.3;margin-top:52px;max-width:14.5em}
+.mf .w{color:rgba(242,243,239,.13);transition:color .6s}
+.mf .w.on{color:var(--tx)}
+.mf .w.g.on{background:var(--gold);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.mf .sub{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:clamp(64px,8vw,110px);padding-top:40px;border-top:1px solid var(--ln)}
+.mf .sub p{color:var(--mu);font-size:clamp(15.5px,1.2vw,17px);line-height:1.9;max-width:32em}
+.sig{display:flex;align-items:center;gap:16px;font:400 10px/1 var(--mi);letter-spacing:.3em;color:var(--mu2);align-self:end;justify-self:end}
+.sig svg{width:44px;height:44px}
 
-/* about */
-.about .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:start}
-.about .quote{color:var(--ink);font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.4vw,46px);line-height:1.45;letter-spacing:-.03em}
-.about .quote span{color:#9B7B3A}
-.about p{font-size:17.5px;color:var(--sub);margin-top:22px}
-.about .rule{width:48px;height:2px;background:var(--ink);margin:36px 0 0}
-.about ul{list-style:none;border-top:1px solid #D6D2C9}
-.about li{display:grid;grid-template-columns:54px 1fr;padding:22px 0;border-bottom:1px solid #D6D2C9}
-.about li span{font:600 13px ui-monospace,Menlo,monospace;color:#9B7B3A;padding-top:4px}
-.about li b{font-size:20px;font-weight:700;display:block}
-.about li p{font-size:15px;margin-top:4px}
+/* fields */
+.fields{padding:0 0 clamp(110px,13vw,180px)}
+.fhead{display:grid;grid-template-columns:1.1fr .9fr;align-items:end;gap:48px}
+.fhead .lead{justify-self:end}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:1px solid var(--ln)}
+.fd{position:relative;padding:34px 32px 46px;border-right:1px solid var(--ln)}
+.fd:first-child{padding-left:0}.fd:last-child{border-right:0;padding-right:0}
+.fd::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--gold);transition:width .9s var(--ease)}
+.fd:hover::before{width:100%}
+.idx{display:flex;align-items:center;gap:14px;font:400 10.5px/1 var(--mi);letter-spacing:.22em;color:var(--gd)}
+.idx::after{content:"";flex:1;height:1px;background:var(--ln)}
+.tile{width:80px;height:80px;display:grid;place-items:center;background:radial-gradient(circle at 30% 22%,rgba(22,97,75,.6),rgba(10,51,40,.18) 70%);border:1px solid rgba(217,180,101,.2)}
+.tile svg{width:46px;height:46px;transition:transform .8s var(--ease)}
+.fd:hover .tile svg{transform:scale(1.08)}
+.fd .tile{margin:38px 0 32px}
+.fd h3{font-size:clamp(21px,1.8vw,25px);font-weight:700;letter-spacing:-.035em;line-height:1.3}
+.fd p{color:var(--mu);font-size:15px;margin-top:10px;line-height:1.7}
+.fd .en{display:block;font:400 9px/1 var(--mi);letter-spacing:.26em;color:var(--mu2);margin-top:20px}
+
+/* marquee */
+.mq{border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:clamp(26px,3vw,40px) 0;overflow:hidden;background:var(--bg2)}
+.mq .tr{display:flex;align-items:center;width:max-content;animation:mq 60s linear infinite}
+.mq span{font:400 clamp(40px,6.4vw,96px)/1 var(--mi);letter-spacing:-.01em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(217,180,101,.55);padding:0 .45em}
+.mq span.fill{-webkit-text-stroke:0;background:var(--gold);background-size:220% 100%;-webkit-background-clip:text;background-clip:text}
+.mq svg{width:clamp(30px,3.4vw,50px);height:clamp(30px,3.4vw,50px);flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
 
 /* works */
-.works{background:var(--bg)}
-.wgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:28px}
-.w{grid-column:span 4;display:block}
-.w.big{grid-column:span 6}
-.w .th{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
-.w .th img{width:100%;height:100%;object-fit:cover;filter:grayscale(.55) contrast(1.05);transition:filter .4s,transform .6s}
-.w:hover .th img{filter:none;transform:scale(1.03)}
-.w .dur{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.78);font:600 12px ui-monospace,Menlo,monospace;padding:4px 8px;letter-spacing:.04em}
-.w .lf{position:absolute;left:12px;top:12px;background:var(--gold);color:#111;font-size:11px;font-weight:800;letter-spacing:.14em;padding:5px 9px}
-.w .meta{display:grid;grid-template-columns:52px 1fr;gap:6px;padding-top:18px;border-top:1px solid var(--line);margin-top:18px}
-.w .meta span{font:600 12px ui-monospace,Menlo,monospace;color:var(--gold);padding-top:3px}
-.w h3{font-size:16px;font-weight:600;line-height:1.55;color:var(--text)}
-.works .more{margin-top:56px;display:flex;justify-content:flex-end}
+.works{padding:clamp(110px,13vw,180px) 0}
+.wlay{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,3vw,48px);margin-top:72px;align-items:start}
+.feat{display:block;position:relative}
+.feat .pic{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
+.feat img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform 1.6s var(--ease);filter:saturate(.9) contrast(1.05)}
+.feat:hover img{transform:scale(1.1)}
+.feat .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,6,.1) 30%,rgba(5,7,6,.92) 100%)}
+.pl{position:absolute;left:50%;top:44%;z-index:2;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;display:grid;place-items:center;background:rgba(5,7,6,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(231,203,134,.7)}
+.pl::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(231,203,134,.28);animation:pulse 2.8s var(--ease) infinite}
+@keyframes pulse{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.pl svg{width:26px;height:26px;margin-left:4px}
+.feat .osd{position:absolute;z-index:2;font:400 9.5px/1 var(--mi);letter-spacing:.22em;color:rgba(242,243,239,.8)}
+.feat .o1{top:22px;left:24px;display:flex;align-items:center;gap:10px}.feat .o1 i{width:7px;height:7px;border-radius:50%;background:#E5484D;animation:blink 1.4s steps(2,start) infinite}
+.feat .o2{top:22px;right:24px}
+.feat .cap{position:absolute;left:clamp(22px,3vw,40px);right:clamp(22px,3vw,40px);bottom:clamp(22px,3vw,36px);z-index:2}
+.tag{display:inline-flex;align-items:center;gap:12px;font:400 9.5px/1 var(--mi);letter-spacing:.26em;color:var(--gd)}
+.tag i{width:24px;height:1px;background:var(--gd)}
+.feat h3{font-size:clamp(20px,2.1vw,30px);font-weight:700;line-height:1.35;letter-spacing:-.04em;margin-top:14px;max-width:24em}
+.feat .vf{position:absolute;inset:14px;z-index:1;pointer-events:none}
+.feat .vf i{position:absolute;width:16px;height:16px;border:0 solid rgba(242,243,239,.55)}
+.feat .vf i:nth-child(1){top:0;left:0;border-width:1px 0 0 1px}.feat .vf i:nth-child(2){top:0;right:0;border-width:1px 1px 0 0}
+.feat .vf i:nth-child(3){bottom:0;left:0;border-width:0 0 1px 1px}.feat .vf i:nth-child(4){bottom:0;right:0;border-width:0 1px 1px 0}
+.wlist{border-top:1px solid var(--ln)}
+.wi{display:grid;grid-template-columns:36px 136px 1fr;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--ln);transition:background .4s}
+.wi .n{font:400 10px/1 var(--mi);letter-spacing:.14em;color:var(--gd);align-self:start;padding-top:6px}
+.wi .th{aspect-ratio:16/10;overflow:hidden;background:#000;position:relative}
+.wi .th img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.2s var(--ease)}
+.wi:hover .th img{transform:scale(1.14)}
+.wi h4{font-size:15px;font-weight:600;line-height:1.5;letter-spacing:-.025em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:color .3s}
+.wi:hover h4{color:#F1D38A}
+.wi .d{display:flex;align-items:center;gap:10px;font:400 9px/1 var(--mi);letter-spacing:.2em;color:var(--mu2);margin-top:10px}
+.wi .d b{font-weight:400;color:var(--gd)}
+.wmore{display:flex;justify-content:flex-end;margin-top:32px}
+
+/* spec band */
+.spec{border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);background:linear-gradient(180deg,#081310,#050706)}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr)}
+.sp{padding:clamp(52px,6vw,84px) 32px;border-right:1px solid var(--ln)}
+.sp:first-child{padding-left:0}.sp:last-child{border-right:0;padding-right:0}
+.sp .num{display:flex;align-items:flex-start;gap:10px;font:400 clamp(52px,6vw,92px)/.9 var(--mi);letter-spacing:-.04em}
+.sp .num small{font:400 10.5px/1 var(--mi);letter-spacing:.24em;color:var(--gd);margin-top:8px}
+.sp b{display:block;font-size:16.5px;font-weight:700;margin-top:30px;letter-spacing:-.03em}
+.sp p{color:var(--mu);font-size:14px;margin-top:6px;line-height:1.6}
+
+/* studio */
+.studio{padding:clamp(110px,13vw,180px) 0}
+.shead{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+.stage{margin-top:72px;border:1px solid var(--ln);background:radial-gradient(ellipse 70% 60% at 50% 62%,rgba(15,74,57,.42),transparent 72%),#040605;position:relative}
+.stage .meta{position:absolute;top:22px;left:26px;right:26px;display:flex;justify-content:space-between;font:400 9.5px/1 var(--mi);letter-spacing:.26em;color:var(--mu2);pointer-events:none}
+.stage svg{width:100%;height:auto}
+.stg .d{fill:none;stroke:url(#gS);stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s var(--ease)}
+.stg .d.f{fill:#050A08}
+.stg .d.fa{stroke:rgba(217,180,101,.17)}
+.stg .d.lit{fill:rgba(231,203,134,.14)}
+.stage.in .stg .d{stroke-dashoffset:0}
+.stg .sign{font:400 17px var(--mi);letter-spacing:.26em;fill:url(#gS);opacity:0;transition:opacity 1.6s 1.8s}
+.stage.in .stg .sign{opacity:1}
+.lbl{opacity:0;transition:opacity 1.2s 2s}
+.stage.in .lbl{opacity:1}
+.lbl .ln{fill:none;stroke:rgba(217,180,101,.55);stroke-width:1;vector-effect:non-scaling-stroke}
+.lbl .dt{fill:#E7CB86}.lbl .rg{fill:none;stroke:rgba(231,203,134,.6);vector-effect:non-scaling-stroke}
+.lbl .t1{font:400 10px var(--mi);fill:var(--gd);letter-spacing:.2em}
+.lbl .t2{font:400 12.5px var(--mi);fill:var(--tx);letter-spacing:.14em}
+.lbl .t3{font:500 13px 'Pretendard Variable',Pretendard,sans-serif;fill:var(--mu)}
+.stage .note{position:absolute;left:26px;bottom:20px;font-size:12px;color:var(--mu2)}
+.legend{display:none}
 
 /* partner */
-.partner{background:var(--bg2);border-top:1px solid var(--line)}
-.slogan{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);line-height:1.5;color:var(--text);border-left:2px solid var(--gold);padding-left:24px;margin-top:28px}
-.offers{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line2)}
-.of{padding:44px 36px 44px 0;border-right:1px solid var(--line)}
-.of+.of{padding-left:36px}
-.of:last-child{border-right:0}
-.of .no{font:600 13px ui-monospace,Menlo,monospace;color:var(--gold)}
-.of svg{width:44px;height:44px;margin:28px 0 26px;color:var(--gold2)}
-.of h3{font-size:24px;font-weight:800;letter-spacing:-.03em}
-.of p{color:var(--muted);font-size:15.5px;margin-top:12px}
+.partner{padding:clamp(110px,13vw,180px) 0;background:radial-gradient(1100px 620px at 85% 0%,#17614B 0%,rgba(23,97,75,0) 62%),radial-gradient(900px 640px at 0% 100%,#0E4535,rgba(14,69,53,0) 62%),#0A3328;overflow:hidden;isolation:isolate}
+.partner::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='14'><path d='M0 7 C30 1 50 1 60 7 S90 13 120 7 S150 1 180 7 S210 13 240 7' fill='none' stroke='%23E7CB86' stroke-opacity='.11' stroke-width='.8'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='22'><path d='M0 11 C20 3 60 3 80 11 S140 19 160 11' fill='none' stroke='%23E7CB86' stroke-opacity='.07' stroke-width='.8'/></svg>");-webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.35) 60%,#000);mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.35) 60%,#000)}
+.partner .eb{color:#ECD08F}
+.phead{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:end}
+.phead .lead{color:rgba(242,243,239,.74)}
+.slogan{font-size:clamp(22px,2.2vw,30px);font-weight:700;letter-spacing:-.04em;line-height:1.45;margin-top:28px}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2vw,28px);margin-top:80px}
+.of{padding:34px clamp(26px,2.6vw,38px) 44px;background:linear-gradient(180deg,rgba(2,18,13,.62),rgba(2,18,13,.28));border:1px solid rgba(236,208,143,.2);position:relative;transition:border-color .5s,transform .8s var(--ease)}
+.of:hover{border-color:rgba(236,208,143,.5);transform:translateY(-6px)}
+.of .top{display:flex;justify-content:space-between;align-items:center;font:400 10px/1 var(--mi);letter-spacing:.24em}
+.of .top .n{color:#ECD08F}.of .top .k{color:rgba(242,243,239,.45)}
+.of .ill{height:170px;margin:38px 0 36px;display:flex;align-items:center;justify-content:center;border-top:1px solid rgba(236,208,143,.14);border-bottom:1px solid rgba(236,208,143,.14);background:radial-gradient(ellipse at 50% 50%,rgba(23,97,75,.45),transparent 70%)}
+.of .ill svg{height:146px;width:auto}
+.oi{fill:none;stroke:url(#gO);stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+.oi .fa{stroke:rgba(236,208,143,.22)}
+.oi text{font:400 8px var(--mi);fill:#ECD08F;stroke:none;letter-spacing:.1em}
+.of h3{font-size:clamp(21px,1.9vw,26px);font-weight:700;letter-spacing:-.04em}
+.of p{color:rgba(242,243,239,.72);font-size:15px;margin-top:12px;line-height:1.75}
 
 /* process */
-.process{background:var(--bg2);padding-top:0}
-.ptitle{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:44px}
-.ptitle h3{font-size:28px;font-weight:800;letter-spacing:-.03em}
-.ruler{position:relative;height:28px;border-bottom:1px solid var(--line2);background:repeating-linear-gradient(90deg,var(--line2) 0 1px,transparent 1px 20px) bottom/100% 8px no-repeat}
-.ruler::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--gold);transition:width 1.6s ease}
-.process.in .ruler::after{width:100%}
-.steps{display:grid;grid-template-columns:repeat(6,1fr)}
-.st{padding:26px 22px 0 0;position:relative}
-.st::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--bg2);border:1.5px solid var(--gold)}
-.st .sc{font:600 11.5px ui-monospace,Menlo,monospace;color:var(--gold);letter-spacing:.1em}
-.st b{display:block;font-size:17px;font-weight:700;margin:10px 0 6px}
-.st p{font-size:14px;color:var(--muted)}
+.process{padding:clamp(110px,13vw,180px) 0}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);margin-top:88px;position:relative}
+.flow::before,.flow::after{content:"";position:absolute;left:0;right:0;top:61px;height:1px;background:var(--ln)}
+.flow::after{background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 2.6s var(--ease)}
+.flow.in::after{transform:scaleX(1)}
+.fs{padding-right:clamp(14px,1.8vw,28px);position:relative}
+.fs .n{display:block;font:400 clamp(30px,2.8vw,40px)/1 var(--mi);height:42px;color:transparent;-webkit-text-stroke:1px rgba(217,180,101,.55);transition:color .8s}
+.flow.in .fs .n{color:#E7CB86;-webkit-text-stroke:1px transparent}
+.fs .dot{display:block;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--gd);margin-top:14px;position:relative;z-index:1;transition:background .6s}
+.flow.in .fs .dot{background:var(--gd)}
+.fs .pi{display:block;width:42px;height:42px;margin:34px 0 22px}
+.fs b{display:block;font-size:18px;font-weight:700;letter-spacing:-.035em}
+.fs p{font-size:14px;color:var(--mu);margin-top:8px;line-height:1.7}
+.fs:nth-child(2) .n,.fs:nth-child(2) .dot{transition-delay:.4s}.fs:nth-child(3) .n,.fs:nth-child(3) .dot{transition-delay:.8s}
+.fs:nth-child(4) .n,.fs:nth-child(4) .dot{transition-delay:1.2s}.fs:nth-child(5) .n,.fs:nth-child(5) .dot{transition-delay:1.6s}
+.fs:nth-child(6) .n,.fs:nth-child(6) .dot{transition-delay:2s}
 
-/* apply */
-.apply .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
-.apply .side .lead{margin-top:20px}
-.contact{margin-top:44px;border-top:1px solid #D6D2C9}
-.contact div{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid #D6D2C9;font-size:14.5px}
-.contact span{color:var(--sub)}
-.contact a{font-weight:700}
-.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
-.tab{height:56px;background:transparent;border:0;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
-.tab[aria-selected=true]{background:var(--ink);color:#fff}
-.fbox{background:#fff;border:1px solid #D6D2C9;border-top:0;position:relative}
-form{padding:36px 34px 32px;display:grid;grid-template-columns:1fr 1fr;gap:24px 22px}
+/* contact */
+.apply{padding:clamp(110px,13vw,180px) 0;border-top:1px solid var(--ln);background:radial-gradient(800px 520px at 100% 0%,rgba(15,74,57,.3),transparent 70%)}
+.agrid{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(40px,6vw,96px);align-items:start}
+.clist{margin-top:52px;border-top:1px solid var(--ln)}
+.ci{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:center;padding:22px 0;border-bottom:1px solid var(--ln)}
+.ci .tile{width:52px;height:52px}.ci .tile svg{width:28px;height:28px}
+.ci span{display:block;font:400 9px/1 var(--mi);letter-spacing:.24em;color:var(--gd)}
+.ci b{display:block;font-size:16.5px;font-weight:600;margin-top:8px;letter-spacing:-.025em}
+.ci a{display:inline-block;font-size:16.5px;font-weight:600;margin-top:8px;border-bottom:1px solid var(--gd2)}
+.fbox{border:1px solid var(--ln);background:linear-gradient(180deg,rgba(15,74,57,.16),rgba(5,7,6,.4));padding:clamp(26px,3.4vw,48px)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--ln);margin-bottom:40px}
+.tab{background:none;border:0;cursor:pointer;color:var(--mu);font-size:15px;font-weight:600;letter-spacing:-.02em;padding:0 0 20px;position:relative;display:flex;align-items:center;justify-content:center;gap:12px;transition:color .3s}
+.tab span{font:400 9.5px/1 var(--mi);letter-spacing:.14em;color:var(--mu2)}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .6s var(--ease)}
+.tab[aria-selected=true]{color:var(--tx)}.tab[aria-selected=true] span{color:var(--gd)}
+.tab[aria-selected=true]::after{transform:scaleX(1)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:30px 28px}
 form[hidden]{display:none}
-.f{display:flex;flex-direction:column;gap:8px}
+.f{display:flex;flex-direction:column;min-width:0}
 .f.full{grid-column:1/-1}
-.f label,.f .lab{font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--sub)}
-.req{color:#B23A3A;margin-left:2px}
-input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #C9C4BA;border-radius:0;padding:10px 0 11px;outline:none;width:100%;transition:border-color .2s}
-select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111' stroke-width='1.4'/%3E%3C/svg%3E") right 2px center/11px no-repeat;padding-right:20px}
-textarea{min-height:120px;resize:vertical;line-height:1.65;border:1px solid #C9C4BA;padding:12px 14px}
-input:focus,select:focus{border-bottom-color:var(--ink)}
-textarea:focus{border-color:var(--ink)}
-.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
-.seg input{position:absolute;opacity:0;width:1px;height:1px}
-.seg label{border:1px solid #C9C4BA;padding:8px 14px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;letter-spacing:0;transition:all .15s}
-.seg label:hover{border-color:var(--ink)}
-.seg input:checked+label{background:var(--ink);border-color:var(--ink);color:#fff}
-.seg input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
-.agree{grid-column:1/-1;background:var(--paper);padding:16px 18px;font-size:12.5px;color:var(--sub)}
-.agree label{display:flex;gap:10px;align-items:flex-start;font-weight:700;color:var(--ink);font-size:14px;cursor:pointer}
-.agree input{width:18px;height:18px;flex:none;accent-color:var(--ink);margin-top:2px;padding:0;border:0}
-.agree p{margin-top:8px;line-height:1.6}
-.submit{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.submit .btn[disabled]{opacity:.5;pointer-events:none}
-.msg{font-size:13.5px;font-weight:700;color:#B23A3A}
-.hp{position:absolute;left:-9999px}
-.done{display:none;padding:70px 34px;text-align:center}
+.f label,.f .lab{font-size:13px;font-weight:500;color:var(--mu);margin-bottom:8px;letter-spacing:-.01em}
+.req{color:var(--gd);margin-left:3px}
+.f input,.f select,.f textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(242,243,239,.2);color:var(--tx);font:inherit;font-size:16px;padding:10px 0 12px;border-radius:0;outline:none;transition:border-color .35s;-webkit-appearance:none;appearance:none}
+.f input::placeholder,.f textarea::placeholder{color:rgba(242,243,239,.28)}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gd)}
+.f select{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23D9B465' stroke-width='1.2'/></svg>") right 2px center/12px 8px no-repeat;padding-right:24px;cursor:pointer}
+.f select option{background:#0A100E;color:var(--tx)}
+.f textarea{min-height:128px;resize:vertical;border:1px solid rgba(242,243,239,.2);padding:14px 16px;line-height:1.7;margin-top:4px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;position:relative}
+.seg input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.seg label{display:inline-flex;align-items:center;height:42px;padding:0 17px;border:1px solid rgba(242,243,239,.17);font-size:14px;font-weight:500;color:var(--mu);cursor:pointer;margin:0;transition:border-color .3s,color .3s,background .3s}
+.seg label:hover{border-color:var(--gd2);color:var(--tx)}
+.seg input:checked+label{border-color:var(--gd);color:#F1D38A;background:rgba(217,180,101,.09)}
+.seg input:focus-visible+label{outline:1px solid var(--gd);outline-offset:3px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.agree{grid-column:1/-1;padding-top:6px}
+.agree label{display:flex;align-items:center;gap:12px;font-size:14.5px;font-weight:600;cursor:pointer}
+.agree input{-webkit-appearance:none;appearance:none;width:20px;height:20px;border:1px solid var(--gd2);flex:none;display:grid;place-items:center;cursor:pointer;margin:0}
+.agree input:checked{background:var(--gold);border-color:transparent}
+.agree input:checked::after{content:"";width:9px;height:5px;border:0 solid #120E07;border-width:0 0 1.6px 1.6px;transform:translateY(-1px) rotate(-45deg)}
+.agree p{font-size:12px;color:var(--mu2);margin-top:12px;line-height:1.7;padding-left:32px}
+.submit{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:8px;flex-wrap:wrap}
+.msg{font-size:14px;color:#F0A27A;min-height:1.4em}
+.done{display:none;text-align:center;padding:40px 0 20px}
 .done.on{display:block}
-.done .mk{width:56px;height:56px;margin:0 auto 22px;color:var(--ink)}
-.done h3{font-size:26px;font-weight:800;letter-spacing:-.03em}
-.done p{color:var(--sub);margin-top:10px}
-.done .btn{margin-top:28px}
+.done svg{width:88px;height:88px;margin:0 auto}
+.done h3{font-size:28px;font-weight:700;letter-spacing:-.04em;margin-top:28px}
+.done p{color:var(--mu);margin:12px auto 30px;max-width:24em}
 
 /* footer */
-footer{background:var(--bg);border-top:1px solid var(--line);padding:90px 0 40px}
-.ft{display:grid;grid-template-columns:1.4fr 1fr;gap:60px;align-items:end;padding-bottom:60px;border-bottom:1px solid var(--line)}
-.ft .big{font-size:clamp(30px,3.6vw,48px);font-weight:800;line-height:1.25;letter-spacing:-.04em}
-.ft .big em{font-style:normal;color:var(--gold)}
-.ft .links{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
-.fb{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-top:28px;font-size:12.5px;color:var(--muted)}
-.fb p{max-width:680px}
+footer{padding:clamp(100px,12vw,160px) 0 36px;position:relative;overflow:hidden;border-top:1px solid var(--ln)}
+.ftop{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.ftop .big{font-size:clamp(28px,3.6vw,52px);font-weight:700;letter-spacing:-.05em;line-height:1.3}
+.ftop .links{display:flex;gap:12px;flex-wrap:wrap}
+.word{margin-top:clamp(64px,8vw,110px)}
+.word svg{width:100%;height:auto}
+.word text{font:400 100px var(--mi);fill:none;stroke:url(#gW);stroke-width:1;vector-effect:non-scaling-stroke}
+.fbot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:36px;padding-top:24px;border-top:1px solid var(--ln);font-size:12.5px;color:var(--mu2);line-height:1.7}
+.fbot .c{font:400 9.5px/1.6 var(--mi);letter-spacing:.22em}
 
-.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
-.rv.in{opacity:1;transform:none}
-
-@media (max-width:1000px){
-  .hero .wrap,.about .wrap,.apply .wrap,.shead,.ft{grid-template-columns:1fr;gap:48px}
-  .wgrid{grid-template-columns:1fr 1fr}.w,.w.big{grid-column:span 1}
-  .offers{grid-template-columns:1fr}.of,.of+.of{padding:36px 0;border-right:0;border-bottom:1px solid var(--line)}
-  .steps{grid-template-columns:repeat(3,1fr);row-gap:36px}.ruler{display:none}
-  .strip .wrap{grid-template-columns:1fr 1fr;column-gap:24px}.strip div{border-left:0!important;padding-left:0!important}.strip div:nth-child(n+3){border-top:1px solid var(--line)}
-  .ft .links{align-items:flex-start}
+/* responsive */
+@media (max-width:1140px){
+  .nav{display:none}.hd .btn.hc{display:none}.mt{display:block}
+  .specs>div{padding:0 22px}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fd:nth-child(2){border-right:0;padding-right:0}.fd:nth-child(3){padding-left:0;border-top:1px solid var(--ln)}.fd:nth-child(4){border-top:1px solid var(--ln)}
+  .flow{grid-template-columns:repeat(3,1fr);row-gap:56px}
+  .flow::before,.flow::after{display:none}
+}
+@media (max-width:960px){
+  .hero{padding:118px 0 64px;min-height:auto;flex-direction:column;align-items:stretch}
+  .hero .wrap{grid-template-columns:1fr;gap:12px}
+  .medal-wrap{order:-1;justify-self:center;width:min(86vw,440px)}
+  .hero h1{margin:26px 0 26px}
+  .hbar{position:relative;bottom:auto;margin-top:56px}
+  .hbar .wrap{flex-direction:column;align-items:stretch;gap:0}
+  .scroll,.rec{display:none}
+  .specs{flex-direction:column;border-top:1px solid var(--ln)}
+  .specs>div{padding:20px 0;border-left:0;border-bottom:1px solid var(--ln)}
+  .frame{top:84px;bottom:14px}
+  .frame .vt{display:none}
+  .mf .sub{grid-template-columns:1fr;gap:32px}.sig{justify-self:start}
+  .fhead,.shead,.phead{display:block}
+  .fhead .lead,.shead .lead,.phead>div:last-child{margin-top:28px}
+  .wlay{grid-template-columns:1fr}
+  .sgrid{grid-template-columns:1fr 1fr}
+  .sp{padding:44px 0 44px 0}
+  .sp:nth-child(odd){padding-right:20px}.sp:nth-child(even){padding-left:22px;border-right:0}
+  .sp:nth-child(-n+2){border-bottom:1px solid var(--ln)}
+  .offers{grid-template-columns:1fr}
+  .agrid{grid-template-columns:1fr}
 }
 @media (max-width:720px){
-  .wrap{padding:0 22px}
-  .hd nav,.hd .btn{display:none}.mt{display:block}
-  .hd.open nav{display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:22px;gap:18px}
-  .hd.open{background:var(--bg)}
-  .hero{padding:120px 0 70px}
-  section{padding:90px 0}
-  .facts{gap:22px;flex-wrap:wrap}
-  .vf .osd{font-size:10px}.vf .rec,.vf .bt{left:40px}.vf .tc,.vf .br{right:40px}.vf .rec,.vf .tc{top:22px}.vf .bt,.vf .br{bottom:22px}
-  .vf .c{width:20px;height:20px}.vf .c1,.vf .c3{left:12px}.vf .c2,.vf .c4{right:12px}.vf .c1,.vf .c2{top:12px}.vf .c3,.vf .c4{bottom:12px}
-  .wgrid{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr 1fr}
-  form{grid-template-columns:1fr;padding:28px 20px 24px}
-  .strip b{font-size:16px}
+  .hd .wrap{height:68px}
+  .brand svg{width:32px;height:32px}.brand b{font-size:17px}.brand small{display:none}
+  .mt{width:44px;height:44px}.mt i{left:13px;right:13px}.mt i:nth-child(1){top:17px}.mt i:nth-child(2){top:25px}
+  .hero h1{font-size:clamp(38px,11vw,54px)}
+  .cta .btn{flex:1 1 100%}
+  .medal-wrap{margin-bottom:26px}
+  .press-cue{bottom:-26px}
+  .fgrid{grid-template-columns:1fr;margin-top:52px}
+  .fd,.fd:first-child,.fd:last-child,.fd:nth-child(3){display:grid;grid-template-columns:64px 1fr;column-gap:22px;padding:30px 0 34px;border-right:0;border-top:0;border-bottom:1px solid var(--ln)}
+  .fd .idx{grid-column:1/-1;margin-bottom:24px}
+  .fd .tile{width:64px;height:64px;margin:0}.fd .tile svg{width:38px;height:38px}
+  .fd h3{font-size:21px}
+  .fd .en{margin-top:14px}
+  .mq span{-webkit-text-stroke-width:.8px}
+  .wi{grid-template-columns:28px 112px 1fr;gap:14px;padding:18px 0}
+  .wi h4{font-size:14.5px}
+  .feat .pic{aspect-ratio:4/3}
+  .pl{width:76px;height:76px;margin:-38px 0 0 -38px}.pl svg{width:20px;height:20px}
+  .feat h3{font-size:19px}
+  .sp .num{font-size:44px}
+  .sp .num small{font-size:9px;margin-top:4px}
+  .sp b{font-size:15px;margin-top:22px}.sp p{font-size:13px}
+  .stage{margin-top:48px;margin-left:calc(var(--g)*-1);margin-right:calc(var(--g)*-1);border-left:0;border-right:0;padding-top:44px}
+  .stage.cb::before{display:none}
+  .stage .meta span:last-child{display:none}
+  .lbl{display:none}
+  .stage .meta{top:16px;left:var(--g);right:var(--g)}
+  .stage .note{position:static;padding:0 var(--g) 18px;display:block}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:28px;border-top:1px solid var(--ln)}
+  .legend div{display:grid;grid-template-columns:30px 1fr;padding:14px 0;border-bottom:1px solid var(--ln);font-size:14px;font-weight:600;align-items:baseline}
+  .legend span{font:400 9.5px/1 var(--mi);color:var(--gd);letter-spacing:.1em}
+  .of .ill{height:150px}.of .ill svg{height:120px}
+  .flow{grid-template-columns:1fr;row-gap:0;margin-top:60px}
+  .flow::before{display:block;left:5px;right:auto;top:8px;bottom:40px;width:1px;height:auto}
+  .fs{display:grid;grid-template-columns:52px 1fr;column-gap:4px;padding:0 0 44px 34px}
+  .fs .dot{position:absolute;left:0;top:6px;margin:0}
+  .fs .n{font-size:22px;height:auto;padding-top:2px}
+  .fs .pi{display:none}
+  .fs b{font-size:17.5px}
+  .fs p{grid-column:2}
+  form{grid-template-columns:1fr;gap:26px}
+  .tabs{margin-bottom:32px}.tab{font-size:14.5px;gap:8px}
+  .submit .btn{width:100%}
+  .word{margin-top:64px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  .hero h1 .l>span{transform:none}.hfade{opacity:1;transform:none}.medal{opacity:1;scale:1}
+  .stg .d{stroke-dashoffset:0}.lbl,.stg .sign{opacity:1}
+}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
+
+<svg class="sprite" aria-hidden="true">
+  <defs>
+    <linearGradient id="gI" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="44" y2="44"><stop offset="0" stop-color="#9C7430"/><stop offset=".38" stop-color="#F0D28A"/><stop offset=".52" stop-color="#FFF4D4"/><stop offset=".7" stop-color="#D2A24A"/><stop offset="1" stop-color="#8E6828"/></linearGradient>
+    <linearGradient id="gO" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="160" y2="120"><stop offset="0" stop-color="#A27A34"/><stop offset=".4" stop-color="#F0D28A"/><stop offset=".55" stop-color="#FFF4D4"/><stop offset=".75" stop-color="#D2A24A"/><stop offset="1" stop-color="#9C7430"/></linearGradient>
+    <linearGradient id="gS" gradientUnits="userSpaceOnUse" x1="150" y1="40" x2="880" y2="660"><stop offset="0" stop-color="#8E6828"/><stop offset=".35" stop-color="#E9C979"/><stop offset=".5" stop-color="#FFF1CC"/><stop offset=".68" stop-color="#D4A64B"/><stop offset="1" stop-color="#8E6828"/></linearGradient>
+    <linearGradient id="gW" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0"><stop offset="0" stop-color="#7E5A1F"/><stop offset=".3" stop-color="#E4C171"/><stop offset=".5" stop-color="#FFF3CF"/><stop offset=".7" stop-color="#D6A84D"/><stop offset="1" stop-color="#7E5A1F"/></linearGradient>
+    <linearGradient id="gM" gradientUnits="userSpaceOnUse" x1="40" y1="40" x2="560" y2="560"><stop offset="0" stop-color="#7E5A1F"/><stop offset=".3" stop-color="#E4C171"/><stop offset=".47" stop-color="#FFF3CF"/><stop offset=".62" stop-color="#D6A84D"/><stop offset="1" stop-color="#7E5A1F"/></linearGradient>
+    <radialGradient id="gE" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#2A8A6A"/><stop offset=".35" stop-color="#13583F"/><stop offset=".75" stop-color="#0A3328"/><stop offset="1" stop-color="#041510"/></radialGradient>
+    <radialGradient id="gHalo" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#0F4A39" stop-opacity="0"/><stop offset=".8" stop-color="#0F4A39" stop-opacity=".35"/><stop offset="1" stop-color="#0F4A39" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gSweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF4D4" stop-opacity="0"/><stop offset=".5" stop-color="#FFF4D4" stop-opacity=".22"/><stop offset="1" stop-color="#FFF4D4" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gWon" gradientUnits="userSpaceOnUse" x1="4" y1="8" x2="44" y2="40"><stop offset="0" stop-color="#B88B3A"/><stop offset=".45" stop-color="#FFF1C8"/><stop offset=".7" stop-color="#E2B860"/><stop offset="1" stop-color="#9C7430"/></linearGradient>
+  </defs>
+  <symbol id="won" viewBox="0 0 48 48"><path d="M8 12l7.5 24L24 15l8.5 21L40 12"/><path d="M5 22.5h38M5 28.5h38"/></symbol>
+  <symbol id="logo" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="18.6" fill="none" stroke="url(#gI)" stroke-width="1"/>
+    <g stroke="url(#gI)" stroke-width=".8"><path d="M20 3.2v2.4M20 34.4v2.4M3.2 20h2.4M34.4 20h2.4M8.1 8.1l1.7 1.7M30.2 30.2l1.7 1.7M8.1 31.9l1.7-1.7M30.2 9.8l1.7-1.7"/></g>
+    <circle cx="20" cy="20" r="12.6" fill="#0F4A39" stroke="url(#gI)" stroke-width="1.1"/>
+    <g fill="none" stroke="#F0D28A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 14.6l2.6 10.2 3.8-8.6 3.8 8.6 2.6-10.2"/><path d="M12.4 18.6h15.2M12.4 21.6h15.2"/></g>
+  </symbol>
+  <!-- field icons -->
+  <symbol id="i-job" viewBox="0 0 48 48"><rect x="5" y="17" width="31" height="22" rx="2.5"/><path d="M14.5 17v-3.6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2V17"/><path d="M5 26.5h31"/><path d="M18 26.5v3.2h5v-3.2"/><path d="M40.6 4.8a6.2 6.2 0 1 0 3.2 9.6 5 5 0 0 1-3.2-9.6z"/><path d="M33.5 6.5v1.6M32.7 7.3h1.6"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 48 48"><path d="M6 18l3.2-9h27.6l3.2 9"/><path d="M6 18c0 2.4 1.8 4 4 4s4-1.6 4-4c0 2.4 1.8 4 4 4s4-1.6 4-4c0 2.4 1.8 4 4 4s4-1.6 4-4c0 2.4 1.8 4 4 4s4-1.6 4-4"/><path d="M9 22v17h17"/><path d="M37 22v5"/><path d="M14 39V29h7v10"/><path d="M30 28.5v12.5l3.2-3 2.6 5.2 2.4-1.2-2.6-5.1h4.4z"/></symbol>
+  <symbol id="i-biz" viewBox="0 0 48 48"><path d="M5 41h38"/><path d="M9 41V19h12v22"/><path d="M21 41V10h15v31"/><path d="M13 24h4M13 29h4M13 34h4M25.5 15h6M25.5 20h6M25.5 25h6M25.5 30h6"/><path d="M27 41v-6h3v6"/><path d="M28.5 10V4.5l6 2.2-6 2.2"/></symbol>
+  <symbol id="i-inv" viewBox="0 0 48 48"><path d="M5 42h38"/><path d="M11 21v17"/><rect x="8.8" y="25" width="4.4" height="8.5"/><path d="M20 15v20"/><rect x="17.8" y="18.5" width="4.4" height="11"/><path d="M29 10v19"/><rect x="26.8" y="13.5" width="4.4" height="10"/><path d="M6 33l8.5-6.5 8 3 14.5-15"/><path d="M32 14.2h5.2v5.2"/><circle cx="38.5" cy="34.5" r="5.5"/><path d="M36 32.6l1.1 4 1.4-3 1.4 3 1.1-4M35.4 34.3h6.2"/></symbol>
+  <!-- process icons -->
+  <symbol id="p-meet" viewBox="0 0 48 48"><path d="M7 10h21a2.5 2.5 0 0 1 2.5 2.5v11A2.5 2.5 0 0 1 28 26H15l-6.5 5.5V26H7a2.5 2.5 0 0 1-2.5-2.5v-11A2.5 2.5 0 0 1 7 10z"/><path d="M34.5 17H41a2.5 2.5 0 0 1 2.5 2.5v10A2.5 2.5 0 0 1 41 32h-1.5v5.5L33 32h-9a2.5 2.5 0 0 1-2.5-2.5V29"/><path d="M10.5 16.5h14M10.5 20.5h9"/></symbol>
+  <symbol id="p-plan" viewBox="0 0 48 48"><path d="M9 5h19l8.5 8.5V43H9z"/><path d="M28 5v8.5h8.5"/><path d="M14 20h17M14 25.5h17M14 31h10"/><path d="M33.5 44l8-13.8 2.8 1.6-8 13.8-3.6 1.2z"/></symbol>
+  <symbol id="p-cam" viewBox="0 0 48 48"><rect x="4" y="17" width="29" height="20" rx="2"/><path d="M33 23l10-5.5v19L33 31"/><circle cx="12" cy="11" r="5"/><circle cx="25" cy="11" r="5"/><circle cx="11" cy="24" r="1.6"/><path d="M17 31h10"/></symbol>
+  <symbol id="p-edit" viewBox="0 0 48 48"><rect x="4" y="6" width="40" height="23" rx="2"/><path d="M20.5 12.5v10l8-5z"/><path d="M4 34h40M4 42h40" opacity=".5"/><rect x="6" y="35.5" width="11" height="5"/><rect x="19" y="35.5" width="14" height="5"/><rect x="35" y="35.5" width="7" height="5"/><path d="M26 31.5v12.5"/><path d="M23.5 31.5h5L26 34z"/></symbol>
+  <symbol id="p-chat" viewBox="0 0 48 48"><circle cx="24" cy="14" r="5.5"/><path d="M14 35c0-5.5 4.5-10 10-10s10 4.5 10 10"/><circle cx="10.5" cy="19" r="4"/><path d="M3 34c0-4.4 3.4-8 7.5-8 1.6 0 3 .5 4.3 1.3"/><circle cx="37.5" cy="19" r="4"/><path d="M45 34c0-4.4-3.4-8-7.5-8-1.6 0-3 .5-4.3 1.3"/><path d="M8 41h32"/></symbol>
+  <symbol id="p-lec" viewBox="0 0 48 48"><rect x="4" y="7" width="40" height="26" rx="2"/><path d="M17 42h14M24 33v9"/><path d="M13 18l11-4.5L35 18l-11 4.5z"/><path d="M17.5 20v5.5c0 1.6 2.9 3.3 6.5 3.3s6.5-1.7 6.5-3.3V20"/><path d="M35 18v6"/></symbol>
+  <!-- meta icons -->
+  <symbol id="i-film" viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="32" rx="2"/><path d="M5 15h38M5 33h38"/><path d="M10 8v7M16 8v7M22 8v7M28 8v7M34 8v7M10 33v7M16 33v7M22 33v7M28 33v7M34 33v7" opacity=".7"/><path d="M20.5 19.5v9l7.5-4.5z"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 48 48"><circle cx="9" cy="24" r="4.5"/><circle cx="24" cy="24" r="4.5"/><circle cx="39" cy="24" r="4.5"/><path d="M13.5 24h6M28.5 24h6"/><path d="M9 14V9h30v5M36 11.5l3 2.5 3-2.5" opacity=".7"/><path d="M9 34v5h30v-5" opacity=".7"/></symbol>
+  <symbol id="i-light" viewBox="0 0 48 48"><path d="M8 6h24l-3.5 17h-17z"/><path d="M12.5 11h15"/><path d="M20 23v8"/><path d="M20 31l-8 11M20 31l8 11M20 31v11"/><path d="M36 9l7-2.5M36 15h8M36 21l7 2.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="2"/><path d="M6 12l18 14 18-14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 48 48"><rect x="4" y="9" width="40" height="30" rx="8"/><path d="M20 18v12l10-6z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 48 48"><rect x="17" y="5" width="14" height="23" rx="7"/><path d="M11 22v2a13 13 0 0 0 26 0v-2"/><path d="M24 37v6M17 43h14"/><path d="M17 13h5M17 18h5" opacity=".7"/></symbol>
+</svg>
 
 <header class="hd" id="hd">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="돈버튼 홈">
-      <svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="none" stroke="#C9A45C" stroke-width="1.6"/><circle cx="15" cy="15" r="6.5" fill="#C9A45C"/></svg>
-      <b>돈버튼</b><small>MONEY BUTTON</small>
-    </a>
-    <nav id="nav">
-      <a href="#about">About</a>
-      <a href="#works">Works</a>
-      <a href="#partner">강사 협업</a>
-      <a href="#apply">문의·신청</a>
+    <a class="brand" href="#top" aria-label="돈버튼 홈"><svg><use href="#logo"/></svg><b>돈버튼</b><small>MONEY BUTTON</small></a>
+    <nav class="nav">
+      <a href="#about"><span>01</span>About</a>
+      <a href="#works"><span>03</span>Works</a>
+      <a href="#studio"><span>04</span>Studio</a>
+      <a href="#partner"><span>05</span>강사 협업</a>
+      <a href="#apply"><span>07</span>문의·신청</a>
     </nav>
-    <a href="#apply" class="btn btn-line" data-tab="partner">협업 문의</a>
-    <button class="mt" id="mt" aria-label="메뉴" aria-expanded="false"><i></i><i></i></button>
+    <a href="#apply" class="btn btn-line hc" data-tab="partner">협업 문의</a>
+    <button class="mt" id="mt" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i></button>
   </div>
 </header>
+<div class="menu" id="menu">
+      <a class="mi" href="#about"><span>01</span>About</a>
+      <a class="mi" href="#works"><span>03</span>Works</a>
+      <a class="mi" href="#studio"><span>04</span>Studio</a>
+      <a class="mi" href="#partner"><span>05</span>강사 협업</a>
+      <a class="mi" href="#apply"><span>07</span>문의 · 신청</a>
+      <a class="btn btn-gold" href="#apply" data-tab="partner">협업 문의하기</a>
+</div>
 
 <main id="top">
-<section class="hero">
+<!-- HERO -->
+<section class="hero" aria-label="돈버튼 소개">
+  <div class="hero-bg"><svg id="hwaves" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+  <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="vt">MONEY BUTTON — LONG-FORM INTERVIEW</span></div>
   <div class="wrap">
-    <div class="rv">
-      <span class="label">YouTube Original · Long-form Interview</span>
-      <h1>돈 버는 이야기가<br>시작되는 곳,<br><em>돈버튼</em></h1>
-      <p class="lead">세상에는 우리가 모르는 다양한 돈 버는 방법이 있습니다. 직장인 부업부터 온라인 창업, 사업, 투자까지. 돈버튼은 자신만의 방법으로 수익을 만들어가는 사람들의 실제 경험과 노하우를 소개합니다.</p>
-      <div class="cta">
-        <a href="#apply" class="btn btn-gold" data-tab="partner">협업 문의하기 <svg class="ar" viewBox="0 0 18 10"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-        <a href="#apply" class="btn btn-line" data-tab="story">출연 사연 신청</a>
-      </div>
-      <div class="facts">
-        <div><b>롱폼 인터뷰</b><span>1시간 편집본 기본</span></div>
-        <div><b>기획부터 업로드까지</b><span>컨셉 · 촬영 · 편집 · 발행</span></div>
-        <div><b>촬영 스튜디오</b><span>무료 대관</span></div>
+    <div>
+      <div class="hfade"><span class="eb"><i></i>YouTube Channel · Long-form Interview</span></div>
+      <h1><span class="l"><span>돈 버는 이야기가</span></span><span class="l"><span>시작되는 곳,</span></span><span class="l"><span class="gt">돈버튼</span></span></h1>
+      <div class="hfade">
+        <p class="lead">세상에는 우리가 모르는 다양한 돈 버는 방법이 있습니다. 직장인 부업부터 온라인 창업, 사업, 투자까지. 자신만의 방법으로 수익을 만든 사람들을 직접 만나, 그 과정을 처음부터 끝까지 기록합니다.</p>
+        <div class="cta">
+          <a href="#apply" class="btn btn-gold" data-tab="partner">협업 문의하기 <svg class="ar" viewBox="0 0 20 10"><path d="M0 5h18M14 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+          <a href="#apply" class="btn btn-line" data-tab="story">출연 사연 신청</a>
+        </div>
       </div>
     </div>
-    <div class="vf-wrap rv">
-      <a href="https://www.youtube.com/watch?v=9onPH6Age48" target="_blank" rel="noopener" aria-label="대표 영상 유튜브에서 보기">
-        <div class="vf">
-          <img src="https://i.ytimg.com/vi/9onPH6Age48/hqdefault.jpg" alt="">
-          <span class="grid"></span><span class="cross"></span>
-          <span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span>
-          <span class="osd rec"><i></i>REC</span>
-          <span class="osd tc" id="tc">00:00:00:00</span>
-          <span class="osd bt">MONEY BUTTON · INTERVIEW</span>
-          <span class="osd br">01:01:01</span>
-        </div>
-      </a>
-      <div class="vf-cap"><b>한국인은 아무도 안 하는 일본 1등 부업</b><span>Long-form · 1:01:01</span></div>
+    <div class="medal-wrap" id="mw">
+      <div class="medal" id="medal" role="img" aria-label="돈버튼 메달">
+        <svg class="ly" viewBox="0 0 600 600" aria-hidden="true">
+          <circle cx="300" cy="300" r="300" fill="url(#gHalo)"/>
+          <circle class="gl" cx="300" cy="300" r="291"/>
+          <circle class="hl" cx="300" cy="300" r="284"/>
+          <circle class="hl" cx="300" cy="300" r="238"/>
+          <circle class="gl" cx="300" cy="300" r="224" opacity=".7"/>
+          <circle class="gl" cx="300" cy="300" r="204" opacity=".7"/>
+          <circle class="hl" cx="300" cy="300" r="166"/>
+        </svg>
+        <svg class="ly rot" id="band" viewBox="0 0 600 600" aria-hidden="true"></svg>
+        <svg class="ly rot" id="ringt" viewBox="0 0 600 600" aria-hidden="true">
+          <defs><path id="cir" d="M300 118a182 182 0 1 1 0 364a182 182 0 1 1 0-364"/></defs>
+          <text class="ring-t"><textPath href="#cir" textLength="1130" lengthAdjust="spacing">MONEY BUTTON · LONG-FORM INTERVIEW · YOUTUBE CHANNEL · MONEY BUTTON · LONG-FORM INTERVIEW · YOUTUBE CHANNEL ·</textPath></text>
+        </svg>
+        <svg class="ly rot" id="rosette" viewBox="0 0 600 600" aria-hidden="true"></svg>
+        <svg class="ly rot" id="bezel" viewBox="0 0 600 600" aria-hidden="true"></svg>
+        <svg class="ly" viewBox="0 0 600 600">
+          <defs><clipPath id="cBtn"><circle cx="300" cy="300" r="118"/></clipPath></defs>
+          <circle class="ripple" id="ripple" cx="300" cy="300" r="118"/>
+          <g class="btnface" id="btnface" tabindex="0" role="button" aria-label="돈버튼 누르기">
+            <circle cx="300" cy="306" r="120" fill="#020806" opacity=".55"/>
+            <circle cx="300" cy="300" r="118" fill="url(#gE)"/>
+            <g id="sun" clip-path="url(#cBtn)"></g>
+            <circle cx="300" cy="300" r="118" fill="none" stroke="url(#gM)" stroke-width="2.2"/>
+            <circle cx="300" cy="300" r="108" fill="none" stroke="rgba(231,203,134,.35)" stroke-width=".7"/>
+            <circle cx="300" cy="300" r="74" fill="none" stroke="rgba(231,203,134,.25)" stroke-width=".7" stroke-dasharray="1 4"/>
+            <g transform="translate(255.6 255.6) scale(1.85)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <use href="#won" width="48" height="48" stroke="#03130E" stroke-width="3.6" transform="translate(.5 .9)" opacity=".7"/>
+              <use href="#won" width="48" height="48" stroke="url(#gWon)" stroke-width="2.6"/>
+            </g>
+            <text x="300" y="232" text-anchor="middle" style="font:400 8.5px var(--mi);letter-spacing:.42em;fill:rgba(242,243,239,.6)">PRESS</text>
+            <text x="300" y="378" text-anchor="middle" style="font:400 7.5px var(--mi);letter-spacing:.36em;fill:rgba(231,203,134,.75)">MONEY BUTTON</text>
+            <g clip-path="url(#cBtn)"><path d="M214 246a118 118 0 0 1 120-62" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="10" stroke-linecap="round" opacity=".45" style="filter:blur(3px)"/><rect class="sweep" x="150" y="160" width="120" height="280" fill="url(#gSweep)" transform="rotate(20 300 300)"/></g>
+          </g>
+        </svg>
+      </div>
+      <span class="press-cue" aria-hidden="true"><i></i>PRESS THE BUTTON<i></i></span>
+    </div>
+  </div>
+  <div class="hbar">
+    <div class="wrap">
+      <span class="scroll"><i></i>SCROLL</span>
+      <div class="specs hfade">
+        <div><svg class="ic"><use href="#i-film"/></svg><div><b>1시간 편집본 기본</b><small>LONG-FORM</small></div></div>
+        <div><svg class="ic"><use href="#i-flow"/></svg><div><b>기획부터 업로드까지</b><small>FULL PRODUCTION</small></div></div>
+        <div><svg class="ic"><use href="#i-light"/></svg><div><b>촬영 스튜디오 무료 대관</b><small>STUDIO</small></div></div>
+      </div>
+      <span class="rec"><i></i><span id="tc">00:00:00:00</span></span>
     </div>
   </div>
 </section>
 
-<div class="strip">
+<!-- 01 MANIFESTO -->
+<section class="mf" id="about">
   <div class="wrap">
-    <div><span>01</span><b>직장인 부업</b></div>
-    <div><span>02</span><b>온라인 창업</b></div>
-    <div><span>03</span><b>사업</b></div>
-    <div><span>04</span><b>투자</b></div>
+    <span class="eb rv"><span class="n">01</span><i></i>About</span>
+    <p class="big" id="mfText" data-words="누군가는 |작은 |아이디어로,| 누군가는 |새로운 |도전으로| 인생의 |기회를 |만들어갑니다." data-gold="1,2,4,5"></p>
+    <div class="sub">
+      <p class="rv">돈버튼은 그 사람들을 직접 만나, 어떻게 시작했고 무엇을 했으며 어디서 막혔는지까지 처음부터 끝까지 듣고 기록합니다. 한 사람의 방법이 온전히 전달되도록, 충분한 길이의 롱폼으로 제작합니다.</p>
+      <div class="sig rv d1"><svg><use href="#logo"/></svg>MONEY BUTTON PRODUCTION</div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 FIELDS -->
+<section class="fields" id="fields">
+  <div class="wrap">
+    <div class="fhead">
+      <div class="rv"><span class="eb"><span class="n">02</span><i></i>Fields</span><h2 class="h2">돈버튼이<br>만나는 사람들</h2></div>
+      <p class="lead rv d1">각자의 자리에서, 각자의 방법으로 수익을 만든 사람들. 네 가지 분야의 실제 경험과 노하우를 다룹니다.</p>
+    </div>
+    <div class="fgrid">
+      <article class="fd rv"><span class="idx">01</span><div class="tile cb"><svg class="ic"><use href="#i-job"/></svg></div><div><h3>직장인 부업</h3><p>퇴근 후, 주말에 시작한 두 번째 수입</p><span class="en">SIDE HUSTLE</span></div></article>
+      <article class="fd rv d1"><span class="idx">02</span><div class="tile cb"><svg class="ic"><use href="#i-shop"/></svg></div><div><h3>온라인 창업</h3><p>스마트스토어 · 구매대행 · 위탁판매</p><span class="en">ONLINE BUSINESS</span></div></article>
+      <article class="fd rv d2"><span class="idx">03</span><div class="tile cb"><svg class="ic"><use href="#i-biz"/></svg></div><div><h3>사업</h3><p>틈새시장을 찾아 키운 가게와 회사</p><span class="en">BUSINESS</span></div></article>
+      <article class="fd rv d3"><span class="idx">04</span><div class="tile cb"><svg class="ic"><use href="#i-inv"/></svg></div><div><h3>투자</h3><p>자신만의 원칙으로 자산을 불리는 방법</p><span class="en">INVESTMENT</span></div></article>
+    </div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="tr" id="mqt"></div></div>
+
+<!-- 03 WORKS -->
+<section class="works" id="works">
+  <div class="wrap">
+    <div class="fhead">
+      <div class="rv"><span class="eb"><span class="n">03</span><i></i>Works</span><h2 class="h2">최근 제작 영상</h2></div>
+      <p class="lead rv d1">길게는 1시간. 시작부터 지금까지의 과정을 한 편에 담습니다.</p>
+    </div>
+    <div class="wlay">
+      <a class="feat rv" id="feat" href="https://www.youtube.com/watch?v=9onPH6Age48" target="_blank" rel="noopener">
+        <div class="pic"><img id="featImg" alt="" src="https://i.ytimg.com/vi/9onPH6Age48/maxresdefault.jpg"></div>
+        <span class="vf"><i></i><i></i><i></i><i></i></span>
+        <span class="osd o1"><i></i>REC · INTERVIEW</span><span class="osd o2">01:01:01</span>
+        <span class="pl"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z" fill="none" stroke="#F0D28A" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+        <div class="cap"><span class="tag"><i></i>No.05 · LONG-FORM</span><h3>“머리털 나고 이렇게 쉽게 돈 버는 거 처음 봅니다..” 한국인은 아무도 안 하는 일본 1등 부업</h3></div>
+      </a>
+      <div class="rv d1">
+        <div class="wlist" id="wlist"></div>
+        <div class="wmore"><a class="btn btn-line" href="https://www.youtube.com/@moneybutton-e8s/videos" target="_blank" rel="noopener">채널 전체 영상 보기 <svg class="ar" viewBox="0 0 20 10"><path d="M0 5h18M14 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPEC -->
+<div class="spec">
+  <div class="wrap">
+    <div class="sgrid" id="sgrid">
+      <div class="sp rv"><div class="num"><span class="gt" data-count="60">60</span><small>MIN</small></div><b>기본 편집본 길이</b><p>약 1시간 분량을 기본으로 제작</p></div>
+      <div class="sp rv d1"><div class="num"><span class="gt">₩0</span></div><b>스튜디오 대관료</b><p>촬영 스튜디오 무료 대관</p></div>
+      <div class="sp rv d2"><div class="num"><span class="gt" data-count="4" data-pad="2">04</span><small>FIELDS</small></div><b>다루는 분야</b><p>부업 · 온라인 창업 · 사업 · 투자</p></div>
+      <div class="sp rv d3"><div class="num"><span class="gt" data-count="6" data-pad="2">06</span><small>STEPS</small></div><b>제작 단계</b><p>사전 미팅부터 강의 연결까지</p></div>
+    </div>
   </div>
 </div>
 
-<section class="light about" id="about">
+<!-- 04 STUDIO -->
+<section class="studio" id="studio">
   <div class="wrap">
-    <div class="rv">
-      <span class="label d">About</span>
-      <p class="quote" style="margin-top:22px">누군가는 <span>작은 아이디어</span>로,<br>누군가는 <span>새로운 도전</span>으로<br>인생의 기회를 만들어갑니다.</p>
-      <div class="rule"></div>
-      <p>돈버튼은 그 사람들을 직접 만나, 어떻게 시작했고 무엇을 했으며 어디서 막혔는지까지 처음부터 끝까지 듣고 기록합니다. 한 사람의 방법이 온전히 전달되도록 충분한 길이의 롱폼으로 제작합니다.</p>
+    <div class="shead">
+      <div class="rv"><span class="eb"><span class="n">04</span><i></i>The Studio</span><h2 class="h2">촬영 장소까지<br>준비되어 있습니다</h2></div>
+      <p class="lead rv d1">강사님은 들려주실 이야기만 준비해 오시면 됩니다. 인터뷰 촬영에 필요한 스튜디오는 무료로 대관해 드립니다.</p>
     </div>
-    <ul class="rv">
-      <li><span>01</span><div><b>직장인 부업</b><p>퇴근 후, 주말에 시작한 두 번째 수입</p></div></li>
-      <li><span>02</span><div><b>온라인 창업</b><p>스마트스토어 · 구매대행 · 위탁판매</p></div></li>
-      <li><span>03</span><div><b>사업</b><p>틈새시장을 찾아 키운 가게와 회사</p></div></li>
-      <li><span>04</span><div><b>투자</b><p>자신만의 원칙으로 자산을 불리는 방법</p></div></li>
-    </ul>
+    <div class="stage cb rv" id="stage">
+      <div class="meta"><span>FIG. 01 — INTERVIEW SET</span><span>MONEY BUTTON STUDIO</span></div>
+      <svg viewBox="0 0 1000 680" id="stsvg" aria-label="인터뷰 촬영 스튜디오 일러스트"><g class="stg" id="stg"></g><g id="lbls"></g></svg>
+      <span class="note">일러스트는 이해를 돕기 위한 예시입니다.</span>
+    </div>
+    <div class="legend" id="legend"></div>
   </div>
 </section>
 
-<section class="works" id="works">
-  <div class="wrap">
-    <div class="shead rv">
-      <div><span class="label">Works</span><h2 class="h2">최근 제작 영상</h2></div>
-      <p class="lead">길게는 1시간. 시작부터 지금까지의 과정을 한 편에 담습니다.</p>
-    </div>
-    <div class="wgrid" id="wgrid"></div>
-    <div class="more rv"><a class="btn btn-line" href="https://www.youtube.com/@moneybutton-e8s/videos" target="_blank" rel="noopener">YouTube 채널 전체 보기 <svg class="ar" viewBox="0 0 18 10"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
-  </div>
-</section>
-
+<!-- 05 PARTNER -->
 <section class="partner" id="partner">
   <div class="wrap">
-    <div class="shead rv">
-      <div><span class="label">For Instructors</span><h2 class="h2">강사님을 위한<br>영상 제작 파트너</h2></div>
-      <div><p class="lead">강의와 노하우에만 집중하실 수 있도록, 기획부터 촬영 장소까지 돈버튼 제작팀이 함께 준비합니다.</p><p class="slogan">강사의 전문성을 콘텐츠로,<br>콘텐츠를 수강생으로.</p></div>
+    <div class="phead">
+      <div class="rv"><span class="eb"><span class="n">05</span><i></i>For Instructors</span><h2 class="h2">강사님을 위한<br>영상 제작 파트너</h2></div>
+      <div class="rv d1"><p class="lead">강의와 노하우에만 집중하실 수 있도록, 기획부터 촬영 장소까지 돈버튼 제작팀이 함께 준비합니다.</p><p class="slogan"><span class="gt">강사의 전문성을 콘텐츠로,<br>콘텐츠를 수강생으로.</span></p></div>
     </div>
-    <div class="offers rv">
-      <div class="of"><span class="no">01</span>
-        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6" width="24" height="32" rx="2"/><path d="M12 15h14M12 21h14M12 27h8"/><path d="M28 34l8-14 3 1.7-8 14-3.6 1.4z"/></svg>
-        <h3>맞춤 컨셉과 기획</h3><p>강사님의 강의와 강점에 맞는 컨셉을 함께 정하고, 촬영 전에 질문과 흐름을 담은 기획안을 준비합니다.</p></div>
-      <div class="of"><span class="no">02</span>
-        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="36" height="24" rx="2"/><path d="M4 16h36M4 28h36M10 10v6M16 10v6M22 10v6M28 10v6M34 10v6M10 28v6M16 28v6M22 28v6M28 28v6M34 28v6"/><path d="M19 19v6l5-3z"/></svg>
-        <h3>1시간 편집본 기본</h3><p>강사님의 이야기와 노하우가 충분히 전달되도록, 약 1시간 분량의 편집본을 기본으로 제작합니다.</p></div>
-      <div class="of"><span class="no">03</span>
-        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h16l-3 11H8z"/><path d="M13 19v9M13 28l-6 10M13 28l6 10"/><rect x="23" y="16" width="14" height="10" rx="1.5"/><path d="M37 19l4-2v8l-4-2"/><path d="M30 26v4M30 30l-5 8M30 30l5 8"/></svg>
-        <h3>스튜디오 무료 대관</h3><p>촬영 장소 걱정은 덜어드립니다. 촬영에 필요한 스튜디오를 무료로 이용하실 수 있습니다.</p></div>
+    <div class="offers">
+      <article class="of cb rv">
+        <div class="top"><span class="n">01</span><span class="k">PLANNING</span></div>
+        <div class="ill"><svg class="oi" viewBox="0 0 160 120" aria-hidden="true">
+          <rect x="16" y="10" width="88" height="100" rx="2"/><path d="M16 26h88"/><path d="M26 18h34"/><circle cx="96" cy="18" r="2.2"/>
+          <rect x="26" y="34" width="21" height="15"/><rect x="50" y="34" width="21" height="15"/><rect x="74" y="34" width="21" height="15"/>
+          <path d="M32 45l5-6 4 4 3-3 3 5M56 45l6-7 5 7M80 44c3-6 8-6 11 0" class="fa"/>
+          <path d="M26 55h21M50 55h21M74 55h21" class="fa"/>
+          <path d="M26 68h69M26 76h69M26 84h52M26 92h60M26 100h36"/>
+          <circle cx="128" cy="30" r="4"/><path d="M125.5 33.5l-13 52M130.5 33.5l13 52"/><path d="M128 26v-6"/><path d="M110 92a26 26 0 0 0 36 0" class="fa"/><path d="M112.5 85.5l-2 6 4-2"/>
+        </svg></div>
+        <h3>맞춤 컨셉과 기획</h3><p>강사님의 강의와 강점에 맞는 컨셉을 함께 정하고, 촬영 전에 질문과 흐름을 담은 기획안을 준비합니다.</p>
+      </article>
+      <article class="of cb rv d1">
+        <div class="top"><span class="n">02</span><span class="k">EDITING</span></div>
+        <div class="ill"><svg class="oi" viewBox="0 0 160 120" aria-hidden="true">
+          <rect x="14" y="8" width="132" height="62" rx="3"/><path d="M14 16h132" class="fa"/><circle cx="20" cy="12" r="1.2"/><circle cx="25" cy="12" r="1.2"/>
+          <path d="M72 30v22l18-11z"/><text x="140" y="64" text-anchor="end">01:00:00:00</text><text x="20" y="64">REC</text>
+          <rect x="14" y="78" width="132" height="34" rx="2"/><path d="M14 89h132M14 100h132" class="fa"/>
+          <rect x="18" y="80.5" width="30" height="6.5"/><rect x="51" y="80.5" width="44" height="6.5"/><rect x="98" y="80.5" width="44" height="6.5"/>
+          <path id="wf" d="" class="fa" style="stroke:url(#gO);opacity:.8"/>
+          <path d="M84 74v42"/><path d="M80 74h8l-4 4.5z"/>
+        </svg></div>
+        <h3>1시간 편집본 기본</h3><p>강사님의 이야기와 노하우가 충분히 전달되도록, 약 1시간 분량의 편집본을 기본으로 제작합니다.</p>
+      </article>
+      <article class="of cb rv d2">
+        <div class="top"><span class="n">03</span><span class="k">STUDIO</span></div>
+        <div class="ill"><svg class="oi" viewBox="0 0 160 120" aria-hidden="true">
+          <path d="M8 106h144" class="fa"/>
+          <path d="M14 20h36l-5 26H19z"/><path d="M20 26h24" class="fa"/><path d="M32 46v40M32 86l-11 20M32 86l11 20M32 86v20"/>
+          <path d="M50 28l20 12M48 38l22 6" class="fa"/>
+          <path d="M70 54c-4 16-2 26 3 32"/><path d="M73 86h28"/><path d="M68 66c8-2 18-2 24 0"/><path d="M76 86l-4 20M98 86l4 20"/><path d="M92 66v20"/>
+          <rect x="112" y="40" width="28" height="19" rx="2"/><path d="M112 45h-10v9h10"/><circle cx="119" cy="34" r="5"/><circle cx="133" cy="34" r="5"/>
+          <path d="M126 59v27M126 86l-12 20M126 86l12 20M126 86v20"/>
+        </svg></div>
+        <h3>스튜디오 무료 대관</h3><p>촬영 장소 걱정은 덜어드립니다. 인터뷰 촬영에 필요한 스튜디오를 무료로 이용하실 수 있습니다.</p>
+      </article>
     </div>
   </div>
 </section>
 
+<!-- 06 PROCESS -->
 <section class="process" id="process">
   <div class="wrap">
-    <div class="ptitle rv"><h3>제작 프로세스</h3><span class="label">Production Flow</span></div>
-    <div class="ruler"></div>
-    <div class="steps rv">
-      <div class="st"><span class="sc">SCENE 01</span><b>사전 미팅</b><p>강의 분야와 강점, 원하시는 방향을 듣습니다</p></div>
-      <div class="st"><span class="sc">SCENE 02</span><b>컨셉 · 기획</b><p>맞춤 컨셉과 질문 흐름을 담은 기획안</p></div>
-      <div class="st"><span class="sc">SCENE 03</span><b>촬영</b><p>스튜디오 무료 대관 또는 현장 촬영</p></div>
-      <div class="st"><span class="sc">SCENE 04</span><b>편집 · 발행</b><p>1시간 편집본 기본, 공동 업로드 협의</p></div>
-      <div class="st"><span class="sc">SCENE 05</span><b>무료자료 · 단톡방</b><p>관심 있는 시청자를 한곳에 모읍니다</p></div>
-      <div class="st"><span class="sc">SCENE 06</span><b>강의로 연결</b><p>무료강의를 거쳐 강사님의 수강생으로</p></div>
+    <div class="fhead">
+      <div class="rv"><span class="eb"><span class="n">06</span><i></i>Production Flow</span><h2 class="h2">기획부터 강의까지,<br>여섯 단계</h2></div>
+      <p class="lead rv d1">한 편의 영상이 강사님의 수강생으로 이어지기까지, 돈버튼 제작팀이 단계마다 함께합니다.</p>
+    </div>
+    <div class="flow" id="flow">
+      <div class="fs"><span class="n">01</span><span class="dot"></span><svg class="ic pi"><use href="#p-meet"/></svg><div><b>사전 미팅</b><p>강의 분야와 강점, 원하시는 방향을 듣습니다</p></div></div>
+      <div class="fs"><span class="n">02</span><span class="dot"></span><svg class="ic pi"><use href="#p-plan"/></svg><div><b>컨셉 · 기획</b><p>맞춤 컨셉과 질문 흐름을 담은 기획안</p></div></div>
+      <div class="fs"><span class="n">03</span><span class="dot"></span><svg class="ic pi"><use href="#p-cam"/></svg><div><b>촬영</b><p>스튜디오 무료 대관 또는 현장 촬영</p></div></div>
+      <div class="fs"><span class="n">04</span><span class="dot"></span><svg class="ic pi"><use href="#p-edit"/></svg><div><b>편집 · 발행</b><p>1시간 편집본 기본, 공동 업로드 협의</p></div></div>
+      <div class="fs"><span class="n">05</span><span class="dot"></span><svg class="ic pi"><use href="#p-chat"/></svg><div><b>무료자료 · 단톡방</b><p>관심 있는 시청자를 한곳에 모읍니다</p></div></div>
+      <div class="fs"><span class="n">06</span><span class="dot"></span><svg class="ic pi"><use href="#p-lec"/></svg><div><b>강의로 연결</b><p>무료강의를 거쳐 강사님의 수강생으로</p></div></div>
     </div>
   </div>
 </section>
 
-<section class="light apply" id="apply">
+<!-- 07 CONTACT -->
+<section class="apply" id="apply">
   <div class="wrap">
-    <div class="side rv">
-      <span class="label d">Contact</span>
-      <h2 class="h2" style="margin-top:18px">협업 문의와<br>출연 신청</h2>
-      <p class="lead">보내주신 내용은 제작팀이 직접 검토하고, 진행이 가능한 경우 남겨주신 연락처로 연락드립니다.</p>
-      <div class="contact">
-        <div><span>강사 · 교육 기업</span><b>영상 협업 문의</b></div>
-        <div><span>시청자</span><b>출연 사연 신청</b></div>
-        <div><span>YouTube</span><a href="https://www.youtube.com/@moneybutton-e8s" target="_blank" rel="noopener">@moneybutton-e8s</a></div>
+    <div class="agrid">
+      <div class="rv">
+        <span class="eb"><span class="n">07</span><i></i>Contact</span>
+        <h2 class="h2">협업 문의와<br>출연 신청</h2>
+        <p class="lead" style="margin-top:28px">보내주신 내용은 제작팀이 직접 검토하고, 진행이 가능한 경우 남겨주신 연락처로 연락드립니다.</p>
+        <div class="clist">
+          <div class="ci"><div class="tile"><svg class="ic"><use href="#p-lec"/></svg></div><div><span>INSTRUCTORS</span><b>강사 · 교육 기업 영상 협업 문의</b></div></div>
+          <div class="ci"><div class="tile"><svg class="ic"><use href="#i-mic"/></svg></div><div><span>GUESTS</span><b>시청자 출연 사연 신청</b></div></div>
+          <div class="ci"><div class="tile"><svg class="ic"><use href="#i-play"/></svg></div><div><span>YOUTUBE</span><a href="https://www.youtube.com/@moneybutton-e8s" target="_blank" rel="noopener">@moneybutton-e8s</a></div></div>
+        </div>
       </div>
-    </div>
-    <div class="rv">
-      <div class="tabs" role="tablist">
-        <button class="tab" role="tab" id="t-partner" aria-controls="f-partner" aria-selected="true">강사 · 협업 문의</button>
-        <button class="tab" role="tab" id="t-story" aria-controls="f-story" aria-selected="false">출연 사연 신청</button>
-      </div>
-      <div class="fbox">
-      <form id="f-partner" data-type="협업" role="tabpanel" aria-labelledby="t-partner" novalidate>
-        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="f"><label for="p-name">담당자 이름<span class="req">*</span></label><input id="p-name" name="이름" required maxlength="40" autocomplete="name"></div>
-        <div class="f"><label for="p-org">강사명 · 회사(브랜드)명<span class="req">*</span></label><input id="p-org" name="소속" required maxlength="60" autocomplete="organization"></div>
-        <div class="f"><label for="p-phone">연락처<span class="req">*</span></label><input id="p-phone" name="연락처" required inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" pattern="[0-9\-\s+]{9,16}"></div>
-        <div class="f"><label for="p-mail">이메일</label><input id="p-mail" name="이메일" type="email" autocomplete="email" placeholder="name@example.com"></div>
-        <div class="f full"><span class="lab">강의 분야<span class="req">*</span></span>
-          <div class="seg">
-            <input type="radio" name="분야" id="p-c1" value="구매대행·위탁판매" required><label for="p-c1">구매대행·위탁판매</label>
-            <input type="radio" name="분야" id="p-c2" value="스마트스토어·쿠팡"><label for="p-c2">스마트스토어·쿠팡</label>
-            <input type="radio" name="분야" id="p-c3" value="AI·콘텐츠"><label for="p-c3">AI·콘텐츠</label>
-            <input type="radio" name="분야" id="p-c4" value="블로그·SNS"><label for="p-c4">블로그·SNS</label>
-            <input type="radio" name="분야" id="p-c5" value="창업·사업"><label for="p-c5">창업·사업</label>
-            <input type="radio" name="분야" id="p-c6" value="투자·재테크"><label for="p-c6">투자·재테크</label>
-            <input type="radio" name="분야" id="p-c7" value="기타"><label for="p-c7">기타</label>
-          </div></div>
-        <div class="f"><label for="p-price">대표 유료강의 가격대</label>
-          <select id="p-price" name="강의가격"><option value="">선택</option><option>30만원 미만</option><option>30~100만원</option><option>100~300만원</option><option>300만원 이상</option><option>유료강의 준비 중</option></select></div>
-        <div class="f"><label for="p-free">무료강의(라이브) 운영</label>
-          <select id="p-free" name="무료강의"><option value="">선택</option><option>운영 중</option><option>준비 중</option><option>없음</option></select></div>
-        <div class="f"><label for="p-proof">수익 · 성과 자료</label>
-          <select id="p-proof" name="증빙"><option value="">선택</option><option>매출·수익 화면 제공 가능</option><option>수강생 성과 자료 있음</option><option>협의 필요</option></select></div>
-        <div class="f"><label for="p-funnel">단톡방 · 신청 링크 운영</label>
-          <select id="p-funnel" name="퍼널운영"><option value="">선택</option><option>직접 운영 중</option><option>돈버튼에 맡기고 싶음</option><option>상의 후 결정</option></select></div>
-        <div class="f full"><label for="p-link">강의 · 채널 링크</label><input id="p-link" name="링크" placeholder="강의 상세페이지, 유튜브, 블로그 등"></div>
-        <div class="f full"><label for="p-msg">문의 내용<span class="req">*</span></label><textarea id="p-msg" name="문의" required maxlength="3000" placeholder="강의 소개, 원하시는 일정, 궁금한 점을 적어주세요."></textarea></div>
-        <div class="agree"><label><input type="checkbox" name="동의" value="동의함" required> 개인정보 수집·이용에 동의합니다 (필수)</label>
-          <p>수집 항목: 이름, 소속, 연락처, 이메일, 작성 내용 · 목적: 협업 검토 및 연락 · 보유 기간: 검토 완료 후 1년, 요청 시 즉시 삭제. 동의하지 않으실 수 있으며, 이 경우 신청이 어렵습니다.</p></div>
-        <div class="submit"><span class="msg" aria-live="polite"></span><button class="btn btn-ink" type="submit">문의 보내기 <svg class="ar" viewBox="0 0 18 10"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
-      </form>
-
-      <form id="f-story" data-type="사연" role="tabpanel" aria-labelledby="t-story" hidden novalidate>
-        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="f"><label for="s-name">이름(닉네임)<span class="req">*</span></label><input id="s-name" name="이름" required maxlength="40" autocomplete="name"></div>
-        <div class="f"><label for="s-phone">연락처<span class="req">*</span></label><input id="s-phone" name="연락처" required inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" pattern="[0-9\-\s+]{9,16}"></div>
-        <div class="f full"><span class="lab">어떤 이야기인가요?<span class="req">*</span></span>
-          <div class="seg">
-            <input type="radio" name="분야" id="s-c1" value="직장인 부업" required><label for="s-c1">직장인 부업</label>
-            <input type="radio" name="분야" id="s-c2" value="온라인 창업"><label for="s-c2">온라인 창업</label>
-            <input type="radio" name="분야" id="s-c3" value="사업"><label for="s-c3">사업</label>
-            <input type="radio" name="분야" id="s-c4" value="투자"><label for="s-c4">투자</label>
-            <input type="radio" name="분야" id="s-c5" value="기타"><label for="s-c5">기타</label>
-          </div></div>
-        <div class="f"><label for="s-since">시작한 지 얼마나 됐나요?</label>
-          <select id="s-since" name="경력"><option value="">선택</option><option>6개월 미만</option><option>6개월~1년</option><option>1~3년</option><option>3년 이상</option></select></div>
-        <div class="f"><label for="s-proof">수익 화면을 보여주실 수 있나요?</label>
-          <select id="s-proof" name="증빙"><option value="">선택</option><option>네, 가능해요</option><option>일부 가능해요</option><option>어려워요</option></select></div>
-        <div class="f full"><label for="s-story">들려주고 싶은 이야기<span class="req">*</span></label><textarea id="s-story" name="사연" required maxlength="3000" placeholder="어떻게 시작했는지, 지금은 어떤지, 어떤 점이 특별한지 편하게 적어주세요."></textarea></div>
-        <div class="f full"><label for="s-link">참고 링크 (SNS · 블로그 · 스토어 등)</label><input id="s-link" name="링크" placeholder="https://"></div>
-        <div class="agree"><label><input type="checkbox" name="동의" value="동의함" required> 개인정보 수집·이용에 동의합니다 (필수)</label>
-          <p>수집 항목: 이름(닉네임), 연락처, 작성 내용 · 목적: 출연 검토 및 연락 · 보유 기간: 검토 완료 후 1년, 요청 시 즉시 삭제. 동의하지 않으실 수 있으며, 이 경우 신청이 어렵습니다.</p></div>
-        <div class="submit"><span class="msg" aria-live="polite"></span><button class="btn btn-ink" type="submit">신청 보내기 <svg class="ar" viewBox="0 0 18 10"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
-      </form>
-
-      <div class="done" id="done" role="status">
-        <svg class="mk" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="28" cy="28" r="26"/><path d="M17 29l7 7 15-16" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>접수되었습니다</h3>
-        <p>보내주신 내용을 검토한 뒤, 남겨주신 연락처로 연락드리겠습니다.</p>
-        <a class="btn btn-ink" href="https://www.youtube.com/@moneybutton-e8s" target="_blank" rel="noopener">돈버튼 채널 보기</a>
-      </div>
+      <div class="fbox cb rv d1">
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" id="t-partner" aria-controls="f-partner" aria-selected="true"><span>A</span>강사 · 협업 문의</button>
+          <button class="tab" role="tab" id="t-story" aria-controls="f-story" aria-selected="false"><span>B</span>출연 사연 신청</button>
+        </div>
+        <form id="f-partner" data-type="협업" role="tabpanel" aria-labelledby="t-partner" novalidate>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="f"><label for="p-name">담당자 이름<span class="req">*</span></label><input id="p-name" name="이름" required maxlength="40" autocomplete="name"></div>
+          <div class="f"><label for="p-org">강사명 · 회사(브랜드)명<span class="req">*</span></label><input id="p-org" name="소속" required maxlength="60" autocomplete="organization"></div>
+          <div class="f"><label for="p-phone">연락처<span class="req">*</span></label><input id="p-phone" name="연락처" required inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" pattern="[0-9\-\s+]{9,16}"></div>
+          <div class="f"><label for="p-mail">이메일</label><input id="p-mail" name="이메일" type="email" autocomplete="email" placeholder="name@example.com"></div>
+          <div class="f full"><span class="lab">강의 분야<span class="req">*</span></span>
+            <div class="seg">
+              <input type="radio" name="분야" id="p-c1" value="구매대행·위탁판매" required><label for="p-c1">구매대행·위탁판매</label>
+              <input type="radio" name="분야" id="p-c2" value="스마트스토어·쿠팡"><label for="p-c2">스마트스토어·쿠팡</label>
+              <input type="radio" name="분야" id="p-c3" value="AI·콘텐츠"><label for="p-c3">AI·콘텐츠</label>
+              <input type="radio" name="분야" id="p-c4" value="블로그·SNS"><label for="p-c4">블로그·SNS</label>
+              <input type="radio" name="분야" id="p-c5" value="창업·사업"><label for="p-c5">창업·사업</label>
+              <input type="radio" name="분야" id="p-c6" value="투자·재테크"><label for="p-c6">투자·재테크</label>
+              <input type="radio" name="분야" id="p-c7" value="기타"><label for="p-c7">기타</label>
+            </div></div>
+          <div class="f"><label for="p-price">대표 유료강의 가격대</label>
+            <select id="p-price" name="강의가격"><option value="">선택</option><option>30만원 미만</option><option>30~100만원</option><option>100~300만원</option><option>300만원 이상</option><option>유료강의 준비 중</option></select></div>
+          <div class="f"><label for="p-free">무료강의(라이브) 운영</label>
+            <select id="p-free" name="무료강의"><option value="">선택</option><option>운영 중</option><option>준비 중</option><option>없음</option></select></div>
+          <div class="f"><label for="p-proof">수익 · 성과 자료</label>
+            <select id="p-proof" name="증빙"><option value="">선택</option><option>매출·수익 화면 제공 가능</option><option>수강생 성과 자료 있음</option><option>협의 필요</option></select></div>
+          <div class="f"><label for="p-funnel">단톡방 · 신청 링크 운영</label>
+            <select id="p-funnel" name="퍼널운영"><option value="">선택</option><option>직접 운영 중</option><option>돈버튼에 맡기고 싶음</option><option>상의 후 결정</option></select></div>
+          <div class="f full"><label for="p-link">강의 · 채널 링크</label><input id="p-link" name="링크" placeholder="강의 상세페이지, 유튜브, 블로그 등"></div>
+          <div class="f full"><label for="p-msg">문의 내용<span class="req">*</span></label><textarea id="p-msg" name="문의" required maxlength="3000" placeholder="강의 소개, 원하시는 일정, 궁금한 점을 적어주세요."></textarea></div>
+          <div class="agree"><label><input type="checkbox" name="동의" value="동의함" required> 개인정보 수집·이용에 동의합니다 (필수)</label>
+            <p>수집 항목: 이름, 소속, 연락처, 이메일, 작성 내용 · 목적: 협업 검토 및 연락 · 보유 기간: 검토 완료 후 1년, 요청 시 즉시 삭제. 동의하지 않으실 수 있으며, 이 경우 신청이 어렵습니다.</p></div>
+          <div class="submit"><span class="msg" aria-live="polite"></span><button class="btn btn-gold" type="submit">문의 보내기 <svg class="ar" viewBox="0 0 20 10"><path d="M0 5h18M14 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></div>
+        </form>
+        <form id="f-story" data-type="사연" role="tabpanel" aria-labelledby="t-story" hidden novalidate>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="f"><label for="s-name">이름(닉네임)<span class="req">*</span></label><input id="s-name" name="이름" required maxlength="40" autocomplete="name"></div>
+          <div class="f"><label for="s-phone">연락처<span class="req">*</span></label><input id="s-phone" name="연락처" required inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" pattern="[0-9\-\s+]{9,16}"></div>
+          <div class="f full"><span class="lab">어떤 이야기인가요?<span class="req">*</span></span>
+            <div class="seg">
+              <input type="radio" name="분야" id="s-c1" value="직장인 부업" required><label for="s-c1">직장인 부업</label>
+              <input type="radio" name="분야" id="s-c2" value="온라인 창업"><label for="s-c2">온라인 창업</label>
+              <input type="radio" name="분야" id="s-c3" value="사업"><label for="s-c3">사업</label>
+              <input type="radio" name="분야" id="s-c4" value="투자"><label for="s-c4">투자</label>
+              <input type="radio" name="분야" id="s-c5" value="기타"><label for="s-c5">기타</label>
+            </div></div>
+          <div class="f"><label for="s-since">시작한 지 얼마나 됐나요?</label>
+            <select id="s-since" name="경력"><option value="">선택</option><option>6개월 미만</option><option>6개월~1년</option><option>1~3년</option><option>3년 이상</option></select></div>
+          <div class="f"><label for="s-proof">수익 화면을 보여주실 수 있나요?</label>
+            <select id="s-proof" name="증빙"><option value="">선택</option><option>네, 가능해요</option><option>일부 가능해요</option><option>어려워요</option></select></div>
+          <div class="f full"><label for="s-story">들려주고 싶은 이야기<span class="req">*</span></label><textarea id="s-story" name="사연" required maxlength="3000" placeholder="어떻게 시작했는지, 지금은 어떤지, 어떤 점이 특별한지 편하게 적어주세요."></textarea></div>
+          <div class="f full"><label for="s-link">참고 링크 (SNS · 블로그 · 스토어 등)</label><input id="s-link" name="링크" placeholder="https://"></div>
+          <div class="agree"><label><input type="checkbox" name="동의" value="동의함" required> 개인정보 수집·이용에 동의합니다 (필수)</label>
+            <p>수집 항목: 이름(닉네임), 연락처, 작성 내용 · 목적: 출연 검토 및 연락 · 보유 기간: 검토 완료 후 1년, 요청 시 즉시 삭제. 동의하지 않으실 수 있으며, 이 경우 신청이 어렵습니다.</p></div>
+          <div class="submit"><span class="msg" aria-live="polite"></span><button class="btn btn-gold" type="submit">신청 보내기 <svg class="ar" viewBox="0 0 20 10"><path d="M0 5h18M14 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></div>
+        </form>
+        <div class="done" id="done" role="status">
+          <svg viewBox="0 0 88 88" fill="none" stroke="url(#gO)" stroke-width="1.2"><circle cx="44" cy="44" r="42"/><circle cx="44" cy="44" r="34" opacity=".5"/><path d="M29 45l10 10 21-22" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>접수되었습니다</h3>
+          <p>보내주신 내용을 검토한 뒤, 남겨주신 연락처로 연락드리겠습니다.</p>
+          <a class="btn btn-line" href="https://www.youtube.com/@moneybutton-e8s" target="_blank" rel="noopener">돈버튼 채널 보기</a>
+        </div>
       </div>
     </div>
   </div>
@@ -445,56 +808,247 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:90px 0 40px
 
 <footer>
   <div class="wrap">
-    <div class="ft">
-      <p class="big">당신의 새로운 수익을 위한<br>첫 번째 버튼, <em>돈버튼</em></p>
+    <div class="ftop">
+      <p class="big">당신의 새로운 수익을 위한<br>첫 번째 버튼, <span class="gt">돈버튼</span></p>
       <div class="links">
         <a class="btn btn-gold" href="https://www.youtube.com/@moneybutton-e8s?sub_confirmation=1" target="_blank" rel="noopener">YouTube 구독하기</a>
         <a class="btn btn-line" href="#apply" data-tab="partner">협업 문의</a>
       </div>
     </div>
-    <div class="fb">
-      <p>영상 속 수익은 출연자 개인의 사례이며, 결과는 사람마다 다를 수 있습니다. 대가를 받은 협업 영상에는 유료광고임을 표시합니다.</p>
-      <p>© 2026 MONEY BUTTON. All rights reserved.</p>
+    <div class="word" aria-hidden="true"><svg viewBox="0 0 1200 120"><text x="0" y="104" textLength="1200" lengthAdjust="spacingAndGlyphs">MONEY BUTTON</text></svg></div>
+    <div class="fbot">
+      <p>영상 속 수익은 출연자 개인의 사례이며, 결과는 사람마다 다를 수 있습니다.<br>대가를 받은 협업 영상에는 유료광고임을 표시합니다.</p>
+      <p class="c">© 2026 MONEY BUTTON</p>
     </div>
   </div>
 </footer>
 
 <script>
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzu0IJzQfHqL2fb2rna-MDCyCdCpqNdMQLoeg59zXOUy-jcP5L8ZAiA2nFCXoY60Jc9sw/exec';
-const VIDEOS = [
-  ['9onPH6Age48','"머리털 나고 이렇게 쉽게 돈 버는 거 처음 봅니다.." 한국인은 아무도 안 하는 일본 1등 부업','1:01:01',1,'05'],
-  ['HoujkvsAZtI','"이제 난 망했구나.." 빚 1억 99년생 개꿀 제품 4개로 월 4천, 평생연금 버는 중','1:02:29',1,'01'],
-  ['u-QTMAZgJkU','‘5분동안 클릭만 하는’ 부업으로 학생들이랑 공장돌려서 4800만원 번 미친 학원원장님','20:14',0,'04'],
-  ['EThB8SMWxhM','연예인 드나드는 청담동 미용실 때려치고 틈새시장 발견해서 월 8천씩 팔아요','22:29',0,'03'],
-  ['9_FulWhM3AQ','“이거 하나로 아파트 샀어요” 2026년 제일 쉬운 억소리 나는 왕초보 부업','25:50',0,'02']
-];
+const NS = 'http://www.w3.org/2000/svg';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const f1 = n => n.toFixed(1);
+const mk = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; };
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-document.getElementById('wgrid').innerHTML = VIDEOS.map(([id,t,d,long,no]) => `
-  <a class="w rv${long?' big':''}" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">
-    <div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""><span class="dur">${d}</span>${long?'<span class="lf">LONG-FORM</span>':''}</div>
-    <div class="meta"><span>No.${no}</span><h3>${esc(t)}</h3></div>
-  </a>`).join('');
 
-/* header */
-const hd = document.getElementById('hd'), mt = document.getElementById('mt');
-const onS = () => hd.classList.toggle('solid', scrollY > 20); addEventListener('scroll', onS, {passive:true}); onS();
-mt.onclick = () => { const o = hd.classList.toggle('open'); mt.setAttribute('aria-expanded', o); };
-document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => hd.classList.remove('open')));
+/* ---------- medallion ---------- */
+(() => {
+  const C = 300, bez = document.getElementById('bezel'), band = document.getElementById('band'), ros = document.getElementById('rosette'), sun = document.getElementById('sun');
+  let d = '';
+  for (let i = 0; i < 120; i++) { const a = i / 120 * Math.PI * 2, r1 = i % 10 === 0 ? 262 : i % 5 === 0 ? 268 : 273, r2 = 279; d += `M${f1(C + r1 * Math.sin(a))} ${f1(C - r1 * Math.cos(a))}L${f1(C + r2 * Math.sin(a))} ${f1(C - r2 * Math.cos(a))}`; }
+  mk('path', {d, class:'tk'}, bez);
+  for (let i = 1; i <= 12; i++) { const t = mk('text', {class:'bn', x:C, y:C - 246, 'text-anchor':'middle', transform:`rotate(${i * 30} ${C} ${C})`}, bez); t.textContent = String(i * 5).padStart(2, '0'); }
+  for (let k = 0; k < 12; k++) { let p = ''; for (let j = 0; j <= 720; j++) { const t = j / 720 * Math.PI * 2, r = 214 + 7.5 * Math.sin(22 * t + k * Math.PI / 6); p += (j ? 'L' : 'M') + f1(C + r * Math.cos(t)) + ' ' + f1(C + r * Math.sin(t)); } mk('path', {d:p + 'Z'}, band); }
+  const R = 100, r = 20, dd = 46, n = (R + r) / r;
+  for (let k = 0; k < 16; k++) { const o = k / 16 * (Math.PI * 2 / 6), co = Math.cos(o), so = Math.sin(o); let p = ''; for (let j = 0; j <= 900; j++) { const t = j / 900 * Math.PI * 2, x = (R + r) * Math.cos(t) - dd * Math.cos(n * t), y = (R + r) * Math.sin(t) - dd * Math.sin(n * t); p += (j ? 'L' : 'M') + f1(C + x * co - y * so) + ' ' + f1(C + x * so + y * co); } mk('path', {d:p + 'Z'}, ros); }
+  let s = ''; for (let i = 0; i < 160; i++) { const a = i / 160 * Math.PI * 2; s += `M${f1(C + 22 * Math.cos(a))} ${f1(C + 22 * Math.sin(a))}L${f1(C + 118 * Math.cos(a))} ${f1(C + 118 * Math.sin(a))}`; }
+  mk('path', {d:s}, sun);
 
-/* timecode */
-const tc = document.getElementById('tc'); const t0 = performance.now();
-const pad = n => String(n).padStart(2, '0');
-const tick = () => { const ms = performance.now() - t0, s = Math.floor(ms / 1000); tc.textContent = `${pad(Math.floor(s/3600))}:${pad(Math.floor(s/60)%60)}:${pad(s%60)}:${pad(Math.floor(ms/1000*30)%30)}`; requestAnimationFrame(tick); };
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) tick();
+  const medal = document.getElementById('medal'), mw = document.getElementById('mw'), face = document.getElementById('btnface'), rip = document.getElementById('ripple');
+  const press = () => { face.classList.add('press'); rip.classList.remove('go'); void rip.getBoundingClientRect(); rip.classList.add('go'); setTimeout(() => face.classList.remove('press'), 220); };
+  face.addEventListener('click', press);
+  face.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); press(); } });
+  if (!RM) {
+    const rt = document.getElementById('ringt'); let vis = true; new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(mw);
+    const loop = t => { if (vis) { const sy = scrollY; bez.style.transform = `rotate(${(t / 1000 * 1.2 + sy * .08) % 360}deg)`; ros.style.transform = `rotate(${(-t / 1000 * .8 - sy * .03) % 360}deg)`; band.style.transform = `rotate(${(t / 1000 * .35) % 360}deg)`; rt.style.transform = `rotate(${(-t / 1000 * .5) % 360}deg)`; } requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      mw.addEventListener('pointermove', e => { const b = mw.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5; medal.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`; });
+      mw.addEventListener('pointerleave', () => { medal.style.transform = ''; });
+    }
+  }
+})();
 
-/* tabs */
-const tabs = {partner:[document.getElementById('t-partner'),document.getElementById('f-partner')], story:[document.getElementById('t-story'),document.getElementById('f-story')]};
+/* ---------- hero waves ---------- */
+(() => {
+  const svg = document.getElementById('hwaves'); let out = '';
+  for (let k = 0; k < 34; k++) { let p = ''; for (let x = 0; x <= 1600; x += 10) { const y = 60 + k * 24 + 40 * Math.sin(x / 190 + k * .32) + 22 * Math.sin(x / 83 - k * .21); p += (x ? 'L' : 'M') + x + ' ' + f1(y); } out += `<path d="${p}"/>`; }
+  svg.innerHTML = out;
+})();
+
+/* ---------- timecode ---------- */
+(() => {
+  const tc = document.getElementById('tc'), t0 = performance.now(), pad = n => String(n).padStart(2, '0');
+  const tick = () => { const ms = performance.now() - t0, s = Math.floor(ms / 1000); tc.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(Math.floor(ms / 1000 * 30) % 30)}`; requestAnimationFrame(tick); };
+  if (!RM) tick();
+})();
+
+/* ---------- manifesto words ---------- */
+(() => {
+  const el = document.getElementById('mfText'), parts = el.dataset.words.split('|'), gold = el.dataset.gold.split(',').map(Number);
+  el.innerHTML = parts.map((w, i) => `<span class="w${gold.includes(i) ? ' g' : ''}">${esc(w)}</span>`).join('').replace('아이디어로,</span>', '아이디어로,</span><br>').replace('도전으로</span>', '도전으로</span><br>');
+  const ws = [...el.querySelectorAll('.w')];
+  const upd = () => { const b = el.getBoundingClientRect(), vh = innerHeight; const p = Math.min(1, Math.max(0, (vh * .82 - b.top) / (b.height + vh * .35))); const k = Math.round(p * ws.length * 1.15); ws.forEach((w, i) => w.classList.toggle('on', i < k)); };
+  if (RM) ws.forEach(w => w.classList.add('on')); else { addEventListener('scroll', upd, {passive:true}); addEventListener('resize', upd); upd(); }
+})();
+
+/* ---------- marquee ---------- */
+(() => {
+  const words = ['LONG-FORM INTERVIEW', 'SIDE HUSTLE', 'ONLINE BUSINESS', 'BUSINESS', 'INVESTMENT'];
+  const sep = '<svg viewBox="0 0 40 40"><use href="#logo"/></svg>';
+  const one = words.map((w, i) => `<span class="${i === 0 ? 'fill' : ''}">${w}</span>${sep}`).join('');
+  document.getElementById('mqt').innerHTML = one + one;
+})();
+
+/* ---------- works ---------- */
+(() => {
+  const V = [
+    ['HoujkvsAZtI','“이제 난 망했구나..” 빚 1억 99년생 개꿀 제품 4개로 월 4천, 평생연금 버는 중','1:02:29','01',1],
+    ['9_FulWhM3AQ','“이거 하나로 아파트 샀어요” 2026년 제일 쉬운 억소리 나는 왕초보 부업','25:50','02',0],
+    ['EThB8SMWxhM','연예인 드나드는 청담동 미용실 때려치고 틈새시장 발견해서 월 8천씩 팔아요','22:29','03',0],
+    ['u-QTMAZgJkU','‘5분동안 클릭만 하는’ 부업으로 학생들이랑 공장돌려서 4800만원 번 미친 학원원장님','20:14','04',0]
+  ];
+  document.getElementById('wlist').innerHTML = V.map(([id, t, d, no, lf]) => `
+    <a class="wi" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">
+      <span class="n">${no}</span>
+      <span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""></span>
+      <span><h4>${esc(t)}</h4><span class="d"><b>${lf ? 'LONG-FORM' : 'INTERVIEW'}</b>${d}</span></span>
+    </a>`).join('');
+  const fi = document.getElementById('featImg');
+  const fb = () => { if (!fi.dataset.fb) { fi.dataset.fb = 1; fi.src = 'https://i.ytimg.com/vi/9onPH6Age48/hqdefault.jpg'; } };
+  fi.addEventListener('error', fb); fi.addEventListener('load', () => { if (fi.naturalWidth < 400) fb(); });
+  if (fi.complete && fi.naturalWidth && fi.naturalWidth < 400) fb();
+})();
+
+/* ---------- edit waveform ---------- */
+(() => {
+  let d = ''; for (let i = 0; i < 60; i++) { const x = 18 + i * 2.1, h = 1.2 + Math.abs(Math.sin(i * .9) * 3.2 + Math.sin(i * .37) * 1.8); d += `M${f1(x)} ${f1(106 - h)}V${f1(106 + h * .6)}`; }
+  document.getElementById('wf').setAttribute('d', d);
+})();
+
+/* ---------- studio illustration ---------- */
+(() => {
+  const g = document.getElementById('stg'), L = document.getElementById('lbls');
+  const s = 34, cx = 470, cy = 262;
+  const P = (x, y, z = 0) => [cx + (x - y) * .866 * s, cy + (x + y) * .5 * s - z * s];
+  const pt = p => { const q = P(...p); return f1(q[0]) + ' ' + f1(q[1]); };
+  let i = 0;
+  const path = (d, cls = '') => { const e = mk('path', {d, class:'d ' + cls, pathLength:1}, g); e.style.transitionDelay = Math.min(i++ * 14, 1600) + 'ms'; return e; };
+  const ln = (a, cls) => path('M' + a.map(pt).join('L'), cls);
+  const pg = (a, cls = '') => path('M' + a.map(pt).join('L') + 'Z', 'f ' + cls);
+  const box = (x0, y0, z0, x1, y1, z1, cls = '') => {
+    pg([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]], cls);
+    pg([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]], cls);
+    pg([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]], cls);
+  };
+  const ring = (fn, n = 48) => { const a = []; for (let k = 0; k <= n; k++) a.push(fn(k / n * Math.PI * 2)); return a; };
+  const tripod = (x, y, h) => { ln([[x,y,0.05],[x,y,h]]); ln([[x,y,h*.42],[x-.55,y+.32,0]]); ln([[x,y,h*.42],[x+.55,y+.32,0]]); ln([[x,y,h*.42],[x,y-.62,0]]); };
+
+  // floor grid
+  for (let x = 1; x < 12; x++) ln([[x,0,0],[x,10,0]], 'fa');
+  for (let y = 1; y < 10; y++) ln([[0,y,0],[12,y,0]], 'fa');
+  // walls
+  ln([[0,10,0],[0,0,0],[12,0,0]]);
+  ln([[0,10,6],[0,0,6],[12,0,6]]);
+  ln([[0,0,0],[0,0,6]]); ln([[0,10,0],[0,10,6]]); ln([[12,0,0],[12,0,6]]);
+  ln([[0,0,.7],[0,10,.7]], 'fa'); ln([[0,0,.7],[12,0,.7]], 'fa');
+  for (let y = 1.25; y < 10; y += 1.25) ln([[0,y,.7],[0,y,3.75]], 'fa');
+  ln([[0,0,3.85],[0,10,3.85]], 'fa'); ln([[0,0,5.15],[0,10,5.15]], 'fa');
+  for (let x = 1.5; x < 12; x += 1.5) ln([[x,0,.7],[x,0,1.3]], 'fa');
+  // wall medallion (right wall) + sign (left wall)
+  const MX = 5.0, MZ = 3.9;
+  ln(ring(t => [MX + .95 * Math.cos(t), 0, MZ + .95 * Math.sin(t)]));
+  ln(ring(t => [MX + .66 * Math.cos(t), 0, MZ + .66 * Math.sin(t)]), 'fa');
+  for (let k = 0; k < 24; k++) { const t = k / 24 * Math.PI * 2; ln([[MX + .78 * Math.cos(t), 0, MZ + .78 * Math.sin(t)], [MX + .9 * Math.cos(t), 0, MZ + .9 * Math.sin(t)]], 'fa'); }
+  ln([[MX-.28,0,MZ+.25],[MX-.16,0,MZ-.28],[MX,0,MZ+.12],[MX+.16,0,MZ-.28],[MX+.28,0,MZ+.25]]); ln([[MX-.38,0,MZ+.04],[MX+.38,0,MZ+.04]]); ln([[MX-.38,0,MZ-.08],[MX+.38,0,MZ-.08]]);
+  const sp = P(0, 8.9, 4.25); const sign = mk('text', {class:'sign', transform:`matrix(.866 -.5 0 1 ${f1(sp[0])} ${f1(sp[1])})`}, g); sign.textContent = 'MONEY BUTTON';
+  // softbox L (faces +x)
+  tripod(1.8, 7.6, 2.4); box(1.5, 7.0, 2.3, 1.95, 8.2, 3.7); pg([[1.95,7.15,2.45],[1.95,8.05,2.45],[1.95,8.05,3.55],[1.95,7.15,3.55]], 'lit');
+  // softbox R (faces +y)
+  tripod(9.8, 1.8, 2.4); box(9.2, 1.5, 2.3, 10.4, 1.95, 3.7); pg([[9.35,1.95,2.45],[10.25,1.95,2.45],[10.25,1.95,3.55],[9.35,1.95,3.55]], 'lit');
+  // light beams
+  ln([[1.95,7.6,3.0],[4.1,5.6,1.6]], 'fa'); ln([[9.8,1.95,3.0],[7.7,4.6,1.6]], 'fa');
+  // rug
+  ln(ring(t => [6 + 2.7 * Math.cos(t), 5.2 + 2.1 * Math.sin(t), 0], 64), 'fa');
+  ln(ring(t => [6 + 2.5 * Math.cos(t), 5.2 + 1.9 * Math.sin(t), 0], 64), 'fa');
+  // chair A (faces +x)
+  const legs = (x0, y0, x1, y1, z) => { ln([[x0,y0,z],[x0,y0,0]]); ln([[x1,y0,z],[x1,y0,0]]); ln([[x0,y1,z],[x0,y1,0]]); ln([[x1,y1,z],[x1,y1,0]]); };
+  legs(3.65, 4.62, 4.75, 5.78, .72);
+  box(3.5, 4.55, .72, 3.72, 5.85, 2.05);
+  box(3.6, 4.5, .72, 4.8, 4.66, 1.28);
+  box(3.72, 4.66, .72, 4.8, 5.74, .98);
+  box(3.6, 5.74, .72, 4.8, 5.9, 1.28);
+  // table
+  ln([[6,5.2,0],[6,5.2,.9]]); ln(ring(t => [6 + .32 * Math.cos(t), 5.2 + .32 * Math.sin(t), 0], 32));
+  pg(ring(t => [6 + .58 * Math.cos(t), 5.2 + .58 * Math.sin(t), .9], 40).slice(0, -1));
+  ln(ring(t => [5.82 + .09 * Math.cos(t), 5.05 + .09 * Math.sin(t), .9], 16)); ln([[5.82,4.96,.9],[5.82,4.96,1.06]]); ln(ring(t => [5.82 + .09 * Math.cos(t), 5.05 + .09 * Math.sin(t), 1.06], 16));
+  ln(ring(t => [6.2 + .09 * Math.cos(t), 5.38 + .09 * Math.sin(t), .9], 16)); ln(ring(t => [6.2 + .09 * Math.cos(t), 5.38 + .09 * Math.sin(t), 1.06], 16));
+  // chair B (faces -x)
+  legs(7.25, 4.62, 8.35, 5.78, .72);
+  box(7.2, 4.5, .72, 8.4, 4.66, 1.28);
+  box(7.2, 4.66, .72, 8.28, 5.74, .98);
+  box(8.28, 4.55, .72, 8.5, 5.85, 2.05);
+  box(7.2, 5.74, .72, 8.4, 5.9, 1.28);
+  // camera B (faces -x)
+  tripod(10.5, 5.2, 1.9);
+  box(9.7, 5.05, 2.02, 10.1, 5.35, 2.34);
+  box(10.1, 4.92, 1.9, 10.95, 5.48, 2.46);
+  ln([[10.3,5.2,2.46],[10.3,5.2,2.66],[10.8,5.2,2.66],[10.8,5.2,2.46]]);
+  ln(ring(t => [9.7, 5.2 + .13 * Math.cos(t), 2.18 + .13 * Math.sin(t)], 20));
+  // camera A (faces -y)
+  tripod(6, 8.7, 1.9);
+  box(5.85, 7.9, 2.02, 6.15, 8.3, 2.34);
+  box(5.72, 8.3, 1.9, 6.28, 9.15, 2.46);
+  ln([[6,8.5,2.46],[6,8.5,2.66],[6,9.0,2.66],[6,9.0,2.46]]);
+  ln([[5.72,9.15,2.1],[5.4,9.5,2.3],[5.4,9.5,1.95]]);
+
+  // labels
+  const items = [
+    ['01','BACKDROP','배경 세트',[5.0,0,3.9],'r',96],
+    ['02','BACK LIGHT','백 라이트',[9.8,1.95,3.2],'r',262],
+    ['03','CAMERA B','서브 카메라',[10.5,5.2,2.46],'r',436],
+    ['04','KEY LIGHT','키 라이트',[1.7,7.6,3.2],'l',130],
+    ['05','INTERVIEW SET','인터뷰 세트',[6,5.2,.9],'l',300],
+    ['06','CAMERA A','메인 카메라',[6,8.7,2.46],'l',548]
+  ];
+  let lg = '';
+  items.forEach(([no, en, ko, w, side, y]) => {
+    const a = P(...w), uy = y + 48, x0 = side === 'l' ? 22 : 830, x1 = side === 'l' ? 172 : 980, jx = side === 'l' ? x1 : x0;
+    const gg = mk('g', {class:'lbl'}, L);
+    mk('path', {class:'ln', d:`M${x0} ${uy}H${x1}M${jx} ${uy}L${f1(a[0])} ${f1(a[1])}`}, gg);
+    mk('circle', {class:'rg', cx:f1(a[0]), cy:f1(a[1]), r:7}, gg); mk('circle', {class:'dt', cx:f1(a[0]), cy:f1(a[1]), r:2.6}, gg);
+    const tx = side === 'l' ? 22 : 838;
+    mk('text', {class:'t1', x:tx, y:y}, gg).textContent = no;
+    mk('text', {class:'t2', x:tx, y:y + 20}, gg).textContent = en;
+    mk('text', {class:'t3', x:tx, y:y + 38}, gg).textContent = ko;
+    lg += `<div><span>${no}</span>${ko}</div>`;
+  });
+  document.getElementById('legend').innerHTML = lg;
+  const sv = document.getElementById('stsvg'), mq = matchMedia('(max-width:720px)');
+  const vb = () => sv.setAttribute('viewBox', mq.matches ? '150 36 700 616' : '0 0 1000 680'); vb(); mq.addEventListener ? mq.addEventListener('change', vb) : mq.addListener(vb);
+})();
+
+/* ---------- count up ---------- */
+const countUp = el => { const to = +el.dataset.count, pad = +(el.dataset.pad || 0), t0 = performance.now(), dur = 1600; const step = t => { const p = Math.min(1, (t - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - p, 3))); el.textContent = String(v).padStart(pad, '0'); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+
+/* ---------- reveal ---------- */
+(() => {
+  const els = document.querySelectorAll('.rv, #flow, #stage');
+  const on = el => { el.classList.add('in'); if (el.classList.contains('sp')) el.querySelectorAll('[data-count]').forEach(c => RM ? 0 : countUp(c)); };
+  if (!('IntersectionObserver' in window)) { els.forEach(on); return; }
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { on(x.target); io.unobserve(x.target); } }), {threshold:0, rootMargin:'0px 0px -10% 0px'});
+  els.forEach(el => io.observe(el));
+  const sweep = () => els.forEach(el => { if (!el.classList.contains('in') && el.getBoundingClientRect().top < innerHeight * .95) on(el); });
+  setTimeout(sweep, 1800); addEventListener('scroll', () => { clearTimeout(sweep.t); sweep.t = setTimeout(sweep, 400); }, {passive:true});
+})();
+requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.add('ready'), 60));
+
+/* ---------- header / menu ---------- */
+(() => {
+  const hd = document.getElementById('hd'), mt = document.getElementById('mt');
+  const onS = () => hd.classList.toggle('solid', scrollY > 30); addEventListener('scroll', onS, {passive:true}); onS();
+  const close = () => { hd.classList.remove('open'); document.body.classList.remove('mopen'); mt.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
+  mt.onclick = () => { const o = hd.classList.toggle('open'); document.body.classList.toggle('mopen', o); mt.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; };
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', close));
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
+
+/* ---------- tabs + submit ---------- */
+const tabs = {partner:[document.getElementById('t-partner'), document.getElementById('f-partner')], story:[document.getElementById('t-story'), document.getElementById('f-story')]};
 const done = document.getElementById('done');
-const show = k => { done.classList.remove('on'); for (const [key,[tb,f]] of Object.entries(tabs)) { const on = key === k; tb.setAttribute('aria-selected', on); f.hidden = !on; } };
+const show = k => { done.classList.remove('on'); for (const [key, [tb, f]] of Object.entries(tabs)) { const on = key === k; tb.setAttribute('aria-selected', on); f.hidden = !on; } };
 tabs.partner[0].onclick = () => show('partner'); tabs.story[0].onclick = () => show('story');
 document.querySelectorAll('[data-tab]').forEach(a => a.addEventListener('click', () => show(a.dataset.tab)));
-
-/* submit */
 document.querySelectorAll('form[data-type]').forEach(f => f.addEventListener('submit', async e => {
   e.preventDefault();
   const msg = f.querySelector('.msg'), b = f.querySelector('button[type=submit]'), html = b.innerHTML;
@@ -515,10 +1069,6 @@ document.querySelectorAll('form[data-type]').forEach(f => f.addEventListener('su
   } catch (err) { msg.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.'; }
   finally { b.disabled = false; b.innerHTML = html; }
 }));
-
-/* reveal */
-const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.12});
-document.querySelectorAll('.rv, .process').forEach(el => io.observe(el));
 </script>
 </body>
 </html>
