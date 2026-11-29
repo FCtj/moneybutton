@@ -8,295 +8,403 @@
 <meta property="og:title" content="돈버튼 · 돈 버는 이야기가 시작되는 곳">
 <meta property="og:description" content="당신의 새로운 수익을 위한 첫 번째 버튼, 돈버튼!">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0E1F17">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='36' r='26' fill='%23B67C00'/%3E%3Ccircle cx='32' cy='30' r='26' fill='%23FFC42E'/%3E%3Ctext x='32' y='40' font-size='28' font-weight='900' text-anchor='middle' fill='%230E1F17' font-family='sans-serif'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFF3D1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='20' cy='31' rx='17' ry='6' fill='%2319B567' stroke='%2315120F' stroke-width='2.5'/%3E%3Cpath d='M9 25 Q9 9 20 9 Q31 9 31 25 A11 4 0 0 1 9 25Z' fill='%23FFC72C' stroke='%2315120F' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
-  --ink:#0E1F17;--ink2:#132A20;--line:rgba(255,255,255,.12);
-  --green:#12C26B;--green-d:#0A9A52;--mint:#8DF7C0;
-  --gold:#FFC42E;--gold-d:#E3A200;--gold-dd:#9C6B00;
-  --cream:#FFF6DC;--paper:#FFFCF4;--text:#14211A;--muted:#5B6A61;--card:#fff;
-  --r:22px;--disp:'Black Han Sans','Pretendard Variable',sans-serif;
+  --paper:#FFF3D1;--paper2:#FFE6A0;--ink:#15120F;--white:#FFFDF6;
+  --gold:#FFC72C;--gold-d:#E3A600;--green:#19B567;--green-d:#0E8A4B;--mint:#BFEFD2;
+  --coral:#FF5B3A;--muted:#5E554A;
+  --disp:'Black Han Sans','Pretendard Variable',sans-serif;
+  --line:3px solid var(--ink);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
 html,body{overflow-x:clip}
-body{font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;color:var(--text);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all}
 a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
+img,svg{display:block;max-width:100%}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-.disp{font-family:var(--disp);font-weight:400;letter-spacing:-.01em;line-height:1.18}
-.gold{color:var(--gold)}.green{color:var(--green)}
+.disp{font-family:var(--disp);font-weight:400;letter-spacing:-.005em;line-height:1.14}
+.dots{position:relative}
+.dots::before{content:"";position:absolute;inset:0;background:radial-gradient(var(--ink) 1.2px,transparent 1.6px) 0 0/16px 16px;opacity:.07;pointer-events:none}
+.dots>.wrap{position:relative}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:16px;border-radius:999px;padding:15px 26px;border:0;cursor:pointer;font-family:inherit;transition:transform .12s ease,box-shadow .12s ease,background .2s}
-.btn-gold{background:var(--gold);color:var(--ink);box-shadow:0 5px 0 var(--gold-dd)}
-.btn-gold:hover{background:#FFD054}
-.btn-gold:active{transform:translateY(4px);box-shadow:0 1px 0 var(--gold-dd)}
-.btn-green{background:var(--green);color:#fff;box-shadow:0 5px 0 #06703B}
-.btn-green:active{transform:translateY(4px);box-shadow:0 1px 0 #06703B}
-.btn-line{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
-.btn-line:hover{border-color:var(--gold);color:var(--gold)}
-.btn-dark{background:var(--ink);color:#fff;box-shadow:0 5px 0 #000}
-.btn-dark:active{transform:translateY(4px);box-shadow:0 1px 0 #000}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:inherit;font-weight:800;font-size:16px;color:var(--ink);background:var(--gold);border:var(--line);border-radius:14px;padding:14px 22px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn.w{background:var(--white)}.btn.g{background:var(--green)}.btn.k{background:var(--ink);color:var(--gold)}
+.btn svg{width:22px;height:22px;flex:none}
 
 /* nav */
-.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .25s,box-shadow .25s}
-.nav.solid{background:rgba(14,31,23,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
-.nav .wrap{display:flex;align-items:center;height:68px;gap:28px}
-.logo{display:flex;align-items:center;gap:10px;color:#fff}
-.logo-btn{width:34px;height:34px;border-radius:50%;background:var(--gold);box-shadow:0 4px 0 var(--gold-dd);display:grid;place-items:center;font-weight:900;color:var(--ink);font-size:17px}
-.logo b{font-family:var(--disp);font-weight:400;font-size:25px;letter-spacing:.01em}
-.nav ul{display:flex;gap:24px;list-style:none;margin-left:auto}
-.nav ul a{color:rgba(255,255,255,.78);font-weight:600;font-size:15px}
-.nav ul a:hover{color:var(--gold)}
-.nav .btn{padding:10px 18px;font-size:14px;box-shadow:0 3px 0 var(--gold-dd)}
-.menu-t{display:none;margin-left:auto;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+.nav{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:var(--line)}
+.nav .wrap{display:flex;align-items:center;height:70px;gap:28px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:40px;height:40px}
+.logo b{font-family:var(--disp);font-weight:400;font-size:27px;line-height:1}
+.nav ul{display:flex;gap:26px;list-style:none;margin-left:auto}
+.nav ul a{font-weight:700;font-size:15px;position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;background:var(--green);transform:scaleX(0);transition:transform .2s;transform-origin:left}
+.nav ul a:hover::after{transform:scaleX(1)}
+.nav .btn{padding:9px 16px;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+.menu-t{display:none;margin-left:auto;width:44px;height:44px;border:var(--line);border-radius:10px;background:var(--white);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.menu-t i{display:block;width:20px;height:3px;background:var(--ink);margin:4px auto;border-radius:2px}
 
 /* hero */
-.hero{position:relative;background:radial-gradient(900px 520px at 78% 40%,rgba(18,194,107,.28),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(255,196,46,.12),transparent 60%),var(--ink);color:#fff;padding:140px 0 90px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(#000,transparent 85%)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,196,46,.12);border:1px solid rgba(255,196,46,.35);color:var(--gold);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px}
-.hero h1{font-size:clamp(42px,6.4vw,82px);margin:22px 0 22px}
-.hero h1 .gold{position:relative;white-space:nowrap}
-.hero h1 .gold::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.04em;height:.16em;background:var(--green);border-radius:4px;z-index:-1;opacity:.85}
-.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:rgba(255,255,255,.82);max-width:560px}
-.hero p.lead strong{color:#fff}
-.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.hero .yt{display:inline-flex;align-items:center;gap:8px;margin-top:26px;color:rgba(255,255,255,.7);font-weight:600;font-size:15px}
-.hero .yt:hover{color:#fff}
-.yt-ico{width:28px;height:20px;background:#FF0033;border-radius:6px;display:grid;place-items:center}
-.yt-ico::after{content:"";border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
-
-/* big press button */
-.stage{position:relative;display:grid;place-items:center;min-height:440px}
-.ring{position:absolute;width:380px;height:380px;border-radius:50%;border:1.5px dashed rgba(255,196,46,.3);animation:spin 40s linear infinite}
-.ring.r2{width:470px;height:470px;border-color:rgba(18,194,107,.25);animation-duration:60s;animation-direction:reverse}
+.hero{padding:64px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(40px,5.5vw,76px);margin-bottom:26px}
+.sticker{display:inline-block;background:var(--gold);border:4px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--ink);padding:.04em .26em .1em;transform:rotate(-3deg);margin-top:.12em}
+.lead{font-size:clamp(17px,1.55vw,20px);color:#3B342C;max-width:560px}
+.lead b{color:var(--ink);background:linear-gradient(transparent 62%,var(--mint) 62%)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.tag{display:inline-flex;align-items:center;gap:8px;border:2.5px solid var(--ink);border-radius:10px;padding:6px 12px;font-weight:800;font-size:14px;background:var(--white)}
+.tag i{width:11px;height:11px;border:2px solid var(--ink);border-radius:3px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.yt{display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-weight:700;font-size:15px;border-bottom:2px solid transparent}
+.yt:hover{border-color:var(--ink)}
+.yt svg{width:30px;height:22px}
+.art{position:relative}
+.art svg.main{width:100%;height:auto;overflow:visible}
+#pressBtn{cursor:pointer;outline:none}
+#pressBtn:focus-visible .cap-top{stroke:var(--green);stroke-width:7}
+.hand-anim{animation:tap 2.6s cubic-bezier(.5,0,.3,1) infinite}
+.cap-anim{animation:capp 2.6s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes tap{0%,55%,100%{transform:translate(0,0)}68%{transform:translate(-6px,22px)}78%{transform:translate(0,0)}}
+@keyframes capp{0%,60%,100%{transform:translateY(0)}68%{transform:translateY(12px)}76%{transform:translateY(0)}}
+.art.hit .cap-anim{animation:none;transform:translateY(14px);transition:transform .06s}
+.float{animation:fl 5s ease-in-out infinite}.float.b{animation-delay:-1.6s;animation-duration:6s}.float.c{animation-delay:-3s;animation-duration:4.4s}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.rays{transform-origin:280px 300px;animation:spin 50s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.chip{position:absolute;background:#fff;color:var(--ink);font-weight:800;font-size:14px;padding:9px 14px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:bob 4s ease-in-out infinite;white-space:nowrap}
-.chip:nth-of-type(1){top:6%;left:2%}.chip:nth-of-type(2){top:16%;right:-2%;animation-delay:-1s;background:var(--green);color:#fff}
-.chip:nth-of-type(3){bottom:14%;left:-4%;animation-delay:-2s;background:var(--gold)}.chip:nth-of-type(4){bottom:4%;right:4%;animation-delay:-3s}
-@keyframes bob{50%{transform:translateY(-10px)}}
-.press{position:relative;width:260px;height:260px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.press .base{position:absolute;inset:26px 0 0;border-radius:50%;background:linear-gradient(#1c3a2c,#0a1711);box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.08)}
-.press .cap{position:absolute;left:22px;right:22px;top:0;height:216px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#FFE596,var(--gold) 45%,var(--gold-d));box-shadow:0 22px 0 var(--gold-dd),0 26px 30px rgba(0,0,0,.35),inset 0 -8px 18px rgba(156,107,0,.35);display:grid;place-items:center;transition:transform .09s ease,box-shadow .09s ease}
-.press .cap span{font-family:var(--disp);font-size:88px;color:var(--ink);line-height:1;text-shadow:0 2px 0 rgba(255,255,255,.4)}
-.press .cap small{position:absolute;bottom:42px;font-weight:900;letter-spacing:.3em;font-size:12px;color:rgba(14,31,23,.65)}
-.press:active .cap,.press.down .cap{transform:translateY(18px);box-shadow:0 4px 0 var(--gold-dd),0 6px 12px rgba(0,0,0,.35),inset 0 -8px 18px rgba(156,107,0,.35)}
-.press:focus-visible{outline:3px solid var(--mint);outline-offset:10px;border-radius:50%}
-.coin{position:absolute;left:50%;top:40%;font-size:30px;pointer-events:none;z-index:5;animation:fly 1s cubic-bezier(.2,.7,.3,1) forwards}
-@keyframes fly{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1);opacity:0}}
-.pop{position:absolute;top:-6px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-weight:800;padding:8px 16px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .2s,transform .2s;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.3)}
-.pop.on{opacity:1;transform:translateX(-50%) translateY(-8px)}
-.hint{position:absolute;bottom:-6px;color:rgba(255,255,255,.5);font-size:13px;font-weight:600}
+.fly{position:absolute;left:50%;top:52%;width:44px;height:44px;pointer-events:none;z-index:5;animation:fly .95s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes fly{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1);opacity:0}}
+.pop{position:absolute;left:50%;top:8%;transform:translate(-50%,0) rotate(-2deg);background:var(--white);border:var(--line);box-shadow:4px 4px 0 var(--ink);border-radius:12px;padding:8px 16px;font-weight:800;font-size:15px;white-space:nowrap;opacity:0;transition:opacity .15s,transform .15s;pointer-events:none}
+.pop.on{opacity:1;transform:translate(-50%,-8px) rotate(-2deg)}
+.meter{max-width:420px;margin:6px auto 0;background:var(--white);border:var(--line);border-radius:16px;box-shadow:5px 5px 0 var(--ink);padding:12px 14px 12px}
+.mtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mt{display:flex;align-items:center;gap:6px;font-size:14px}
+.mt svg{width:34px;height:24px;flex:none}
+.mp{font-family:var(--disp);font-size:22px;line-height:1}
+.mbar{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:10px}
+.mbar i{height:14px;border:2.5px solid var(--ink);border-radius:5px;background:var(--paper);transition:background .2s,transform .2s}
+.mbar i.on{background:var(--gold);transform:translateY(-2px)}
+.mbar i.on:nth-child(n+6){background:#FFB300}.mbar i.on:nth-child(n+9){background:var(--coral)}
+.msub{font-size:12.5px;color:var(--muted);margin-top:8px;font-weight:600}
+.meter.full{background:var(--gold)}.meter.full .msub{color:var(--ink)}
+.drop{animation:drop .45s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes drop{0%{transform:translateY(-140px);opacity:0}40%{opacity:1}100%{transform:translateY(0)}}
+.art.jackpot .rays{animation-duration:3s}
+.art.jackpot .rays polygon{fill:#FFD54A}
+.art.jackpot #stacks .disc{animation:wave .5s ease-in-out infinite alternate}
+@keyframes wave{to{transform:translateY(-10px)}}
+.art.jackpot .cap-top{fill:#FFE27A}
+/* VIP card */
+.vip{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(21,18,15,.88);opacity:0;pointer-events:none;transition:opacity .3s}
+.vip.on{opacity:1;pointer-events:auto}
+.vip .box{width:min(460px,100%);text-align:center;color:var(--white);position:relative}
+.vip .x{position:absolute;right:-6px;top:-54px;width:42px;height:42px;border-radius:12px;border:3px solid var(--white);background:transparent;color:var(--white);font-size:22px;font-weight:900;cursor:pointer;line-height:1}
+.gcard{position:relative;aspect-ratio:1.586;border-radius:22px;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);background:linear-gradient(135deg,#FFE9A0 0%,#FFC72C 28%,#E3A600 52%,#FFD95C 74%,#C68C00 100%);overflow:hidden;color:var(--ink);text-align:left;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between}
+.gcard::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M12 13 L15 27 L20 18 L25 27 L28 13 M10 20 H30' fill='none' stroke='%2315120F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' opacity='.07'/%3E%3C/svg%3E") 0 0/40px 40px}
+.gcard::after{content:"";position:absolute;top:-60%;bottom:-60%;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-18deg);animation:shine 2.6s ease-in-out 1s infinite}
+@keyframes shine{0%{left:-60%}55%,100%{left:130%}}
+.vip.on .gcard{animation:cardIn 1s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes cardIn{0%{transform:perspective(1000px) rotateY(-110deg) rotateZ(-8deg) scale(.5);opacity:0}50%{opacity:1}100%{transform:perspective(1000px) rotateY(0) rotateZ(-2deg) scale(1)}}
+.gc-top,.gc-bot{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center}
+.gc-brand{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-size:22px}
+.gc-brand svg{width:30px;height:30px}
+.gc-vip{font-family:var(--disp);font-size:40px;line-height:1;color:var(--white);-webkit-text-stroke:2.5px var(--ink);paint-order:stroke;letter-spacing:.04em;text-shadow:3px 3px 0 var(--ink)}
+.gc-mid{position:relative;z-index:1;display:flex;align-items:center;gap:14px}
+.gc-mid svg{width:52px;height:40px;flex:none}
+.gc-title{font-family:var(--disp);font-size:clamp(24px,6vw,32px);line-height:1.1}
+.gc-sub{font-size:11px;font-weight:800;letter-spacing:.14em;margin-top:4px}
+.gc-no{font-weight:900;font-size:13px;letter-spacing:.18em}
+.gc-stamp{width:54px;height:54px}
+.vip h3{font-family:var(--disp);font-weight:400;font-size:clamp(26px,5vw,32px);margin:34px 0 8px;color:var(--gold)}
+.vip p{color:#e9e1d3;font-size:16px}
+.vip .acts{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.vip .btn.w{box-shadow:4px 4px 0 var(--gold-d)}
+.vipbadge{display:none;align-items:center;gap:8px;position:absolute;top:-18px;right:20px;z-index:3;background:linear-gradient(135deg,#FFE9A0,#FFC72C 45%,#E3A600);border:var(--line);border-radius:10px;padding:5px 12px;font-weight:900;font-size:13px;box-shadow:3px 3px 0 var(--ink);transform:rotate(2deg)}
+.formcard.vipmode .vipbadge{display:inline-flex}
+.formcard.vipmode{box-shadow:10px 10px 0 var(--gold-d)}
 
-/* marquee */
-.marquee{background:var(--green);color:var(--ink);overflow:hidden;padding:16px 0;transform:rotate(-1.2deg);margin:-14px -2% 0;width:104%;position:relative;z-index:2;box-shadow:0 10px 30px rgba(10,154,82,.25)}
-.marquee .track{display:flex;width:max-content;animation:mq 28s linear infinite}
-.marquee span{font-family:var(--disp);font-size:26px;padding:0 22px;white-space:nowrap}
-.marquee span i{font-style:normal;color:#fff}
+/* marquee: straight, full width */
+.marquee{background:var(--ink);border-top:var(--line);border-bottom:var(--line);overflow:hidden;padding:14px 0}
+.marquee .track{display:flex;align-items:center;width:max-content;animation:mq 30s linear infinite}
+.marquee span{font-family:var(--disp);font-size:28px;color:var(--gold);white-space:nowrap;padding:0 18px;line-height:1}
+.marquee span.alt{color:var(--white)}
+.marquee svg{width:28px;height:28px;flex:none}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* sections */
 section{padding:110px 0}
-.eyebrow{display:inline-block;font-weight:800;font-size:14px;letter-spacing:.08em;color:var(--green-d);margin-bottom:14px}
-.h2{font-size:clamp(32px,4.2vw,52px)}
-.sub{color:var(--muted);font-size:18px;margin-top:16px;max-width:620px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:14px;margin-bottom:18px}
+.kicker b{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 6px;background:var(--ink);color:var(--gold);border-radius:8px;font-family:var(--disp);font-weight:400;font-size:17px}
+.h2{font-size:clamp(34px,4.4vw,56px)}
+.sub{color:var(--muted);font-size:18px;margin-top:16px;max-width:640px}
+.card{background:var(--white);border:var(--line);border-radius:20px;box-shadow:6px 6px 0 var(--ink)}
 
-.about{background:var(--cream);position:relative}
-.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.quote{font-family:var(--disp);font-size:clamp(32px,4vw,50px);line-height:1.3}
-.quote em{font-style:normal;background:linear-gradient(transparent 58%,rgba(255,196,46,.75) 58%);padding:0 4px}
-.about p.body{font-size:19px;color:#36443C;margin-top:26px}
-.cats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.cat{background:#fff;border-radius:var(--r);padding:26px 24px;box-shadow:0 2px 0 rgba(0,0,0,.04),0 18px 40px rgba(110,80,0,.08);transition:transform .2s}
-.cat:hover{transform:translateY(-4px) rotate(-.5deg)}
-.cat .e{font-size:34px}
-.cat b{display:block;font-size:20px;margin:10px 0 4px}
-.cat span{color:var(--muted);font-size:15px}
-.cat.alt{background:var(--ink);color:#fff}.cat.alt span{color:rgba(255,255,255,.7)}
+/* about */
+.about{background:var(--white);border-bottom:var(--line)}
+.about .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.quote{font-family:var(--disp);font-size:clamp(34px,4.1vw,52px);line-height:1.3}
+.squig{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Cpath d='M0 6 Q5 1 10 6 T20 6 T30 6 T40 6' fill='none' stroke='%2319B567' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 100%/26px 9px;padding-bottom:8px}
+.squig.y{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Cpath d='M0 6 Q5 1 10 6 T20 6 T30 6 T40 6' fill='none' stroke='%23FF5B3A' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.about p.body{font-size:19px;color:#3B342C;margin-top:26px;max-width:520px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cat{padding:24px 22px 22px;border-radius:20px;border:var(--line);box-shadow:6px 6px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.cat:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:9px 9px 0 var(--ink)}
+.cat svg{width:64px;height:64px}
+.cat b{display:block;font-family:var(--disp);font-weight:400;font-size:24px;margin:12px 0 4px}
+.cat span{font-size:15px;color:#3B342C}
+.cat.c1{background:var(--paper)}.cat.c2{background:var(--mint)}.cat.c3{background:#FFD3C8}.cat.c4{background:var(--paper2)}
 
 /* videos */
-.vhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
-.vgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
-.v{grid-column:span 2;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.05),0 14px 34px rgba(14,31,23,.08);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.vhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:46px}
+.vgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
+.v{grid-column:span 2;display:flex;flex-direction:column;background:var(--white);border:var(--line);border-radius:18px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;transition:transform .15s,box-shadow .15s}
 .v.big{grid-column:span 3}
-.v:hover{transform:translateY(-5px);box-shadow:0 24px 50px rgba(14,31,23,.14)}
-.thumb{position:relative;aspect-ratio:16/9;background:#1a2a22;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.v:hover .thumb img{transform:scale(1.04)}
-.dur{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.82);color:#fff;font-size:13px;font-weight:700;padding:3px 8px;border-radius:6px}
-.tag{position:absolute;left:10px;top:10px;background:var(--gold);color:var(--ink);font-size:12px;font-weight:900;padding:5px 10px;border-radius:999px}
-.play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .2s;background:rgba(14,31,23,.25)}
-.play::after{content:"";width:64px;height:64px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%230E1F17'/%3E%3C/svg%3E") center/34px no-repeat;box-shadow:0 5px 0 var(--gold-dd)}
-.v:hover .play{opacity:1}
-.v .meta{padding:18px 20px 22px;flex:1;display:flex;flex-direction:column}
+.v:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.thumb{position:relative;aspect-ratio:16/9;background:#2b2520;border-bottom:var(--line);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.dur{position:absolute;right:10px;bottom:10px;background:var(--ink);color:var(--white);font-size:13px;font-weight:800;padding:3px 8px;border-radius:6px}
+.stamp{position:absolute;left:12px;top:12px;background:var(--gold);border:2.5px solid var(--ink);border-radius:10px;padding:4px 10px;font-weight:900;font-size:13px;transform:rotate(-4deg);box-shadow:3px 3px 0 var(--ink)}
+.playb{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .15s}
+.playb svg{width:70px;height:70px}
+.v:hover .playb{opacity:1}
+.v .meta{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column}
 .v h3{font-size:17px;line-height:1.45;font-weight:800}
-.v .go{margin-top:auto;padding-top:14px;font-size:14px;font-weight:700;color:var(--green-d)}
+.v .go{margin-top:auto;padding-top:14px;font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px}
+.v .go::after{content:"";width:18px;height:3px;background:var(--ink);transition:width .15s}
+.v:hover .go::after{width:30px}
 
-/* two doors */
-.doors{background:var(--ink);color:#fff}
-.doors .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
-.door{border-radius:28px;padding:40px 36px;position:relative;overflow:hidden}
-.door.d1{background:linear-gradient(150deg,#1d4434,#12291f)}
-.door.d2{background:linear-gradient(150deg,var(--gold),#FFB000);color:var(--ink)}
-.door .big{font-size:56px}
-.door h3{font-family:var(--disp);font-weight:400;font-size:34px;margin:14px 0 10px;line-height:1.25}
-.door p{opacity:.85;font-size:17px}
+/* doors */
+.doors{background:var(--ink);color:var(--white)}
+.doors .kicker b{background:var(--gold);color:var(--ink)}
+.doors .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:64px}
+.door{position:relative;border:3px solid var(--white);border-radius:26px;padding:38px 34px 34px;color:var(--ink);box-shadow:8px 8px 0 var(--white)}
+.door.d1{background:var(--green)}.door.d2{background:var(--gold)}
+.door .ill{position:absolute;right:18px;top:-44px;width:150px;height:150px}
+.door h3{font-family:var(--disp);font-weight:400;font-size:clamp(28px,2.8vw,36px);line-height:1.22;margin:4px 0 12px;max-width:70%}
+.door p{font-size:17px;max-width:92%}
 .door ul{list-style:none;margin:22px 0 30px;display:grid;gap:10px}
-.door li{display:flex;gap:10px;font-weight:600}
-.door li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;background:var(--green);color:#fff}
-.door.d2 li::before{background:var(--ink);color:var(--gold)}
+.door li{display:flex;gap:10px;align-items:flex-start;font-weight:700}
+.door li svg{width:22px;height:22px;flex:none;margin-top:2px}
+
+/* offer */
+.offer{background:var(--paper2);border-bottom:var(--line)}
+.ogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:50px}
+.o{padding:30px 28px 30px;position:relative}
+.o .num{position:absolute;right:22px;top:16px;font-family:var(--disp);font-size:50px;line-height:1;color:transparent;-webkit-text-stroke:2px var(--ink);opacity:.5}
+.o svg{width:86px;height:86px}
+.o h3{font-family:var(--disp);font-weight:400;font-size:27px;margin:16px 0 8px}
+.o p{color:#3B342C;font-size:16px}
 
 /* process */
-.process{background:var(--paper)}
-.slogan{display:inline-block;background:var(--ink);color:#fff;border-radius:18px;padding:18px 24px;font-weight:800;font-size:clamp(17px,2vw,22px);margin-top:26px;box-shadow:0 6px 0 var(--green)}
-.slogan b{color:var(--gold)}
-.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:56px;counter-reset:s}
-.step{position:relative;background:#fff;border-radius:20px;padding:26px 18px 22px;box-shadow:0 14px 34px rgba(14,31,23,.07);counter-increment:s}
-.step::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;font-family:var(--disp);font-size:22px;box-shadow:0 4px 0 var(--green-d);margin-bottom:16px}
-.step:not(:last-child)::after{content:"";position:absolute;top:48px;right:-12px;width:10px;height:10px;border-top:3px solid var(--gold-d);border-right:3px solid var(--gold-d);transform:rotate(45deg)}
-.step b{display:block;font-size:17px;margin-bottom:6px}
+.ribbon{display:inline-block;margin-top:22px;background:var(--ink);color:var(--white);font-weight:800;font-size:clamp(17px,2vw,22px);padding:14px 22px;border-radius:12px;transform:rotate(-1.2deg);box-shadow:6px 6px 0 var(--green)}
+.ribbon b{color:var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:56px;position:relative}
+.steps::before{content:"";position:absolute;left:4%;right:4%;top:62px;border-top:3px dashed var(--ink);z-index:0}
+.step{position:relative;z-index:1;background:var(--white);border:var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:18px 16px 18px}
+.step .n{position:absolute;top:-16px;left:14px;width:34px;height:34px;border-radius:50%;background:var(--coral);border:var(--line);display:grid;place-items:center;font-family:var(--disp);font-size:17px;color:var(--white)}
+.step svg{width:52px;height:52px;margin:8px 0 10px}
+.step b{display:block;font-size:17px;margin-bottom:4px}
 .step span{font-size:14px;color:var(--muted)}
-.step.hl{background:var(--gold)}.step.hl span{color:#5a4300}.step.hl::before{background:var(--ink);box-shadow:0 4px 0 #000}
-
-/* principles */
-.rules{background:var(--cream)}
-.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
-.rule{background:#fff;border-radius:var(--r);padding:30px 24px;border-top:6px solid var(--green)}
-.rule:nth-child(2){border-color:var(--gold)}.rule:nth-child(3){border-color:var(--ink)}.rule:nth-child(4){border-color:var(--gold-d)}
-.rule .e{font-size:30px}
-.rule b{display:block;font-size:19px;margin:12px 0 6px}
-.rule span{color:var(--muted);font-size:15px}
+.step.hl{background:var(--gold)}.step.hl span{color:#4a3a00}
 
 /* apply */
-.apply{background:var(--ink);color:#fff;position:relative;overflow:hidden}
-.apply::before{content:"";position:absolute;width:700px;height:700px;right:-250px;top:-250px;border-radius:50%;background:radial-gradient(rgba(18,194,107,.25),transparent 65%)}
-.apply .wrap{position:relative;display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
-.apply .side p{color:rgba(255,255,255,.75);font-size:17px;margin-top:18px}
-.apply .side .note{margin-top:30px;padding:20px;border:1px solid var(--line);border-radius:18px;font-size:14px;color:rgba(255,255,255,.65)}
-.apply .side .note b{color:var(--gold)}
-.formcard{background:#fff;color:var(--text);border-radius:28px;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#F1EFE6;border-radius:20px;padding:6px}
-.tab{border:0;background:none;border-radius:16px;padding:14px 10px;font-family:inherit;font-weight:800;font-size:16px;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
-.tab[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:0 4px 0 var(--green)}
-form{padding:26px 22px 22px;display:grid;grid-template-columns:1fr 1fr;gap:16px 16px}
+.apply{background:var(--green)}
+.apply .wrap{display:grid;grid-template-columns:.82fr 1.18fr;gap:56px;align-items:start}
+.apply .side p{font-size:17px;margin-top:18px;color:#0b2a1a}
+.apply .side .ill{width:230px;margin-top:34px}
+.tabs{display:flex;gap:8px;padding-left:18px}
+.tab{display:inline-flex;align-items:center;gap:8px;border:var(--line);border-bottom:0;border-radius:14px 14px 0 0;background:#9FDDBA;padding:12px 18px 14px;font-family:inherit;font-weight:800;font-size:16px;color:var(--ink);cursor:pointer;position:relative;top:3px}
+.tab svg{width:22px;height:22px}
+.tab[aria-selected=true]{background:var(--white);z-index:2}
+.formcard{background:var(--white);border:var(--line);border-radius:22px;box-shadow:10px 10px 0 var(--ink);position:relative;z-index:1}
+form{padding:28px 26px 24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
 form[hidden]{display:none}
 .f{display:flex;flex-direction:column;gap:7px}
 .f.full{grid-column:1/-1}
-.f label,.f .lab{font-weight:700;font-size:14px}
-.f label i{font-style:normal;color:#E5484D;margin-left:2px}
-.f small{color:var(--muted);font-size:12.5px}
-input,select,textarea{font-family:inherit;font-size:16px;color:var(--text);border:1.5px solid #E2DED2;background:#FCFBF7;border-radius:14px;padding:13px 14px;outline:none;transition:border-color .15s,box-shadow .15s;width:100%}
+.f label,.f .lab{font-weight:800;font-size:14px}
+.req{color:var(--coral);margin-left:2px}
+input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink);border:2.5px solid var(--ink);background:var(--paper);border-radius:12px;padding:12px 14px;outline:none;width:100%;transition:box-shadow .12s,background .12s}
 textarea{min-height:130px;resize:vertical;line-height:1.6}
-input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(18,194,107,.15);background:#fff}
+input:focus,select:focus,textarea:focus{background:var(--white);box-shadow:4px 4px 0 var(--green)}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg input{position:absolute;opacity:0;width:1px;height:1px}
-.seg label{border:1.5px solid #E2DED2;border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px;cursor:pointer;background:#FCFBF7;transition:all .15s}
-.seg input:checked+label{background:var(--green);border-color:var(--green);color:#fff}
-.seg input:focus-visible+label{box-shadow:0 0 0 4px rgba(18,194,107,.25)}
-.agree{grid-column:1/-1;background:#F7F5EE;border-radius:14px;padding:14px 16px;font-size:13px;color:var(--muted)}
-.agree label{display:flex;gap:10px;align-items:flex-start;font-weight:700;color:var(--text);font-size:14px;cursor:pointer}
-.agree input{width:20px;height:20px;flex:none;accent-color:var(--green);margin-top:1px}
+.seg label{border:2.5px solid var(--ink);border-radius:10px;padding:8px 14px;font-weight:800;font-size:14px;cursor:pointer;background:var(--white);transition:background .12s,box-shadow .12s,transform .12s}
+.seg label:hover{background:var(--paper)}
+.seg input:checked+label{background:var(--gold);box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px)}
+.seg input:focus-visible+label{outline:3px solid var(--green);outline-offset:2px}
+.agree{grid-column:1/-1;background:var(--paper);border:2px dashed var(--ink);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--muted)}
+.agree label{display:flex;gap:10px;align-items:flex-start;font-weight:800;color:var(--ink);font-size:14px;cursor:pointer}
+.agree input{width:20px;height:20px;flex:none;accent-color:var(--green);margin-top:1px;padding:0}
 .agree p{margin-top:8px;line-height:1.55}
 .submit{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:4px}
-.submit .btn{font-size:17px;padding:17px 30px}
+.submit .btn{font-size:17px;padding:16px 28px}
 .submit .btn[disabled]{opacity:.6;pointer-events:none}
-.msg{font-size:14px;font-weight:700;color:#C2410C}
+.msg{font-size:14px;font-weight:800;color:#C2410C}
 .hp{position:absolute;left:-9999px}
-.done{display:none;text-align:center;padding:60px 26px 54px}
+.done{display:none;text-align:center;padding:56px 26px 50px}
 .done.on{display:block}
-.done .e{font-size:64px;display:inline-block;animation:ring 1s ease 2}
-@keyframes ring{20%{transform:rotate(18deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(9deg)}80%{transform:rotate(-5deg)}}
-.done h3{font-family:var(--disp);font-weight:400;font-size:34px;margin:14px 0 10px}
+.done svg{width:96px;height:96px;margin:0 auto;animation:ring 1s ease 2}
+@keyframes ring{20%{transform:rotate(16deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+.done h3{font-family:var(--disp);font-weight:400;font-size:36px;margin:16px 0 10px}
 .done p{color:var(--muted)}
 .done .btn{margin-top:26px}
 
 /* footer */
-footer{background:#08130E;color:rgba(255,255,255,.7);padding:80px 0 40px}
-.fcta{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding-bottom:50px;border-bottom:1px solid var(--line)}
-.fcta .disp{color:#fff;font-size:clamp(28px,3.6vw,44px)}
-.fbot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-top:30px;font-size:13.5px}
+footer{background:var(--ink);color:#d8d0c2;padding:80px 0 40px}
+.fcta{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding-bottom:48px;border-bottom:2px solid #3a332c}
+.fcta .l{display:flex;align-items:center;gap:22px}
+.fcta .l svg{width:84px;height:84px;flex:none}
+.fcta .disp{color:var(--white);font-size:clamp(28px,3.4vw,44px)}
+.fcta .disp em{font-style:normal;color:var(--gold)}
+.fbot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-top:28px;font-size:13.5px}
 .fbot p{max-width:640px}
+footer .btn{box-shadow:4px 4px 0 var(--gold-d)}footer .btn:active{box-shadow:0 0 0 var(--gold-d)}
 
-/* reveal */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
 
 @media (max-width:980px){
   .hero .wrap,.about .wrap,.apply .wrap{grid-template-columns:1fr}
-  .stage{min-height:380px}
+  .art{max-width:520px;margin:0 auto;width:100%}
   .vgrid{grid-template-columns:1fr 1fr}.v,.v.big{grid-column:span 1}
-  .steps{grid-template-columns:repeat(3,1fr)}.step:nth-child(3)::after{display:none}
-  .rgrid{grid-template-columns:1fr 1fr}
-  .doors .grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(3,1fr);row-gap:34px}.steps::before{display:none}
+  .ogrid{grid-template-columns:1fr}
+  .doors .grid{grid-template-columns:1fr;gap:70px}
+  .apply .side .ill{display:none}
 }
 @media (max-width:720px){
   .nav ul,.nav .btn{display:none}.menu-t{display:block}
-  .nav.open ul{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:var(--ink);padding:20px 24px 26px;gap:18px;box-shadow:0 20px 30px rgba(0,0,0,.3)}
-  .nav.open{background:var(--ink)}
+  .nav.open ul{display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:var(--paper);border-bottom:var(--line);padding:18px 24px 24px;gap:16px}
   section{padding:80px 0}
-  .hero{padding:118px 0 70px}
-  .ring{width:300px;height:300px}.ring.r2{width:350px;height:350px}
-  .press{width:220px;height:220px}.press .cap{height:182px}.press .cap span{font-size:72px}.press .cap small{bottom:34px}
-  .chip{font-size:12.5px;padding:7px 11px}
+  .hero{padding:44px 0 50px}
   .vgrid{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr 1fr}.step::after{display:none}
-  .rgrid,.cats{grid-template-columns:1fr}
-  form{grid-template-columns:1fr;padding:22px 14px 16px}
-  .door{padding:32px 24px}
-  .marquee span{font-size:21px}
+  .steps{grid-template-columns:1fr 1fr}
+  .cats{gap:14px}.cat{padding:18px 16px}.cat b{font-size:20px}.cat svg{width:52px;height:52px}
+  form{grid-template-columns:1fr;padding:22px 16px 18px}
+  .tabs{padding-left:10px;gap:6px}.tab{padding:10px 12px 12px;font-size:14px}
+  .door{padding:34px 22px 26px}.door .ill{width:110px;height:110px;top:-34px;right:10px}
+  .marquee span{font-size:22px}
+  .fcta .l svg{width:60px;height:60px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="coin" viewBox="-30 -30 60 60"><circle r="26" fill="#FFC72C" stroke="#15120F" stroke-width="4"/><circle r="18" fill="none" stroke="#E3A600" stroke-width="3"/><path d="M-10 -9 L-5 9 L0 -3 L5 9 L10 -9 M-13 -1 H13" fill="none" stroke="#15120F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="bill" viewBox="-50 -28 100 56"><rect x="-46" y="-24" width="92" height="48" rx="6" fill="#8FE3AE" stroke="#15120F" stroke-width="4"/><rect x="-37" y="-15" width="74" height="30" rx="3" fill="none" stroke="#0E8A4B" stroke-width="2.5" stroke-dasharray="5 4"/><circle r="11" fill="#FFFDF6" stroke="#15120F" stroke-width="3"/><path d="M-5 -5 L-2.5 5 L0 -1 L2.5 5 L5 -5 M-7 0 H7" fill="none" stroke="#15120F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="spark" viewBox="-18 -18 36 36"><path d="M0 -16 Q3 -3 16 0 Q3 3 0 16 Q-3 3 -16 0 Q-3 -3 0 -16Z" stroke="#15120F" stroke-width="3" stroke-linejoin="round"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#FFFDF6" stroke="#15120F" stroke-width="2.6"/><path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke="#15120F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="logo" viewBox="0 0 40 40"><ellipse cx="20" cy="31" rx="17" ry="6" fill="#19B567" stroke="#15120F" stroke-width="2.6"/><path d="M9 25 Q9 9 20 9 Q31 9 31 25 A11 4 0 0 1 9 25Z" fill="#FFC72C" stroke="#15120F" stroke-width="2.6" stroke-linejoin="round"/><path d="M13.5 19 Q15 13.5 20 13" fill="none" stroke="#FFFDF6" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="play" viewBox="0 0 30 22"><rect x="1.5" y="1.5" width="27" height="19" rx="6" fill="#FF5B3A" stroke="#15120F" stroke-width="2.6"/><path d="M12 7v8l7-4z" fill="#FFFDF6" stroke="#15120F" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5" fill="#FFFDF6" stroke="#15120F" stroke-width="2.4"/><path d="M3 7l9 6.5L21 7" fill="none" stroke="#15120F" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-case" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="12" rx="2.5" fill="#FFC72C" stroke="#15120F" stroke-width="2.4"/><path d="M8.5 8V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M2.5 13h19" fill="none" stroke="#15120F" stroke-width="2.4"/></symbol>
+    <symbol id="bell" viewBox="0 0 64 64"><path d="M9 20q-5 7 0 15M55 20q5 7 0 15" fill="none" stroke="#FF5B3A" stroke-width="4" stroke-linecap="round"/><path d="M32 9c-11 0-18 8-18 19v10l-6 8h48l-6-8V28C50 17 43 9 32 9z" fill="#FFC72C" stroke="#15120F" stroke-width="4" stroke-linejoin="round"/><path d="M20 26q2-9 10-11" fill="none" stroke="#FFFDF6" stroke-width="3.5" stroke-linecap="round"/><path d="M25 50a7 7 0 0 0 14 0" fill="#FFFDF6" stroke="#15120F" stroke-width="4"/><circle cx="32" cy="7" r="3.5" fill="#15120F"/></symbol>
+  </defs>
+</svg>
+
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="#top" class="logo" aria-label="돈버튼 홈"><span class="logo-btn">₩</span><b>돈버튼</b></a>
+    <a href="#top" class="logo" aria-label="돈버튼 홈"><svg><use href="#logo"/></svg><b>돈버튼</b></a>
     <ul id="menu">
       <li><a href="#about">돈버튼은</a></li>
       <li><a href="#stories">최근 이야기</a></li>
-      <li><a href="#partner">강사 협업</a></li>
-      <li><a href="#rules">원칙</a></li>
+      <li><a href="#offer">강사 협업</a></li>
       <li><a href="#apply">신청하기</a></li>
     </ul>
-    <a href="#apply" class="btn btn-gold">출연 신청</a>
-    <button class="menu-t" id="menuT" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    <a href="#apply" class="btn">출연 신청</a>
+    <button class="menu-t" id="menuT" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i><i></i></button>
   </div>
 </header>
 
 <main id="top">
-<section class="hero">
+<section class="hero dots">
   <div class="wrap">
     <div>
-      <span class="pill">💸 직장인 부업 · 온라인 창업 · 사업 · 투자</span>
-      <h1 class="disp">돈 버는 이야기가<br>시작되는 곳,<br><span class="gold">돈버튼!</span></h1>
-      <p class="lead">세상에는 우리가 모르는 다양한 돈 버는 방법이 있습니다.<br>직장인 부업부터 온라인 창업, 사업, 투자까지!<br>돈버튼은 <strong>자신만의 방법으로 수익을 만들어가는 사람들</strong>의 실제 경험과 노하우를 소개합니다.</p>
-      <div class="cta">
-        <a href="#apply" class="btn btn-gold" data-tab="story">📮 내 이야기 신청하기</a>
-        <a href="#apply" class="btn btn-line" data-tab="partner">🤝 강사·협업 문의</a>
+      <h1 class="disp">돈 버는 이야기가<br>시작되는 곳,<br><span class="sticker">돈버튼!</span></h1>
+      <p class="lead">세상에는 우리가 모르는 다양한 돈 버는 방법이 있습니다. 직장인 부업부터 온라인 창업, 사업, 투자까지! 돈버튼은 <b>자신만의 방법으로 수익을 만들어가는 사람들</b>의 실제 경험과 노하우를 소개합니다.</p>
+      <div class="tags">
+        <span class="tag"><i style="background:#FFC72C"></i>직장인 부업</span>
+        <span class="tag"><i style="background:#19B567"></i>온라인 창업</span>
+        <span class="tag"><i style="background:#FF5B3A"></i>사업</span>
+        <span class="tag"><i style="background:#FFFDF6"></i>투자</span>
       </div>
-      <a class="yt" href="https://www.youtube.com/@moneybutton-e8s" target="_blank" rel="noopener"><span class="yt-ico"></span>유튜브에서 돈버튼 보기 →</a>
+      <div class="cta">
+        <a href="#apply" class="btn" data-tab="story"><svg><use href="#i-mail"/></svg>내 이야기 신청하기</a>
+        <a href="#apply" class="btn w" data-tab="partner"><svg><use href="#i-case"/></svg>강사·협업 문의</a>
+      </div>
+      <a class="yt" href="https://www.youtube.com/@moneybutton-e8s" target="_blank" rel="noopener"><svg><use href="#play"/></svg>유튜브에서 돈버튼 보기</a>
     </div>
-    <div class="stage" aria-label="돈버튼 누르기">
-      <div class="ring"></div><div class="ring r2"></div>
-      <span class="chip">💼 직장인 부업</span>
-      <span class="chip">🛒 온라인 창업</span>
-      <span class="chip">🏪 사업</span>
-      <span class="chip">📈 투자</span>
-      <button class="press" id="press" aria-label="돈버튼 누르기">
-        <span class="base"></span>
-        <span class="cap"><span>돈</span><small>PRESS</small></span>
-        <span class="pop" id="pop">💡 새로운 수익 아이디어 +1</span>
-      </button>
-      <span class="hint">눌러보세요 👆</span>
+
+    <div class="art" id="art">
+      <svg class="main" viewBox="0 0 560 540" role="img" aria-label="손가락으로 누르는 돈버튼과 튀어나오는 동전 일러스트">
+        <defs><clipPath id="rc"><circle cx="280" cy="300" r="250"/></clipPath></defs>
+        <g clip-path="url(#rc)"><g class="rays" fill="#FFE08A"><polygon points="280,300 608.7,271.2 608.7,328.8"/><polygon points="280,300 598.8,385.4 579.1,439.5"/><polygon points="280,300 550.3,489.3 513.3,533.3"/><polygon points="280,300 469.3,570.3 419.5,599.1"/><polygon points="280,300 365.4,618.8 308.8,628.7"/><polygon points="280,300 251.2,628.7 194.6,618.8"/><polygon points="280,300 140.5,599.1 90.7,570.3"/><polygon points="280,300 46.7,533.3 9.7,489.3"/><polygon points="280,300 -19.1,439.5 -38.8,385.4"/><polygon points="280,300 -48.7,328.8 -48.7,271.2"/><polygon points="280,300 -38.8,214.6 -19.1,160.5"/><polygon points="280,300 9.7,110.7 46.7,66.7"/><polygon points="280,300 90.7,29.7 140.5,0.9"/><polygon points="280,300 194.6,-18.8 251.2,-28.7"/><polygon points="280,300 308.8,-28.7 365.4,-18.8"/><polygon points="280,300 419.5,0.9 469.3,29.7"/><polygon points="280,300 513.3,66.7 550.3,110.7"/><polygon points="280,300 579.1,160.5 598.8,214.6"/></g></g>
+        <circle cx="280" cy="300" r="250" fill="none" stroke="#15120F" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+
+        <g class="float b"><use href="#bill" x="14" y="150" width="110" height="62" transform="rotate(-16 69 181)"/></g>
+        <g class="float"><use href="#coin" x="70" y="96" width="64" height="64"/></g>
+        <g class="float c"><use href="#coin" x="470" y="300" width="56" height="56"/></g>
+        <g class="float b"><ellipse cx="160" cy="80" rx="9" ry="24" fill="#E3A600" stroke="#15120F" stroke-width="4" transform="rotate(24 160 80)"/></g>
+        <use href="#spark" x="190" y="150" width="30" height="30" fill="#FF5B3A"/>
+        <use href="#spark" x="500" y="230" width="26" height="26" fill="#15120F"/>
+        <use href="#spark" x="48" y="400" width="34" height="34" fill="#19B567"/>
+
+        <path d="M100 420 v30 a180 46 0 0 0 360 0 v-30" fill="#0E8A4B" stroke="#15120F" stroke-width="4" stroke-linejoin="round"/>
+        <ellipse cx="280" cy="420" rx="180" ry="46" fill="#19B567" stroke="#15120F" stroke-width="4"/>
+        <path d="M128 432 a160 36 0 0 0 80 24" fill="none" stroke="#8FE3AE" stroke-width="5" stroke-linecap="round"/>
+        <path d="M160 380 v34 a120 32 0 0 0 240 0 v-34" fill="#2B2520" stroke="#15120F" stroke-width="4"/>
+        <ellipse cx="280" cy="380" rx="120" ry="32" fill="#3D342C" stroke="#15120F" stroke-width="4"/>
+
+        <g id="stacks"></g>
+        <g id="pressBtn" tabindex="0" role="button" aria-label="돈버튼 누르기 (누를 때마다 동전이 쌓여요)">
+          <g class="cap-anim">
+            <path d="M178 330 v44 a102 28 0 0 0 204 0 v-44" fill="#E3A600" stroke="#15120F" stroke-width="4"/>
+            <path class="cap-top" d="M178 330 C178 242 382 242 382 330 A102 28 0 0 1 178 330 Z" fill="#FFC72C" stroke="#15120F" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M204 300 C210 274 238 262 264 260" fill="none" stroke="#FFFDF6" stroke-width="9" stroke-linecap="round"/>
+            <text x="280" y="322" text-anchor="middle" font-family="Black Han Sans, sans-serif" font-size="62" fill="#15120F">돈</text>
+          </g>
+        </g>
+
+        <g transform="translate(112 292) rotate(-10)">
+          <polygon points="58.0,0.0 38.6,10.4 50.2,29.0 28.3,28.3 29.0,50.2 10.4,38.6 0.0,58.0 -10.4,38.6 -29.0,50.2 -28.3,28.3 -50.2,29.0 -38.6,10.4 -58.0,0.0 -38.6,-10.4 -50.2,-29.0 -28.3,-28.3 -29.0,-50.2 -10.4,-38.6 -0.0,-58.0 10.4,-38.6 29.0,-50.2 28.3,-28.3 50.2,-29.0 38.6,-10.4" fill="#FF5B3A" stroke="#15120F" stroke-width="4" stroke-linejoin="round"/>
+          <text x="0" y="13" text-anchor="middle" font-family="Black Han Sans, sans-serif" font-size="36" fill="#FFFDF6" stroke="#15120F" stroke-width="1.5">꾹!</text>
+        </g>
+
+        <g class="hand-anim">
+          <g transform="translate(339 97) rotate(20)">
+            <rect x="-12" y="-150" width="96" height="150" rx="12" fill="#FF5B3A" stroke="#15120F" stroke-width="4"/>
+            <path d="M8 -140 v120 M30 -140 v120" stroke="#E04524" stroke-width="4" opacity=".6"/>
+            <rect x="-18" y="-8" width="106" height="28" rx="9" fill="#FFFDF6" stroke="#15120F" stroke-width="4"/>
+            <rect x="-2" y="64" width="30" height="86" rx="15" fill="#FFD7B5" stroke="#15120F" stroke-width="4"/>
+            <path d="M6 138 q7 5 14 0" fill="none" stroke="#E7A57C" stroke-width="3" stroke-linecap="round"/>
+            <rect x="-8" y="16" width="92" height="74" rx="30" fill="#FFD7B5" stroke="#15120F" stroke-width="4"/>
+            <rect x="26" y="66" width="24" height="32" rx="12" fill="#FFD7B5" stroke="#15120F" stroke-width="4"/>
+            <rect x="48" y="62" width="24" height="32" rx="12" fill="#FFD7B5" stroke="#15120F" stroke-width="4"/>
+            <rect x="66" y="52" width="22" height="30" rx="11" fill="#FFD7B5" stroke="#15120F" stroke-width="4"/>
+            <ellipse cx="-4" cy="50" rx="13" ry="22" fill="#FFD7B5" stroke="#15120F" stroke-width="4" transform="rotate(14 -4 50)"/>
+          </g>
+          <path d="M250 222 l-22 -10 M246 244 l-26 2 M262 206 l-12 -20" stroke="#15120F" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="pop" id="pop">새로운 수익 아이디어 +1</div>
+      <div class="meter" id="meter">
+        <div class="mtop"><span class="mt"><svg viewBox="0 0 44 30"><path d="M4 24 C12 26 26 22 34 8" fill="none" stroke="#15120F" stroke-width="3" stroke-linecap="round"/><path d="M26 8 L35 6 L37 15" fill="none" stroke="#15120F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b id="mtext">버튼을 눌러 돈을 모아보세요</b></span><span class="mp" id="mpct">0%</span></div>
+        <div class="mbar" id="mbar" aria-hidden="true"></div>
+        <p class="msub">100% 모으면 특별한 선물이 열려요</p>
+      </div>
     </div>
   </div>
 </section>
@@ -306,15 +414,23 @@ footer{background:#08130E;color:rgba(255,255,255,.7);padding:80px 0 40px}
 <section class="about" id="about">
   <div class="wrap">
     <div class="rv">
-      <span class="eyebrow">ABOUT 돈버튼</span>
-      <p class="quote">누군가는 <em>작은 아이디어</em>로,<br>누군가는 <em>새로운 도전</em>으로<br>인생의 기회를 만들어갑니다.</p>
-      <p class="body">돈버튼은 그 사람들을 직접 찾아가 만납니다. 어떻게 시작했고, 무엇을 했고, 어디서 막혔는지. 수익을 만든 실제 경험과 노하우를 처음부터 끝까지 듣고 전합니다.</p>
+      <div class="kicker"><b>01</b>돈버튼은</div>
+      <p class="quote">누군가는 <span class="squig">작은 아이디어</span>로,<br>누군가는 <span class="squig y">새로운 도전</span>으로<br>인생의 기회를 만들어갑니다.</p>
+      <p class="body">돈버튼은 그 사람들을 만나, 어떻게 시작했고 무엇을 했으며 어디서 막혔는지까지, 수익을 만든 실제 경험과 노하우를 처음부터 끝까지 듣고 전합니다.</p>
     </div>
     <div class="cats rv">
-      <div class="cat"><div class="e">💼</div><b>직장인 부업</b><span>퇴근 후, 주말에 시작한 두 번째 수입</span></div>
-      <div class="cat alt"><div class="e">🛒</div><b>온라인 창업</b><span>스마트스토어·구매대행·위탁판매</span></div>
-      <div class="cat alt"><div class="e">🏪</div><b>사업</b><span>틈새시장을 찾아 키운 내 가게, 내 회사</span></div>
-      <div class="cat"><div class="e">📈</div><b>투자</b><span>자신만의 원칙으로 자산을 불리는 방법</span></div>
+      <div class="cat c1">
+        <svg viewBox="0 0 80 80" fill="none" stroke="#15120F" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="30" width="60" height="38" rx="7" fill="#FFC72C"/><path d="M30 30v-6a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v6M10 46h60"/><rect x="34" y="41" width="12" height="10" rx="2" fill="#FFFDF6"/><path d="M64 5a13 13 0 1 0 11 20a10 10 0 1 1-11-20z" fill="#FFFDF6"/></svg>
+        <b>직장인 부업</b><span>퇴근 후, 주말에 시작한 두 번째 수입</span></div>
+      <div class="cat c2">
+        <svg viewBox="0 0 80 80" fill="none" stroke="#15120F" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="13" width="52" height="38" rx="4" fill="#FFFDF6"/><path d="M5 58h70l-6 9H11z" fill="#19B567"/><path d="M25 22h5l4 15h15l3-10H32"/><circle cx="36" cy="42" r="2.6" fill="#15120F"/><circle cx="47" cy="42" r="2.6" fill="#15120F"/></svg>
+        <b>온라인 창업</b><span>스마트스토어·구매대행·위탁판매</span></div>
+      <div class="cat c3">
+        <svg viewBox="0 0 80 80" fill="none" stroke="#15120F" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><rect x="22" y="6" width="36" height="12" rx="3" fill="#FFC72C"/><rect x="12" y="34" width="56" height="36" fill="#FFFDF6"/><path d="M8 20h64l-4 14H12z" fill="#FF5B3A"/><path d="M26 20l-2 14M40 20v14M54 20l2 14" stroke="#FFFDF6" stroke-width="5"/><path d="M8 20h64l-4 14H12z"/><rect x="18" y="44" width="20" height="14" fill="#BFEFD2"/><rect x="44" y="46" width="16" height="24" fill="#FFC72C"/></svg>
+        <b>사업</b><span>틈새시장을 찾아 키운 내 가게, 내 회사</span></div>
+      <div class="cat c4">
+        <svg viewBox="0 0 80 80" fill="none" stroke="#15120F" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="50" width="12" height="18" fill="#19B567"/><rect x="30" y="40" width="12" height="28" fill="#19B567"/><rect x="48" y="28" width="12" height="40" fill="#19B567"/><path d="M5 68h70"/><path d="M10 40l20-12 12 6 22-20" stroke="#FF5B3A" stroke-width="5"/><path d="M53 12h12v12" stroke="#FF5B3A" stroke-width="5"/><circle cx="16" cy="16" r="9" fill="#FFC72C"/></svg>
+        <b>투자</b><span>나만의 원칙으로 자산을 불리는 방법</span></div>
     </div>
   </div>
 </section>
@@ -323,11 +439,11 @@ footer{background:#08130E;color:rgba(255,255,255,.7);padding:80px 0 40px}
   <div class="wrap">
     <div class="vhead rv">
       <div>
-        <span class="eyebrow">최근 이야기</span>
-        <h2 class="disp h2">현장에서, <span class="green">끝까지</span> 듣는 이야기</h2>
-        <p class="sub">길게는 1시간. 한 사람의 방법을 처음부터 끝까지 담습니다.</p>
+        <div class="kicker"><b>02</b>최근 이야기</div>
+        <h2 class="disp h2">한 사람의 방법을<br><span class="squig">처음부터 끝까지</span></h2>
+        <p class="sub">길게는 1시간. 시작부터 지금까지의 과정을 온전히 담습니다.</p>
       </div>
-      <a class="btn btn-dark" href="https://www.youtube.com/@moneybutton-e8s/videos" target="_blank" rel="noopener">영상 전체 보기 →</a>
+      <a class="btn k" href="https://www.youtube.com/@moneybutton-e8s/videos" target="_blank" rel="noopener"><svg><use href="#play"/></svg>영상 전체 보기</a>
     </div>
     <div class="vgrid" id="vgrid"></div>
   </div>
@@ -336,106 +452,127 @@ footer{background:#08130E;color:rgba(255,255,255,.7);padding:80px 0 40px}
 <section class="doors">
   <div class="wrap">
     <div class="rv">
-      <span class="eyebrow" style="color:var(--mint)">함께해요</span>
+      <div class="kicker"><b>03</b>함께해요</div>
       <h2 class="disp h2">다음 이야기의 주인공을<br>기다립니다</h2>
     </div>
     <div class="grid">
       <div class="door d1 rv">
-        <div class="big">🙋</div>
-        <h3>나만의 돈 버는 이야기가<br>있다면</h3>
+        <svg class="ill" viewBox="0 0 140 140" fill="none" stroke="#15120F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M70 98v22M48 122h44"/><path d="M38 64a32 32 0 0 0 64 0"/><rect x="48" y="12" width="44" height="74" rx="22" fill="#FFC72C"/><path d="M50 36h40M50 49h40M50 62h40" stroke-width="3.5"/><path d="M58 22q4-5 10-6" stroke="#FFFDF6" stroke-width="4"/><path d="M104 6h26a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6h-14l-8 8v-8h-4a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" fill="#FFFDF6"/><circle cx="110" cy="21" r="2.2" fill="#15120F"/><circle cx="117" cy="21" r="2.2" fill="#15120F"/><circle cx="124" cy="21" r="2.2" fill="#15120F"/></svg>
+        <h3>나만의 돈 버는<br>이야기가 있다면</h3>
         <p>부업, 창업, 사업, 투자. 작게 시작해 수익을 만든 경험이라면 무엇이든 좋습니다.</p>
-        <ul><li>평범한 시작일수록 환영해요</li><li>실패하고 다시 일어선 이야기도 좋아요</li><li>검토 후 담당자가 직접 연락드려요</li></ul>
-        <a href="#apply" class="btn btn-gold" data-tab="story">사연 신청하기 →</a>
+        <ul><li><svg><use href="#check"/></svg>평범한 시작일수록 환영해요</li><li><svg><use href="#check"/></svg>실패하고 다시 일어선 이야기도 좋아요</li><li><svg><use href="#check"/></svg>검토 후 담당자가 직접 연락드려요</li></ul>
+        <a href="#apply" class="btn w" data-tab="story"><svg><use href="#i-mail"/></svg>사연 신청하기</a>
       </div>
       <div class="door d2 rv">
-        <div class="big">🎓</div>
+        <svg class="ill" viewBox="0 0 140 140" fill="none" stroke="#15120F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M44 84l7 26h13l-5-22" fill="#FFFDF6"/><path d="M30 56l58-32v88L30 80z" fill="#FF5B3A"/><rect x="12" y="52" width="22" height="32" rx="6" fill="#FFFDF6"/><ellipse cx="88" cy="68" rx="10" ry="44" fill="#FFFDF6"/><path d="M110 50q9 18 0 36M121 40q15 28 0 56"/><path d="M44 62l30-16" stroke="#FFFDF6" stroke-width="4"/></svg>
         <h3>강의와 노하우를<br>더 많은 분께 알리고 싶다면</h3>
         <p>부업·창업 강의를 운영하는 강사님, 교육 플랫폼과 함께 콘텐츠를 만듭니다.</p>
-        <ul><li>현장 촬영 롱폼 인터뷰 (최대 1시간)</li><li>무료자료·무료강의 신청까지 연결</li><li>공동 업로드 협의 가능</li></ul>
-        <a href="#apply" class="btn btn-dark" data-tab="partner">협업 신청하기 →</a>
+        <ul><li><svg><use href="#check"/></svg>강사님께 맞는 컨셉과 기획 준비</li><li><svg><use href="#check"/></svg>1시간 편집본 기본 제작</li><li><svg><use href="#check"/></svg>촬영 스튜디오 무료 대관</li></ul>
+        <a href="#apply" class="btn k" data-tab="partner"><svg><use href="#i-case"/></svg>협업 신청하기</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="process" id="partner">
+<section class="offer dots" id="offer">
   <div class="wrap">
     <div class="rv">
-      <span class="eyebrow">강사 협업</span>
-      <h2 class="disp h2">강사님의 전문성이<br>수강생이 되기까지</h2>
-      <div class="slogan">"강사의 전문성을 <b>콘텐츠</b>로, 콘텐츠를 <b>수강생</b>으로."</div>
+      <div class="kicker"><b>04</b>강사 협업</div>
+      <h2 class="disp h2">돈버튼이 강사님께<br>드리는 것</h2>
+      <p class="sub">강의와 노하우에만 집중하실 수 있도록, 기획부터 촬영 장소까지 함께 준비합니다.</p>
+    </div>
+    <div class="ogrid">
+      <div class="o card rv">
+        <span class="num">1</span>
+        <svg viewBox="0 0 90 90" fill="none" stroke="#15120F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="20" width="44" height="58" rx="5" fill="#FFFDF6"/><rect x="22" y="14" width="20" height="10" rx="3" fill="#19B567"/><path d="M19 38h26M19 48h26M19 58h16"/><path d="M66 8a15 15 0 0 0-9 27v7h18v-7a15 15 0 0 0-9-27z" fill="#FFC72C"/><path d="M59 48h14M61 54h10"/><path d="M62 18q2-4 7-5" stroke="#FFFDF6" stroke-width="3.4"/><path d="M84 12l-4 3M86 26h-5M48 10l4 3" stroke="#FF5B3A"/></svg>
+        <h3>맞춤 컨셉과 기획</h3>
+        <p>강사님의 강의와 강점에 맞는 컨셉을 함께 정하고, 촬영 전에 질문과 흐름을 담은 기획안을 준비합니다.</p>
+      </div>
+      <div class="o card rv">
+        <span class="num">2</span>
+        <svg viewBox="0 0 90 90" fill="none" stroke="#15120F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="22" width="60" height="46" rx="6" fill="#FF5B3A"/><path d="M6 32h60M6 58h60"/><path d="M14 22v10M26 22v10M38 22v10M50 22v10M14 58v10M26 58v10M38 58v10M50 58v10" stroke-width="3"/><path d="M30 38v14l11-7z" fill="#FFFDF6"/><circle cx="66" cy="56" r="20" fill="#FFC72C"/><path d="M66 44v12l8 5"/><path d="M66 32v-4M86 56h3"/></svg>
+        <h3>1시간 편집본 기본</h3>
+        <p>강사님의 이야기와 노하우가 충분히 전달되도록, 약 1시간 분량의 편집본을 기본으로 제작합니다.</p>
+      </div>
+      <div class="o card rv">
+        <span class="num">3</span>
+        <svg viewBox="0 0 90 90" fill="none" stroke="#15120F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h32l-6 22H12z" fill="#FFFDF6"/><path d="M22 36v20M22 56l-10 26M22 56l10 26M22 56v26"/><path d="M10 44l-4 5M22 44v7M34 44l4 5" stroke="#FF5B3A"/><rect x="46" y="30" width="32" height="23" rx="4" fill="#19B567"/><circle cx="62" cy="41.5" r="6.5" fill="#FFFDF6"/><path d="M78 36l9-4v19l-9-4z" fill="#FFC72C"/><path d="M62 53v11M62 64l-10 18M62 64l10 18M62 64v18"/></svg>
+        <h3>스튜디오 무료 대관</h3>
+        <p>촬영 장소 걱정은 덜어드립니다. 촬영에 필요한 스튜디오를 무료로 이용하실 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="rv" style="margin-top:84px">
+      <h3 class="disp" style="font-size:clamp(26px,3vw,36px)">진행은 이렇게 됩니다</h3>
+      <div class="ribbon">"강사의 전문성을 <b>콘텐츠</b>로, 콘텐츠를 <b>수강생</b>으로."</div>
     </div>
     <div class="steps rv">
-      <div class="step"><b>사전 미팅</b><span>분야·강의·수익 증빙 확인</span></div>
-      <div class="step"><b>기획</b><span>시청자가 궁금해할 흐름으로 구성</span></div>
-      <div class="step hl"><b>현장 촬영</b><span>최대 1시간 롱폼 인터뷰</span></div>
-      <div class="step"><b>발행</b><span>유튜브 업로드, 공동 업로드 협의</span></div>
-      <div class="step"><b>무료자료·단톡방</b><span>관심 있는 시청자를 모읍니다</span></div>
-      <div class="step"><b>무료강의 → 유료강의</b><span>강사님의 수강생으로 연결</span></div>
+      <div class="step"><span class="n">1</span>
+        <svg viewBox="0 0 48 48" fill="none" stroke="#15120F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 8h20a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H15l-6 6v-6H6a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4z" fill="#FFC72C"/><path d="M22 21h20a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-2v6l-6-6H22a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z" fill="#FFFDF6"/></svg>
+        <b>사전 미팅</b><span>강의 분야와 강점, 원하시는 방향을 듣습니다</span></div>
+      <div class="step"><span class="n">2</span>
+        <svg viewBox="0 0 48 48" fill="none" stroke="#15120F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="5" width="26" height="37" rx="3" fill="#FFFDF6"/><path d="M12 15h14M12 22h14M12 29h8"/><path d="M30 41l11-21 4.5 2.3-11 21-5.5 2z" fill="#FFC72C"/></svg>
+        <b>컨셉·기획</b><span>맞춤 컨셉과 질문 흐름을 담은 기획안</span></div>
+      <div class="step hl"><span class="n">3</span>
+        <svg viewBox="0 0 48 48" fill="none" stroke="#15120F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="13" width="29" height="23" rx="4" fill="#FF5B3A"/><circle cx="17.5" cy="24.5" r="6" fill="#FFFDF6"/><path d="M32 20l12-6v21l-12-6z" fill="#FFFDF6"/></svg>
+        <b>촬영</b><span>스튜디오 무료 대관 또는 현장 촬영</span></div>
+      <div class="step"><span class="n">4</span>
+        <svg viewBox="0 0 48 48" fill="none" stroke="#15120F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="7" width="40" height="28" rx="5" fill="#FFFDF6"/><path d="M20 14l11 7-11 7z" fill="#FF5B3A"/><path d="M16 42h16M24 35v7"/></svg>
+        <b>편집·발행</b><span>1시간 편집본 기본, 공동 업로드 협의</span></div>
+      <div class="step"><span class="n">5</span>
+        <svg viewBox="0 0 48 48" fill="none" stroke="#15120F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="21" width="34" height="21" rx="2" fill="#19B567"/><rect x="4" y="14" width="40" height="9" rx="2" fill="#FFC72C"/><path d="M24 14v28"/><path d="M24 14c-4-8-13-8-11-2 2 4 7 2 11 2zm0 0c4-8 13-8 11-2-2 4-7 2-11 2z" fill="#FFFDF6"/></svg>
+        <b>무료자료·단톡방</b><span>관심 있는 시청자를 한곳에 모읍니다</span></div>
+      <div class="step"><span class="n">6</span>
+        <svg viewBox="0 0 48 48" fill="none" stroke="#15120F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 22v9c0 5 24 5 24 0v-9" fill="#FFC72C"/><path d="M3 18l21-9 21 9-21 9z" fill="#15120F"/><path d="M40 20v12"/><circle cx="40" cy="35" r="2.6" fill="#FF5B3A"/></svg>
+        <b>강의로 연결</b><span>무료강의를 거쳐 강사님의 수강생으로</span></div>
     </div>
   </div>
 </section>
 
-<section class="rules" id="rules">
-  <div class="wrap">
-    <div class="rv">
-      <span class="eyebrow">돈버튼 원칙</span>
-      <h2 class="disp h2">믿고 볼 수 있는 채널을 위한<br>네 가지 약속</h2>
-      <p class="sub">돈 버는 이야기일수록 정직해야 한다고 생각합니다.</p>
-    </div>
-    <div class="rgrid rv">
-      <div class="rule"><div class="e">🔍</div><b>확인한 이야기만</b><span>수익 화면과 증빙을 확인한 내용만 영상에 담습니다.</span></div>
-      <div class="rule"><div class="e">🏷️</div><b>광고는 광고라고</b><span>대가를 받은 협업 영상에는 유료광고임을 표시합니다.</span></div>
-      <div class="rule"><div class="e">🧾</div><b>강의 정보 확인</b><span>유료강의 가격과 환불 규정을 미리 확인합니다.</span></div>
-      <div class="rule"><div class="e">⚖️</div><b>결과는 사람마다</b><span>영상 속 수익은 개인의 사례이며, 같은 결과를 보장하지 않습니다.</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="apply" id="apply">
+<section class="apply dots" id="apply">
   <div class="wrap">
     <div class="side rv">
-      <span class="eyebrow" style="color:var(--mint)">신청하기</span>
-      <h2 class="disp h2">첫 번째 버튼은<br><span class="gold">여기서</span> 누르세요</h2>
+      <div class="kicker"><b>05</b>신청하기</div>
+      <h2 class="disp h2">첫 번째 버튼은<br>여기서 누르세요</h2>
       <p>2분이면 충분합니다. 보내주신 내용은 담당자가 직접 읽고, 출연·협업이 가능한 경우 남겨주신 연락처로 연락드립니다.</p>
-      <div class="note">📌 <b>사연 신청</b>은 내 돈 버는 경험을 들려주실 분,<br>📌 <b>강사·협업 신청</b>은 강의·교육 서비스를 알리고 싶은 분을 위한 양식입니다.</div>
+      <svg class="ill" viewBox="0 0 230 180" fill="none" stroke="#15120F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="58" y="22" width="124" height="76" rx="4" fill="#FFFDF6" transform="rotate(-6 120 60)"/><path d="M76 44l80-8M78 60l72-8M80 76l50-5" stroke-width="3.5"/><path d="M24 68l96 54 96-54v100H24z" fill="#FFC72C"/><path d="M24 168l74-52M216 168l-74-52"/><use href="#coin" x="176" y="4" width="48" height="48"/><use href="#spark" x="20" y="22" width="28" height="28" fill="#FFFDF6"/></svg>
     </div>
-    <div class="formcard rv">
+    <div class="rv">
       <div class="tabs" role="tablist">
-        <button class="tab" role="tab" id="t-story" aria-controls="f-story" aria-selected="true">📮 사연 신청</button>
-        <button class="tab" role="tab" id="t-partner" aria-controls="f-partner" aria-selected="false">🤝 강사·협업 신청</button>
+        <button class="tab" role="tab" id="t-story" aria-controls="f-story" aria-selected="true"><svg><use href="#i-mail"/></svg>사연 신청</button>
+        <button class="tab" role="tab" id="t-partner" aria-controls="f-partner" aria-selected="false"><svg><use href="#i-case"/></svg>강사·협업 신청</button>
       </div>
-
+      <div class="formcard" id="formcard"><span class="vipbadge">VIP 초대권으로 신청 중</span>
       <form id="f-story" data-type="사연" role="tabpanel" aria-labelledby="t-story" novalidate>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="f"><label for="s-name">이름(닉네임)<i>*</i></label><input id="s-name" name="이름" required maxlength="40" autocomplete="name"></div>
-        <div class="f"><label for="s-phone">연락처<i>*</i></label><input id="s-phone" name="연락처" required inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" pattern="[0-9\-\s+]{9,16}"></div>
-        <div class="f full"><span class="lab">어떤 이야기인가요?<i style="font-style:normal;color:#E5484D">*</i></span>
+        <div class="f"><label for="s-name">이름(닉네임)<span class="req">*</span></label><input id="s-name" name="이름" required maxlength="40" autocomplete="name"></div>
+        <div class="f"><label for="s-phone">연락처<span class="req">*</span></label><input id="s-phone" name="연락처" required inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" pattern="[0-9\-\s+]{9,16}"></div>
+        <div class="f full"><span class="lab">어떤 이야기인가요?<span class="req">*</span></span>
           <div class="seg">
-            <input type="radio" name="분야" id="s-c1" value="직장인 부업" required><label for="s-c1">💼 직장인 부업</label>
-            <input type="radio" name="분야" id="s-c2" value="온라인 창업"><label for="s-c2">🛒 온라인 창업</label>
-            <input type="radio" name="분야" id="s-c3" value="사업"><label for="s-c3">🏪 사업</label>
-            <input type="radio" name="분야" id="s-c4" value="투자"><label for="s-c4">📈 투자</label>
-            <input type="radio" name="분야" id="s-c5" value="기타"><label for="s-c5">✨ 기타</label>
+            <input type="radio" name="분야" id="s-c1" value="직장인 부업" required><label for="s-c1">직장인 부업</label>
+            <input type="radio" name="분야" id="s-c2" value="온라인 창업"><label for="s-c2">온라인 창업</label>
+            <input type="radio" name="분야" id="s-c3" value="사업"><label for="s-c3">사업</label>
+            <input type="radio" name="분야" id="s-c4" value="투자"><label for="s-c4">투자</label>
+            <input type="radio" name="분야" id="s-c5" value="기타"><label for="s-c5">기타</label>
           </div></div>
         <div class="f"><label for="s-since">시작한 지 얼마나 됐나요?</label>
           <select id="s-since" name="경력"><option value="">선택</option><option>6개월 미만</option><option>6개월~1년</option><option>1~3년</option><option>3년 이상</option></select></div>
         <div class="f"><label for="s-proof">수익 화면을 보여주실 수 있나요?</label>
           <select id="s-proof" name="증빙"><option value="">선택</option><option>네, 가능해요</option><option>일부 가능해요</option><option>어려워요</option></select></div>
-        <div class="f full"><label for="s-story">들려주고 싶은 이야기<i>*</i></label><textarea id="s-story" name="사연" required maxlength="3000" placeholder="어떻게 시작했는지, 지금은 어떤지, 어떤 점이 특별한지 편하게 적어주세요."></textarea></div>
+        <div class="f full"><label for="s-story">들려주고 싶은 이야기<span class="req">*</span></label><textarea id="s-story" name="사연" required maxlength="3000" placeholder="어떻게 시작했는지, 지금은 어떤지, 어떤 점이 특별한지 편하게 적어주세요."></textarea></div>
         <div class="f full"><label for="s-link">참고 링크 (SNS·블로그·스토어 등)</label><input id="s-link" name="링크" placeholder="https://"></div>
         <div class="agree"><label><input type="checkbox" name="동의" value="동의함" required> 개인정보 수집·이용에 동의합니다 (필수)</label>
           <p>수집 항목: 이름(닉네임), 연락처, 작성 내용 · 목적: 출연 검토 및 연락 · 보유 기간: 검토 완료 후 1년, 요청 시 즉시 삭제. 동의하지 않으실 수 있으며, 이 경우 신청이 어렵습니다.</p></div>
-        <div class="submit"><span class="msg" aria-live="polite"></span><button class="btn btn-gold" type="submit">신청 보내기 →</button></div>
+        <div class="submit"><span class="msg" aria-live="polite"></span><button class="btn" type="submit">신청 보내기</button></div>
       </form>
 
       <form id="f-partner" data-type="협업" role="tabpanel" aria-labelledby="t-partner" hidden novalidate>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="f"><label for="p-name">담당자 이름<i>*</i></label><input id="p-name" name="이름" required maxlength="40" autocomplete="name"></div>
-        <div class="f"><label for="p-org">강사명·회사(브랜드)명<i>*</i></label><input id="p-org" name="소속" required maxlength="60" autocomplete="organization"></div>
-        <div class="f"><label for="p-phone">연락처<i>*</i></label><input id="p-phone" name="연락처" required inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" pattern="[0-9\-\s+]{9,16}"></div>
+        <div class="f"><label for="p-name">담당자 이름<span class="req">*</span></label><input id="p-name" name="이름" required maxlength="40" autocomplete="name"></div>
+        <div class="f"><label for="p-org">강사명·회사(브랜드)명<span class="req">*</span></label><input id="p-org" name="소속" required maxlength="60" autocomplete="organization"></div>
+        <div class="f"><label for="p-phone">연락처<span class="req">*</span></label><input id="p-phone" name="연락처" required inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" pattern="[0-9\-\s+]{9,16}"></div>
         <div class="f"><label for="p-mail">이메일</label><input id="p-mail" name="이메일" type="email" autocomplete="email" placeholder="name@example.com"></div>
-        <div class="f full"><span class="lab">강의 분야<i style="font-style:normal;color:#E5484D">*</i></span>
+        <div class="f full"><span class="lab">강의 분야<span class="req">*</span></span>
           <div class="seg">
             <input type="radio" name="분야" id="p-c1" value="구매대행·위탁판매" required><label for="p-c1">구매대행·위탁판매</label>
             <input type="radio" name="분야" id="p-c2" value="스마트스토어·쿠팡"><label for="p-c2">스마트스토어·쿠팡</label>
@@ -449,22 +586,23 @@ footer{background:#08130E;color:rgba(255,255,255,.7);padding:80px 0 40px}
           <select id="p-price" name="강의가격"><option value="">선택</option><option>30만원 미만</option><option>30~100만원</option><option>100~300만원</option><option>300만원 이상</option><option>유료강의 준비 중</option></select></div>
         <div class="f"><label for="p-free">무료강의(라이브) 운영</label>
           <select id="p-free" name="무료강의"><option value="">선택</option><option>운영 중</option><option>준비 중</option><option>없음</option></select></div>
-        <div class="f"><label for="p-proof">수익·성과 증빙</label>
+        <div class="f"><label for="p-proof">수익·성과 자료</label>
           <select id="p-proof" name="증빙"><option value="">선택</option><option>매출·수익 화면 제공 가능</option><option>수강생 성과 자료 있음</option><option>협의 필요</option></select></div>
         <div class="f"><label for="p-funnel">단톡방·신청 링크 운영</label>
           <select id="p-funnel" name="퍼널운영"><option value="">선택</option><option>직접 운영 중</option><option>돈버튼에 맡기고 싶음</option><option>상의 후 결정</option></select></div>
         <div class="f full"><label for="p-link">강의·채널 링크</label><input id="p-link" name="링크" placeholder="강의 상세페이지, 유튜브, 블로그 등"></div>
-        <div class="f full"><label for="p-msg">문의 내용<i>*</i></label><textarea id="p-msg" name="문의" required maxlength="3000" placeholder="강의 소개, 원하시는 일정, 궁금한 점을 적어주세요."></textarea></div>
+        <div class="f full"><label for="p-msg">문의 내용<span class="req">*</span></label><textarea id="p-msg" name="문의" required maxlength="3000" placeholder="강의 소개, 원하시는 일정, 궁금한 점을 적어주세요."></textarea></div>
         <div class="agree"><label><input type="checkbox" name="동의" value="동의함" required> 개인정보 수집·이용에 동의합니다 (필수)</label>
           <p>수집 항목: 이름, 소속, 연락처, 이메일, 작성 내용 · 목적: 협업 검토 및 연락 · 보유 기간: 검토 완료 후 1년, 요청 시 즉시 삭제. 동의하지 않으실 수 있으며, 이 경우 신청이 어렵습니다.</p></div>
-        <div class="submit"><span class="msg" aria-live="polite"></span><button class="btn btn-gold" type="submit">협업 신청 보내기 →</button></div>
+        <div class="submit"><span class="msg" aria-live="polite"></span><button class="btn" type="submit">협업 신청 보내기</button></div>
       </form>
 
       <div class="done" id="done" role="status">
-        <div class="e">🔔</div>
+        <svg><use href="#bell"/></svg>
         <h3>신청이 접수됐어요!</h3>
         <p>보내주신 내용을 꼼꼼히 읽고,<br>검토 후 남겨주신 연락처로 연락드리겠습니다.</p>
-        <a class="btn btn-green" href="https://www.youtube.com/@moneybutton-e8s" target="_blank" rel="noopener">그동안 돈버튼 영상 보기 →</a>
+        <a class="btn g" href="https://www.youtube.com/@moneybutton-e8s" target="_blank" rel="noopener"><svg><use href="#play"/></svg>그동안 돈버튼 영상 보기</a>
+      </div>
       </div>
     </div>
   </div>
@@ -474,18 +612,39 @@ footer{background:#08130E;color:rgba(255,255,255,.7);padding:80px 0 40px}
 <footer>
   <div class="wrap">
     <div class="fcta">
-      <p class="disp">🔔 당신의 새로운 수익을 위한<br>첫 번째 버튼, <span class="gold">돈버튼!</span></p>
-      <a class="btn btn-gold" href="https://www.youtube.com/@moneybutton-e8s?sub_confirmation=1" target="_blank" rel="noopener">유튜브 구독하기 →</a>
+      <div class="l"><svg><use href="#bell"/></svg><p class="disp">당신의 새로운 수익을 위한<br>첫 번째 버튼, <em>돈버튼!</em></p></div>
+      <a class="btn" href="https://www.youtube.com/@moneybutton-e8s?sub_confirmation=1" target="_blank" rel="noopener"><svg><use href="#play"/></svg>유튜브 구독하기</a>
     </div>
     <div class="fbot">
-      <p>영상 속 수익은 출연자 개인의 사례이며 같은 결과를 보장하지 않습니다. 대가를 받은 협업 영상에는 유료광고임을 표시합니다.</p>
+      <p>영상 속 수익은 출연자 개인의 사례이며, 결과는 사람마다 다를 수 있습니다. 대가를 받은 협업 영상에는 유료광고임을 표시합니다.</p>
       <p>© 2026 돈버튼 MONEY BUTTON</p>
     </div>
   </div>
 </footer>
 
+<div class="vip" id="vip" role="dialog" aria-modal="true" aria-labelledby="vipTitle" aria-hidden="true">
+  <div class="box">
+    <button class="x" id="vipClose" aria-label="닫기">×</button>
+    <div class="gcard">
+      <div class="gc-top"><span class="gc-brand"><svg><use href="#logo"/></svg>돈버튼</span><span class="gc-vip">VIP</span></div>
+      <div class="gc-mid">
+        <svg viewBox="0 0 52 40"><rect x="2" y="2" width="48" height="36" rx="7" fill="#F7E3A1" stroke="#15120F" stroke-width="2.6"/><path d="M2 14h14M2 26h14M36 14h14M36 26h14M16 2v36M36 2v36M16 20h20" fill="none" stroke="#15120F" stroke-width="2.2"/></svg>
+        <div><div class="gc-title">출연 초대권</div><div class="gc-sub">INVITATION · 다음 이야기의 주인공</div></div>
+      </div>
+      <div class="gc-bot"><span class="gc-no" id="vipNo">DB-2026 · VIP · 0000</span>
+        <svg class="gc-stamp" viewBox="-30 -30 60 60"><circle r="26" fill="#FFFDF6" stroke="#15120F" stroke-width="3"/><circle r="20" fill="none" stroke="#19B567" stroke-width="3" stroke-dasharray="3 4"/><path d="M-10 -9 L-5 9 L0 -3 L5 9 L10 -9 M-13 -1 H13" fill="none" stroke="#15120F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <h3 id="vipTitle">축하합니다! VIP 초대권이 발급됐어요</h3>
+    <p>돈버튼이 당신의 돈 버는 이야기를 기다리고 있어요.<br>초대권으로 사연을 신청해 보세요.</p>
+    <div class="acts">
+      <a href="#apply" class="btn" id="vipGo"><svg><use href="#i-mail"/></svg>초대권으로 사연 신청하기</a>
+      <button class="btn w" id="vipAgain" type="button">다시 모으기</button>
+    </div>
+  </div>
+</div>
+
 <script>
-/* 신청 접수 주소: 구글 Apps Script 웹 앱 URL을 넣으면 신청이 구글 시트로 저장됩니다. */
+/* 신청 접수 주소 (구글 Apps Script 웹 앱) */
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzu0IJzQfHqL2fb2rna-MDCyCdCpqNdMQLoeg59zXOUy-jcP5L8ZAiA2nFCXoY60Jc9sw/exec';
 
 const VIDEOS = [
@@ -496,77 +655,114 @@ const VIDEOS = [
   ['9_FulWhM3AQ','“이거 하나로 아파트 샀어요” 2026년 제일 쉬운 억소리 나는 왕초보 부업','25:50',0]
 ];
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PLAY = '<svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="31" fill="#FFC72C" stroke="#15120F" stroke-width="4"/><path d="M28 22v26l21-13z" fill="#15120F"/></svg>';
 document.getElementById('vgrid').innerHTML = VIDEOS.map(([id,t,d,long]) => `
   <a class="v rv${long?' big':''}" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">
-    <div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""><span class="dur">${d}</span>${long?'<span class="tag">⏱ 1시간 롱폼</span>':''}<span class="play"></span></div>
-    <div class="meta"><h3>${esc(t)}</h3><span class="go">YouTube에서 보기 →</span></div>
+    <div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""><span class="dur">${d}</span>${long?'<span class="stamp">1시간 롱폼</span>':''}<span class="playb">${PLAY}</span></div>
+    <div class="meta"><h3>${esc(t)}</h3><span class="go">YouTube에서 보기</span></div>
   </a>`).join('');
 
+const COIN = '<svg viewBox="-30 -30 60 60"><use href="#coin"/></svg>';
 const words = ['직장인 부업','온라인 창업','사업','투자','실제 경험','노하우','첫 번째 버튼'];
-const run = words.map(w => `<span>${w} <i>●</i></span>`).join('');
+const run = words.map((w,i) => `<span class="${i%2?'alt':''}">${w}</span>${COIN}`).join('');
 document.getElementById('mq').innerHTML = run + run;
 
-/* nav */
-const nav = document.getElementById('nav');
-const onScroll = () => nav.classList.toggle('solid', scrollY > 30);
-addEventListener('scroll', onScroll, {passive:true}); onScroll();
-const mt = document.getElementById('menuT');
-mt.onclick = () => { const o = nav.classList.toggle('open'); mt.setAttribute('aria-expanded', o); mt.textContent = o ? '✕' : '☰'; };
-document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); mt.textContent = '☰'; mt.setAttribute('aria-expanded', false); }));
+const nav = document.getElementById('nav'), mt = document.getElementById('menuT');
+mt.onclick = () => { const o = nav.classList.toggle('open'); mt.setAttribute('aria-expanded', o); };
+document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); mt.setAttribute('aria-expanded', false); }));
 
-/* the button */
-const press = document.getElementById('press'), pop = document.getElementById('pop');
-const msgs = ['💡 새로운 수익 아이디어 +1','💼 직장인 부업 발견!','🛒 온라인 창업 노하우 +1','🏪 틈새시장 찾았다!','📈 투자 원칙 +1','🎬 새 이야기 오픈!','🔔 첫 번째 버튼 ON'];
-const icons = ['🪙','💰','💸','🪙','₩'];
-let n = 0, t;
-const burst = () => {
-  for (let i = 0; i < 12; i++) {
-    const c = document.createElement('span'); c.className = 'coin';
-    c.textContent = icons[i % icons.length];
-    const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 110;
-    c.style.setProperty('--x', Math.cos(a) * d + 'px'); c.style.setProperty('--y', Math.sin(a) * d - 60 + 'px'); c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
-    press.parentNode.appendChild(c); setTimeout(() => c.remove(), 1000);
+const art = document.getElementById('art'), btn = document.getElementById('pressBtn'), pop = document.getElementById('pop');
+const stacks = document.getElementById('stacks'), mbar = document.getElementById('mbar'), mtext = document.getElementById('mtext'), mpct = document.getElementById('mpct'), meter = document.getElementById('meter');
+const GOAL = 10, NS = 'http://www.w3.org/2000/svg';
+mbar.innerHTML = '<i></i>'.repeat(GOAL);
+const STEP = {1:'첫 동전 적립!',3:'차곡차곡 쌓이는 중',5:'절반 왔어요!',7:'거의 다 왔어요',9:'한 번만 더!'};
+const msgs = ['새로운 수익 아이디어 +1','직장인 부업 발견!','온라인 창업 노하우 +1','틈새시장 찾았다!','투자 원칙 +1','새 이야기 오픈!'];
+let count = 0, busy = false, t1, t2;
+const burst = (host, num, spread) => {
+  for (let i = 0; i < num; i++) {
+    const s = document.createElement('span'); s.className = 'fly';
+    const bill = i % 4 === 3;
+    s.innerHTML = bill ? '<svg viewBox="-50 -28 100 56"><use href="#bill"/></svg>' : COIN;
+    if (bill) { s.style.width = '64px'; s.style.height = '36px'; }
+    const a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * (spread || 1.5), d = 130 + Math.random() * 140;
+    s.style.setProperty('--x', Math.cos(a) * d + 'px'); s.style.setProperty('--y', Math.sin(a) * d + 'px'); s.style.setProperty('--r', (Math.random() * 540 - 270) + 'deg');
+    host.appendChild(s); setTimeout(() => s.remove(), 950);
   }
-  pop.textContent = msgs[n++ % msgs.length]; pop.classList.add('on');
-  clearTimeout(t); t = setTimeout(() => pop.classList.remove('on'), 1400);
-  if (navigator.vibrate) navigator.vibrate(12);
 };
-press.addEventListener('click', burst);
-press.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { press.classList.add('down'); setTimeout(() => press.classList.remove('down'), 120); } });
-
-/* tabs */
+const addDisc = i => {
+  const left = i % 2 === 0, k = Math.floor(i / 2);
+  const g = document.createElementNS(NS, 'g'); g.setAttribute('transform', `translate(${left ? 138 : 422} ${440 - k * 11})`);
+  g.innerHTML = `<g class="drop"><g class="disc" style="animation-delay:${(i % 5) * 0.06}s"><path d="M-30 0 v8 a30 9 0 0 0 60 0 v-8" fill="#E3A600" stroke="#15120F" stroke-width="3.5"/><ellipse rx="30" ry="9" fill="#FFC72C" stroke="#15120F" stroke-width="3.5"/><path d="M-6 -2 L-3 3 L0 -1 L3 3 L6 -2" fill="none" stroke="#9C6B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
+  stacks.appendChild(g);
+};
+const render = () => {
+  [...mbar.children].forEach((el, i) => el.classList.toggle('on', i < count));
+  mpct.textContent = Math.round(count / GOAL * 100) + '%';
+  meter.classList.toggle('full', count >= GOAL);
+};
+const say = txt => { pop.textContent = txt; pop.classList.add('on'); clearTimeout(t1); t1 = setTimeout(() => pop.classList.remove('on'), 1300); };
+const press = () => {
+  if (busy) return;
+  art.classList.add('hit'); clearTimeout(t2); t2 = setTimeout(() => art.classList.remove('hit'), 140);
+  burst(art, 8);
+  if (navigator.vibrate) navigator.vibrate(12);
+  if (count < GOAL) { addDisc(count); count++; render(); }
+  if (count >= GOAL) { jackpot(); return; }
+  mtext.textContent = '돈 모으는 중';
+  say(STEP[count] || msgs[count % msgs.length]);
+};
+const vip = document.getElementById('vip'), vipGo = document.getElementById('vipGo');
+const jackpot = () => {
+  busy = true; mtext.textContent = '돈통이 가득 찼어요!'; say('100% 달성!');
+  art.classList.add('jackpot');
+  let n = 0; const iv = setInterval(() => { burst(art, 10, 1.9); if (++n > 4) clearInterval(iv); }, 220);
+  setTimeout(() => {
+    document.getElementById('vipNo').textContent = 'DB-2026 · VIP · ' + String(Math.floor(Math.random() * 9000) + 1000);
+    vip.classList.add('on'); vip.setAttribute('aria-hidden', 'false'); vipGo.focus();
+    burst(vip.querySelector('.box'), 16, 2);
+  }, 1300);
+};
+const reset = () => {
+  count = 0; busy = false; stacks.innerHTML = ''; art.classList.remove('jackpot');
+  mtext.textContent = '버튼을 눌러 돈을 모아보세요'; render();
+};
+const closeVip = () => { vip.classList.remove('on'); vip.setAttribute('aria-hidden', 'true'); reset(); };
+document.getElementById('vipClose').onclick = closeVip;
+document.getElementById('vipAgain').onclick = () => { closeVip(); btn.focus(); };
+vip.addEventListener('click', e => { if (e.target === vip) closeVip(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && vip.classList.contains('on')) closeVip(); });
+vipGo.addEventListener('click', () => { closeVip(); show('story'); document.getElementById('formcard').classList.add('vipmode'); setTimeout(() => document.getElementById('s-name').focus({preventScroll:true}), 700); });
+btn.addEventListener('click', press);
+btn.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); press(); } });
 const tabs = {story:[document.getElementById('t-story'),document.getElementById('f-story')], partner:[document.getElementById('t-partner'),document.getElementById('f-partner')]};
 const done = document.getElementById('done');
 const show = k => { done.classList.remove('on'); for (const [key,[tb,f]] of Object.entries(tabs)) { const on = key === k; tb.setAttribute('aria-selected', on); f.hidden = !on; } };
 tabs.story[0].onclick = () => show('story'); tabs.partner[0].onclick = () => show('partner');
 document.querySelectorAll('[data-tab]').forEach(a => a.addEventListener('click', () => show(a.dataset.tab)));
-if (location.hash === '#partner-apply') show('partner');
 
-/* submit */
 document.querySelectorAll('form[data-type]').forEach(f => f.addEventListener('submit', async e => {
   e.preventDefault();
-  const msg = f.querySelector('.msg'), btn = f.querySelector('button[type=submit]');
+  const msg = f.querySelector('.msg'), b = f.querySelector('button[type=submit]'), label = b.textContent;
   msg.textContent = '';
   if (f.website.value) return;
   if (!f.checkValidity()) {
     const bad = f.querySelector(':invalid');
     msg.textContent = bad.type === 'checkbox' ? '개인정보 수집·이용에 동의해 주세요.' : bad.type === 'radio' ? '분야를 선택해 주세요.' : bad.name === '연락처' ? '연락처를 확인해 주세요.' : bad.type === 'email' ? '이메일 형식을 확인해 주세요.' : '필수 항목을 입력해 주세요.';
-    bad.focus({preventScroll:false}); return;
+    bad.focus(); return;
   }
   if (!ENDPOINT) { msg.textContent = '신청 접수 기능을 준비하고 있어요. 잠시 후 다시 시도해 주세요.'; return; }
   const data = new URLSearchParams(new FormData(f));
   data.delete('website'); data.set('구분', f.dataset.type); data.set('페이지', location.href);
-  btn.disabled = true; btn.textContent = '보내는 중…';
+  b.disabled = true; b.textContent = '보내는 중…';
   try {
     await fetch(ENDPOINT, {method:'POST', mode:'no-cors', body:data});
     f.hidden = true; f.reset(); done.classList.add('on');
     done.scrollIntoView({behavior:'smooth', block:'center'});
   } catch (err) {
     msg.textContent = '전송에 실패했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.';
-  } finally { btn.disabled = false; btn.textContent = f.dataset.type === '협업' ? '협업 신청 보내기 →' : '신청 보내기 →'; }
+  } finally { b.disabled = false; b.textContent = label; }
 }));
 
-/* reveal */
 const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.12});
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 </script>
