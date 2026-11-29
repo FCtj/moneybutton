@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>돈버튼 20만 이하 경쟁 채널 전수 조사 · 영업 전략</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a consulting deck appendix, same navy system as the main report
+   IDEA a slide set on a grey desk; each section a slide with a navy edge strip
+   PICTURE dot plot of each channel's best recent views on a log scale, median line, 돈버튼 glowing
+   COLOUR navy #0b1650 / #13226b, royal blue, sky glow, pale blue panels
+   TYPE Noto Sans KR 900 + 400/500
+   LAYOUT cover band, then slides 1180px wide; phone: everything stacks */
+:root{color-scheme:light dark;--page:light-dark(#eef1f6,#060b22);--slide:light-dark(#ffffff,#0e1842);--ink:light-dark(#111a36,#e7ecfb);--muted:light-dark(#5a6684,#a6b2d4);--line:light-dark(#dfe5f2,#24326b);--pale:light-dark(#eef3fd,#15225a);--navy:#0b1650;--navy2:#13226b;--blue2:#4a6fe0;--sky:#6fb6ff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.7 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit;text-underline-offset:3px}
+.desk{max-width:1180px;margin:0 auto;padding:0 max(3vw,16px) 40px}
+.cover{position:relative;background:radial-gradient(120% 90% at 70% 100%,#1b3aa8 0%,#0e1d66 38%,#08113d 75%);color:#fff;overflow:hidden;border-radius:0 0 28px 28px}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.cover .in{position:relative;max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,60px) max(3vw,16px) clamp(56px,6vw,84px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:#cfe0ff}
+.brand i{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9fd0ff,#2d6bff 60%,#1638a8);box-shadow:0 0 18px rgba(111,182,255,.6)}
+.brand a{margin-left:auto;font-weight:500;color:#bcd4ff}
+.cover h1{font-size:clamp(30px,4.6vw,50px);line-height:1.1;letter-spacing:-.03em;font-weight:900;margin:20px 0 12px;text-wrap:balance}
+.cover h1 span{display:block;font-size:.5em;font-weight:700;color:#bcd4ff;margin-top:12px;line-height:1.4}
+.cover p{color:#a9bde8;font-size:14px;margin:0;max-width:36em}
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bd{border-radius:18px;padding:16px 18px;background:linear-gradient(160deg,rgba(70,110,230,.45),rgba(13,28,95,.8));border:1px solid rgba(150,195,255,.45);box-shadow:0 0 26px rgba(80,150,255,.25)}
+.bd small{display:block;font-size:12px;color:#b8cdf7}
+.bd b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:900;line-height:1.2;white-space:nowrap}
+.bd.me{border-color:#9fd0ff;box-shadow:0 0 30px rgba(120,190,255,.55)}
+.slide{position:relative;background:var(--slide);border-radius:18px;box-shadow:0 10px 30px rgba(15,30,90,.10);padding:clamp(22px,3vw,38px) clamp(16px,3vw,40px) clamp(22px,3vw,34px) clamp(26px,3.4vw,50px);margin-top:22px;overflow:hidden}
+.slide::before{content:'';position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(180deg,var(--navy),var(--navy2) 70%,var(--sky))}
+.first{margin-top:-36px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.top .lab{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--blue2)}
+.top .lab::before{content:'';width:22px;height:2px;background:var(--blue2)}
+.top b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pale);color:var(--blue2);font-size:12px;margin-left:6px}
+h2{font-size:clamp(21px,2.6vw,28px);line-height:1.3;letter-spacing:-.02em;font-weight:900;margin:0 0 10px;text-wrap:balance}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:74ch}
+.lead{color:var(--muted)}
+.hl,.lead b{color:var(--blue2);font-weight:700}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--pale);color:var(--blue2);margin-right:4px;white-space:nowrap}
+.small{font-size:13px;color:var(--muted)}
+.cls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.cl{border-radius:14px;padding:16px;color:#fff}
+.cl b{display:block;font-size:34px;font-weight:900;line-height:1}
+.cl h3{margin:6px 0 4px;font-size:15px}
+.cl span{font-size:13px;opacity:.88}
+.k1{background:linear-gradient(165deg,#13226b,#0b1650)}.k2{background:linear-gradient(165deg,#3557c4,#22399a)}.k3{background:linear-gradient(165deg,#6d93ec,#4a73df)}.k4{background:var(--pale);color:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14.5px;margin:6px 0 12px}
+th{text-align:left;font-size:12.5px;font-weight:700;color:#fff;background:var(--navy2);padding:9px 10px;white-space:nowrap}
+th:first-child{border-radius:10px 0 0 0}th:last-child{border-radius:0 10px 0 0}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--pale) 55%,transparent)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.me td{color:var(--blue2);font-weight:700;background:color-mix(in srgb,var(--blue2) 10%,transparent)!important}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:0 8px;border-radius:999px;background:var(--navy2);color:#fff;margin-left:4px;white-space:nowrap}
+.pill.g{background:#2f8a5b}
+.chart{border:1px solid var(--line);border-radius:14px;padding:16px clamp(10px,2vw,20px) 12px;margin:10px 0 6px}
+.pr{display:grid;grid-template-columns:10em minmax(0,1fr) 4.4em;align-items:center;gap:10px;height:25px}
+.pr .nm{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr .v{font-size:13px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.trk{position:relative;height:100%}
+.trk i{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.trk em{position:absolute;top:-2px;bottom:-2px;width:0;border-left:2px dashed var(--blue2);opacity:.6}
+.trk::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.dot{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--navy2);z-index:1;box-shadow:0 0 0 3px var(--slide)}
+.me .nm,.me .v{color:var(--blue2);font-weight:900}
+.me .dot{background:radial-gradient(circle at 35% 30%,#a9d6ff,#2d6bff 65%);width:17px;height:17px;margin:-8.5px 0 0 -8.5px;box-shadow:0 0 0 5px rgba(74,111,224,.18),0 0 16px rgba(74,140,255,.7)}
+.axis{display:grid;grid-template-columns:10em minmax(0,1fr) 4.4em;gap:10px;margin-top:4px}
+.axis div{position:relative;height:18px}
+.axis span{position:absolute;transform:translateX(-50%);font-size:12px;color:var(--muted);white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,30px)}
+.box{background:var(--pale);border-radius:14px;padding:18px 20px}
+.box.navy{background:linear-gradient(165deg,#13226b,#0b1650);color:#e8eeff}
+ol.nums{list-style:none;padding:0;margin:0;counter-reset:n}
+ol.nums li{counter-increment:n;position:relative;padding:0 0 12px 36px}
+ol.nums li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:1px;font-weight:900;font-size:14px;color:var(--blue2)}
+.box.navy ol.nums li::before{color:var(--sky)}
+footer{max-width:1180px;margin:0 auto;padding:10px max(3vw,16px) 40px;font-size:13px;color:var(--muted)}
+@media(max-width:900px){.cover .in,.two{grid-template-columns:minmax(0,1fr)}.cls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pr,.axis{grid-template-columns:7.4em minmax(0,1fr) 3.8em;gap:8px}.pr .nm{font-size:12.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;white-space:normal;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--muted);font-size:12px;padding-top:2px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+ul.facts,ol.steps{margin:6px 0 12px;padding-left:1.2em}
+ul.facts li,ol.steps li{margin:0 0 9px;max-width:74ch}
+code{font:12.5px ui-monospace,Menlo,monospace;background:var(--pale);padding:1px 6px;border-radius:6px;color:var(--blue2)}
+.box.navy code{background:rgba(255,255,255,.12);color:#fff}
+.box h3{margin-bottom:8px}
+</style>
+</head>
+<body>
+<header class="cover">
+  <svg id="scene" aria-hidden="true"></svg>
+  <div class="in">
+    <div>
+      <div class="brand"><i></i>돈버튼 MONEY BUTTON<a href="./">← 메인 보고서</a></div>
+      <h1>20만 이하 경쟁 채널 전수 조사 · 영업 전략<span>인터뷰 채널 상당수가 소수 강의 플랫폼의 유통망이고, 같은 회사가 여러 채널을 굴리는 정황도 확인했습니다</span></h1>
+      <p>2026년 11월 29일, 유튜브 검색 100회(채널 검색 50 + 이번 달 영상 검색 50)로 모은 채널과 그 채널들의 최신 영상 설명란, 신청 링크가 연결되는 랜딩 페이지를 직접 열어 확인했습니다. 판단과 제안은 따로 표시했습니다.</p>
+    </div>
+    <div class="badges">
+      <div class="bd"><small>검색으로 모은 채널</small><b>1,636곳</b></div>
+      <div class="bd"><small>돈 버는 주제 · 20만 이하</small><b>633곳</b></div>
+      <div class="bd"><small>무료강의·자료 퍼널 운영</small><b>244곳</b></div>
+      <div class="bd me"><small>같은 운영 정황 묶음</small><b>34개</b></div>
+    </div>
+  </div>
+</header>
+
+<main class="desk">
+<section class="slide first">
+  <div class="top"><span class="lab">핵심 요약</span><span>MONEY BUTTON<b>01</b></span></div>
+  <h2>경쟁 상대는 채널 하나가 아니라 <span class="hl">강의 플랫폼 + 채널 묶음</span>입니다</h2>
+  <div class="two">
+    <div>
+      <h3>확인한 사실</h3>
+      <ul class="facts">
+        <li><b>채널별 추적 코드.</b> 강의 플랫폼 랜딩 주소에 채널을 구분하는 값이 붙어 있습니다. 핏크닉·머니업클래스·러닝업스쿨은 <code>referral=강의-채널-연월</code>(예: moneytouch, profitstory, booupnews, booupkook), 프라임클래스는 <code>yt_channel=채널명</code>, 머니멘터리·뉴머니 링크에는 <code>ch=MM-5</code>, <code>ch=NM-29</code>가 붙어 있습니다.</li>
+        <li><b>한 회사, 여러 브랜드.</b> 핏크닉·머니업클래스·러닝업스쿨은 모두 <b>주식회사 핏크닉</b>(사업자 529-88-02230)입니다. 레벨업스쿨 랜딩 페이지 제목에 '하이퍼스쿨'이 그대로 찍혀 있고 두 사이트가 같은 구글 태그 관리자(GTM-5NTMNRRD)를 씁니다. 하이퍼스쿨 운영사는 <b>이커머스사이클</b>입니다.</li>
+        <li><b>대표님이 꼽은 4곳 모두 연결돼 있습니다.</b> 머니멘터리 → 시그마클래스, 뉴머니 → 하이퍼스쿨, 초월스토리 → 같은 출연 문의 이메일을 쓰는 4채널 묶음, 이웃집사장 → 어바웃피플과 같은 출연 문의 이메일.</li>
+        <li><b>돈버튼 위치.</b> 구독자 1천 이상 퍼널 채널 164곳의 최근 최고 조회 중간값은 약 2만회, 돈버튼은 2.2만회로 중간입니다.</li>
+        <li><b>1시간 영상은 돈버튼만의 것이 아닙니다.</b> 범위를 넓히니 퍼널 채널 18곳에서 최근 60분 이상 영상을 봤습니다(라이브·강의 녹화 포함). 이전 소형 채널 보고서의 "1시간 인터뷰는 못 봄"은 조사 범위가 좁았던 결과라 바로잡습니다.</li>
+      </ul>
+    </div>
+    <div class="box navy">
+      <span class="tag">제안</span>
+      <h3 style="margin-top:10px">영업 순서</h3>
+      <p><b>1순위 강의 플랫폼(B2B).</b> 이미 채널마다 추적 코드를 주고 유입을 사는 구조라, 돈버튼은 "추적 코드를 받는 채널"로 들어가는 제안이 가장 빠릅니다.</p>
+      <p><b>2순위 네트워크에 출연 중인 강사.</b> 본인 채널을 가진 강사에게 1시간 편집본 + 스튜디오 무료 대관 + 공동 업로드를 제안합니다.</p>
+      <p style="margin:0"><b>3순위 1인 강사.</b> 소형 채널 보고서의 C 리스트 12곳.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="lab">조사 방법과 판단 기준</span><span>MONEY BUTTON<b>02</b></span></div>
+  <h2>1,636곳을 모아 <span class="hl">633곳</span>을 남기고, 설명란과 랜딩을 대조했습니다</h2>
+  <div class="two">
+    <div>
+      <h3>범위</h3>
+      <ol class="steps">
+        <li>유튜브 채널 검색 50개 검색어(부업 인터뷰, 돈버는 이야기, 월천 부업, 구매대행 인터뷰, 사장님 인터뷰 월매출 등) × 2페이지, 영상 검색 50개 검색어 × 2페이지(이번 달 업로드)로 채널 <b>1,636곳</b>을 모았습니다.</li>
+        <li>1,598곳의 영상 탭을 열어 구독자·최근 영상 최대 8편(제목·조회·길이·업로드 시점)을 읽었습니다.</li>
+        <li>구독자 20만 이하이면서 최근 제목의 40% 이상이 돈·부업·매출 주제인 <b>633곳</b>을 남겼습니다.</li>
+        <li>633곳의 최신 영상 2편 설명란을 읽어 무료강의·전자책·단톡 신청 퍼널이 있는 <b>244곳</b>을 골랐습니다.</li>
+        <li>설명란의 출연 문의 이메일, 신청 링크, 문구를 채널끼리 대조하고, 열 수 있는 랜딩 페이지 20여 곳의 사업자 정보와 추적 ID를 확인했습니다.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>"같은 운영" 판단 기준</h3>
+      <table>
+        <thead><tr><th>강도</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill">강</span></td><td>같은 출연 문의 이메일 · 같은 사업자등록번호 · 같은 GTM/광고 ID · 다른 브랜드 이름이 페이지에 노출</td></tr>
+          <tr><td><span class="pill" style="background:#4a6fe0">중</span></td><td>같은 신청 링크를 그대로 공유 · 설명란 문구 3줄 이상 동일 + 비슷한 시기 개설</td></tr>
+          <tr><td><span class="pill" style="background:#8aa0d8">약</span></td><td>같은 강의 홍보 문구만 동일(같은 광고주일 뿐 운영자는 다를 수 있음)</td></tr>
+        </tbody>
+      </table>
+      <p class="small">한계: 네이버 단축 링크(m.site.naver.com)는 이 환경의 브라우저에서 열리지 않아 최종 랜딩을 확인하지 못했습니다. 구독자·조회수는 유튜브 목록의 반올림 표시값입니다. "같은 운영"은 정황이며 법적·공식 확인은 아닙니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="lab">시장 분포</span><span>MONEY BUTTON<b>03</b></span></div>
+  <h2>구독자 1천 이상 퍼널 채널 164곳, <span class="hl">절반이 이번 주에도 올렸습니다</span></h2>
+  <div class="cls">
+    <div class="cl k1"><b>164</b><h3>퍼널 채널 (구독 1천+)</h3><span>244곳 중 구독자 1천 이상</span></div>
+    <div class="cl k2"><b>84</b><h3>최근 1주 업로드</h3><span>164곳 중</span></div>
+    <div class="cl k3"><b>2만</b><h3>최근 최고 조회 중간값</h3><span>돈버튼 2.2만회</span></div>
+    <div class="cl k4"><b>5,970</b><h3>구독자 중간값</h3><span>돈버튼 1,660명</span></div>
+  </div>
+  <div class="two">
+    <div>
+      <h3>구독자 구간별 채널 수</h3>
+      <table>
+        <thead><tr><th>구간</th><th class="n">돈 버는 주제 633곳</th><th class="n">퍼널 244곳</th></tr></thead>
+        <tbody>
+          <tr><td>1천 미만</td><td class="n">285</td><td class="n">80</td></tr>
+          <tr><td>1천~1만</td><td class="n">209</td><td class="n">100</td></tr>
+          <tr><td>1만~5만</td><td class="n">92</td><td class="n">42</td></tr>
+          <tr><td>5만~20만</td><td class="n">47</td><td class="n">22</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>조회수 기준</h3>
+      <p>164곳 중 최근 최고 조회 <b>10만 이상 21곳</b>, <b>1만 이상 107곳</b>입니다. 상위는 잡담TV(151만), 두 번째 직업(89만), 백이진의 월세살이(62만), 배움에 끝은없다(55만), 돈터치(50만), 월급만으로 부족해(47만) 순입니다.</p>
+      <p class="small">퍼널 채널 94곳(38%)이 아래 34개 '같은 운영 정황' 묶음 중 하나에 들어갑니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="lab">강의 플랫폼 지도</span><span>MONEY BUTTON<b>04</b></span></div>
+  <h2>채널 뒤에 있는 회사들: <span class="hl">랜딩 페이지에서 직접 확인한 것</span></h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>회사 · 브랜드</th><th>확인한 근거</th><th>이 브랜드로 보내는 채널 (설명란 기준)</th></tr></thead>
+    <tbody>
+      <tr><td><b>주식회사 핏크닉</b><br><span class="small">핏크닉 · 머니업클래스 · 러닝업스쿨</span></td><td>세 사이트 하단 사업자번호 529-88-02230 동일(대표 정승요, 서울 강남). 핏크닉·머니업클래스는 구글 광고 ID 4개도 같음. 러닝업스쿨 하단에 '강사모집' 메뉴. <span class="pill">강</span></td><td>돈터치(14.1만) · 배움의 현장 · 도전월천 · 윙스 → 핏크닉 / 수익 스토리 · 부업 뉴스 → 머니업클래스 / 부업국 → 러닝업스쿨</td></tr>
+      <tr><td><b>이커머스사이클</b><br><span class="small">하이퍼스쿨 · 레벨업스쿨</span></td><td>하이퍼스쿨 하단 상호 이커머스사이클(대표 서정민, 708-12-02556). 레벨업스쿨 lp9 페이지 제목이 '성사꾼 - AI 숏폼 커머스 - <b>하이퍼스쿨</b>'. 두 사이트 같은 GTM-5NTMNRRD, 같은 랜딩 파일 구조(/landing/lpN/config.js). <span class="pill">강</span></td><td>뉴머니(lp29 해이브) · 돈되는 스토리 · 머니멘토(lp4 율밍) · 백세시대 인생부업(lp21, ch=R-21) → 하이퍼스쿨 / 부업극장(8.89만) · 할수있다(lp3 성사꾼) → 레벨업스쿨</td></tr>
+      <tr><td><b>시그마클래스</b></td><td>사업자 정보 페이지 접근 불가(403). 레벨업스쿨 lp3와 같은 구글 광고 전환 ID(16727673968), 같은 /landing/lpN 구조. 무료강의 동의 문구가 하이퍼스쿨과 글자 그대로 같음. <span class="pill" style="background:#4a6fe0">중</span> 이커머스사이클 쪽과 연결 정황</td><td>머니멘터리(30.5만, ch=MM-5) · 머니인터뷰 · 부업극장 · 배움의 순간 · 부업의 맛 · 황금농부(강사 본인 채널) — 모두 lp5 '황금농부' 강의</td></tr>
+      <tr><td><b>프라임클래스</b></td><td>사업자 216-03-73870. 같은 무료특강(id fd5beef1)에 yt_channel=온동네아줌마부업 / 신종부업으로 채널 구분.</td><td>온동네 아줌마 부업 · 신종부업 (아래 묶음 G7)</td></tr>
+      <tr><td><b>아라클래스</b></td><td>상호 무아라(736-29-01884). ref=2time_nb.</td><td>두시간 부업만 일로와 (G7)</td></tr>
+      <tr><td><b>그 밖에 확인한 랜딩</b></td><td>터닝포인트스쿨 · 매듭캠퍼스(241-86-03053, utm에 jinsoldon) · 프레스런(773-88-03350) · 러닝아넥스(㈜테헤란컴퍼니그룹, 411-88-00339) · dbcart '최고수준' 무료특강</td><td>dbcart: 돈터뷰(@donterview_official) · 돈버는 스토리 · 초실행 최고수준</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">이 표는 열 수 있었던 랜딩만 담았습니다. 퍼널 채널의 상당수가 네이버 단축 링크를 써서 실제 플랫폼 수는 더 많을 수 있습니다.</p>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="lab">같은 운영 정황 채널 묶음</span><span>MONEY BUTTON<b>05</b></span></div>
+  <h2>출연 문의 이메일이 같은 채널, <span class="hl">3주 만에 한꺼번에 생긴 채널</span>이 있습니다</h2>
+  <p class="lead">채널끼리 이메일·신청 링크·설명란 문구를 대조해 34개 묶음(채널 109곳)을 찾았습니다. 주요 묶음만 정리했습니다. 개설일은 각 채널 정보 탭의 가입일입니다.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>묶음</th><th>근거</th><th>채널 (구독자 · 개설일)</th><th>메모</th></tr></thead>
+    <tbody>
+      <tr><td><b>G7</b> 초월스토리</td><td>출연 문의 lifestorie.success@gmail.com 동일, 설명란 10줄 동일 <span class="pill">강</span></td><td>초월스토리(7.68만 · 2024.10) · 온동네 아줌마 부업(1.74천 · 2026.2) · 신종부업(1.46천 · 2024.3, @lifest12) · 두시간 부업만 일로와(2.11천 · 2025.10)</td><td>대표님이 꼽은 채널. 자매 채널은 프라임클래스·아라클래스로 보냄</td></tr>
+      <tr><td><b>G4</b></td><td>출연 문의 chs240305@gmail.com 동일, 9줄 동일 <span class="pill">강</span></td><td>사이클픽(6.78만 · 2022.11) · 제이린 유튜브(2.86만) · 돈버니(5.04천) · 해내는 사람들(2.41천) · 두번째기회(1.96천) · 월급밖의삶(4)</td><td>제이린 유튜브는 소형 보고서에서 1인 강사로 분류했던 채널</td></tr>
+      <tr><td><b>G2</b></td><td>같은 네이버 신청 링크(2hSrm) 그대로, 12줄 동일 <span class="pill">강</span></td><td>부업꿀단지(1.23천 · 2026.10.7) · 부업왕 김도지(2.5천 · 9.20) · 돈바오(1.49천 · 9.26) · 부업노트(848 · 10.9) · 머니스위치(49 · 10.11) · 부업검증소(71) · AI 레벨업클래스(1.73만 · 329편) · 부업꿀단지 @Jellyjelly…(3.36만 · 1,041편)</td><td>5곳이 3주 사이 개설, 각 24~100편</td></tr>
+      <tr><td><b>G1</b></td><td>'AI 쇼핑쇼츠' 강의 홍보 문구 14줄 동일 <span class="pill" style="background:#4a6fe0">중</span></td><td>부업극장(8.89만) · 두번째월급(19.2만) · 부업하는 대표님(4.37만) · 부업하는 사람들(3.53만 · 2026.9.18) · 돈버는 대표님(3.16만) · 부업머니(2.91만) · 성장의 순간(1.1만) · 앞서가는 사람들(9.38천) · 제2의 월급(3.4천) · 돈벌기 연구소(3.03천 · 2026.9.2) · 돈되는 인터뷰(1.75천 · 2026.9.2) · 머니게이트(1.52천 · 2026.9.15) · 부업랜드(670)</td><td>구독자 대비 최근 최고 조회가 낮은 곳: 두번째월급 19.2만/5.6천, 부업하는 대표님 4.37만/500, 돈버는 대표님 3.16만/621, 부업머니 2.91만/406, 앞서가는 사람들 9.38천/131</td></tr>
+      <tr><td><b>G3</b> 돈터치</td><td>13줄 동일, 주식회사 핏크닉 계열 링크 <span class="pill" style="background:#4a6fe0">중</span></td><td>돈터치(14.1만) · 배움의 현장(2.23만) · 수익 스토리(1.15만) · 부업 뉴스(3.57천) · 퇴사준비위원회(506) · 나만 몰랐던 부업 이야기(36) · 오늘의 부업(18)</td><td>2026년 4~7월 개설 5곳</td></tr>
+      <tr><td><b>G6</b></td><td>고지 문구 6줄 동일, 3곳 같은 dbcart 랜딩 <span class="pill" style="background:#4a6fe0">중</span></td><td>현장속으로(17.9만) · 돈터뷰 @donterview_official(1.07만) · 초실행 최고수준(6.04천) · 밥벌이연구소(5.97천) · 돈킁(24)</td><td></td></tr>
+      <tr><td><b>G11</b></td><td>15줄 동일 <span class="pill" style="background:#4a6fe0">중</span></td><td>꿈꾸는사람들(6.58만) · 돈공방(5.27만) · 캐시카우(1.66천)</td><td></td></tr>
+      <tr><td><b>G8</b></td><td>4줄 동일 <span class="pill" style="background:#8aa0d8">약~중</span></td><td>우리동네사장(18.6만) · 인생수업(9천) · 돈되는집이야기(3.37천) · 마스터피스 공간임대 숙박업(1.25천)</td><td>최근 최고 조회 23만~37만으로 조회는 상위권</td></tr>
+      <tr><td><b>G14 · G15 · G9 · G5</b></td><td>출연 문의 이메일 동일 <span class="pill">강</span></td><td>피플온사이드(5.39만) · 직터뷰(1.18만) / 월급만으로 부족해(2.38만) · 부업 발굴단(629) / 10분 동기부여(1.98만) · 부업추천(983) · YD CLASS(같은 bit.ly) / 성공해부자 · 부업수업 · 부업드라이브 · 부업의 냄새 · 영셀(같은 네이버 링크)</td><td></td></tr>
+      <tr><td><b>+</b> 이웃집사장</td><td>출연 및 협업 문의 youtube6862@gmail.com 동일 <span class="pill">강</span></td><td>이웃집사장(29.5만, 20만 초과라 묶음 계산 밖) · 어바웃피플(2.27천)</td><td>대표님이 꼽은 채널</td></tr>
+      <tr><td><b>G13</b></td><td>같은 이름, 비슷한 핸들</td><td>부업의 신TV 3개: @njobking · @nj0bking · @njobklng</td><td>철자를 바꾼 사칭·복제 정황</td></tr>
+      <tr><td><b>G28</b></td><td>같은 시그마클래스 랜딩</td><td>배움의 순간(5.95천) · 황금농부(강사 본인 채널, 3.57천)</td><td>강사 본인 채널과 인터뷰 채널이 같은 강의로 보냄</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">나머지 2채널 묶음 20여 개(머니종결자·골든 인터뷰, 머니클립·돈버는 스토리, 수익조사단·부업수사대, 배움의 장·배움로드, 민대표·원대표·부업돈 등)는 부록 표의 '묶음' 열에 표시했습니다.</p>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="lab">대표님이 꼽은 4곳</span><span>MONEY BUTTON<b>06</b></span></div>
+  <h2>잘나가는 4곳은 <span class="hl">모두 플랫폼이나 다른 채널과 연결</span>돼 있습니다</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>채널</th><th>연결</th><th>확인한 근거</th></tr></thead>
+    <tbody>
+      <tr><td><b>머니멘터리</b> 30.5만</td><td>시그마클래스</td><td>설명란 링크 sigmaclass.co.kr/landing/lp5 (ch=MM-5). 같은 강의를 머니인터뷰·부업극장·배움의 순간·부업의 맛·황금농부도 홍보</td></tr>
+      <tr><td><b>뉴머니</b> 3.05만</td><td>하이퍼스쿨 (이커머스사이클)</td><td>hyperschool.co.kr/landing/lp29 (ch=NM-29) '해이브 - 브랜드 유통'</td></tr>
+      <tr><td><b>초월스토리</b> 7.68만</td><td>G7 묶음</td><td>출연 문의 이메일이 온동네 아줌마 부업·신종부업·두시간 부업만 일로와와 같음</td></tr>
+      <tr><td><b>이웃집사장</b> 29.5만</td><td>어바웃피플과 같은 운영 정황</td><td>두 채널 설명란에 "출연 및 협업 문의 : youtube6862@gmail.com"이 같은 형식으로 들어 있음. 신청 링크는 네이버 단축 링크라 랜딩은 미확인</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box" style="margin-top:14px"><span class="tag">판단</span> 4곳 모두 강의 플랫폼 링크나 자매 채널과 엮여 있습니다. 대표님이 "잘된다"고 본 채널의 성장 뒤에는 강의 플랫폼의 광고·유통 구조가 있을 가능성이 큽니다. 돈버튼이 같은 속도를 내려면 혼자 채널을 키우기보다 이 플랫폼들과 손잡는 쪽이 빠릅니다.</div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="lab">시사점</span><span>MONEY BUTTON<b>07</b></span></div>
+  <h2>돈버튼이 이기는 자리: <span class="hl">제작 품질과 투명성</span></h2>
+  <div class="two">
+    <div>
+      <h3>확인한 위험 신호</h3>
+      <ul class="facts">
+        <li>같은 강의 홍보 문구가 13개 채널에 동시에 걸림(G1).</li>
+        <li>3주 사이 새로 만든 채널 5곳이 같은 신청 링크를 공유(G2).</li>
+        <li>구독자는 수만인데 최근 최고 조회가 수백 회인 채널(G1 다수).</li>
+        <li>같은 이름에 철자만 바꾼 핸들(G13).</li>
+      </ul>
+    </div>
+    <div class="box navy">
+      <span class="tag">제안</span>
+      <p style="margin-top:10px"><b>1시간 포맷만으로는 차별점이 약합니다.</b> 퍼널 채널 18곳에도 60분 이상 영상이 있습니다.</p>
+      <p>대신 <b>맞춤 기획 + 1시간 편집본 + 스튜디오 무료 대관</b>을 묶은 제작 패키지, 그리고 <b>실제 조회·신청 수를 강사에게 공개하는 리포트</b>로 "찍어내는 채널"과 구분합니다.</p>
+      <p style="margin:0">유료광고 표시와 수익 비보장 고지는 기본으로 넣습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="lab">영업 전략 · 타깃</span><span>MONEY BUTTON<b>08</b></span></div>
+  <h2>영업 대상 <span class="hl">세 그룹</span>과 우선순위</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>순위</th><th>대상</th><th>왜</th><th>첫 연락 경로</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td><b>강의 플랫폼</b><br><span class="small">주식회사 핏크닉(핏크닉·머니업클래스·러닝업스쿨), 이커머스사이클(하이퍼스쿨·레벨업스쿨), 시그마클래스, 프라임클래스, 아라클래스, 터닝포인트스쿨, 매듭캠퍼스, 프레스런, 러닝아넥스</span></td><td>이미 채널별 추적 코드로 여러 채널에 강사 무료강의를 걸고 있음. 한 번 계약하면 여러 강사를 연속으로 받을 수 있음</td><td>사이트 하단 고객센터·채널톡, '강사모집' 페이지(러닝업스쿨 확인)</td></tr>
+      <tr><td><b>2</b></td><td><b>본인 채널이 있는 강사</b><br><span class="small">황금농부, 사주왕 김해준, 민대표·원대표·기대표(당근·버티컬커머스), 셀링메이트 카메, 김트봇, 쿠파스마스터, 박홍준의 머니브릿지, 노바작가 AI, 캐리퀸 AI 등</span></td><td>이미 무료강의 퍼널을 갖췄지만 도달 범위가 작음. 공동 업로드로 강사 채널도 함께 성장</td><td>채널 정보 탭 비즈니스 이메일, 설명란 카카오 채널·블로그</td></tr>
+      <tr><td><b>3</b></td><td><b>1인 강사 (소형 보고서 C 12곳)</b></td><td>퍼널은 있으나 외부 노출 창구가 없음</td><td>채널 정보 탭 링크</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">G1·G2처럼 신규 채널을 대량으로 운영하는 묶음은 영업 대상보다 경쟁 상대로 봅니다.</p>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="lab">제안 패키지</span><span>MONEY BUTTON<b>09</b></span></div>
+  <h2><span class="tag">제안</span> 플랫폼용과 강사용, <span class="hl">두 가지 제안서</span></h2>
+  <div class="two">
+    <div class="box">
+      <h3>플랫폼용 · 채널 파트너</h3>
+      <ul class="facts">
+        <li>플랫폼이 지정한 강사로 1시간 롱폼 1편 (맞춤 기획 · 스튜디오 무료 대관)</li>
+        <li>설명란·고정 댓글에 플랫폼 추적 코드 링크 고정</li>
+        <li>쇼츠 3~5개 재편집</li>
+        <li>업로드 후 2주 성과 리포트(조회 · 댓글 키워드 · 링크 클릭)</li>
+        <li>과금: 편당 제작비 + 신청·결제 성과 수수료 (플랫폼이 쓰는 referral 구조 그대로)</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>강사용 · 제작 파트너</h3>
+      <ul class="facts">
+        <li>강사님 강점에 맞는 컨셉과 질문 흐름 기획안</li>
+        <li>스튜디오 무료 대관, 1시간 편집본 기본</li>
+        <li>공동 업로드로 강사 채널 노출</li>
+        <li>무료자료 · 단톡방 · 무료강의 연결 세팅 (운영 주체는 강사님과 협의)</li>
+        <li>과금: 제작비 고정형 또는 제작비 할인 + 수수료형</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small">금액은 제작 원가와 첫 영상들의 신청 수를 확인한 뒤 정합니다(대표님 확인 필요).</p>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="lab">실행 계획</span><span>MONEY BUTTON<b>10</b></span></div>
+  <h2><span class="tag">제안</span> 4주 안에 <span class="hl">첫 계약 1~2건</span></h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>주차</th><th>할 일</th><th>산출물</th></tr></thead>
+    <tbody>
+      <tr><td>1주</td><td>플랫폼 9곳 담당 창구 정리, 강사 리스트 30명 정리, 1장 제안서 2종 작성</td><td>타깃 시트, 제안서 PDF</td></tr>
+      <tr><td>2주</td><td>플랫폼 9곳 + 강사 20명 1차 연락 (홈페이지 협업 신청 링크 동봉)</td><td>연락 기록</td></tr>
+      <tr><td>3주</td><td>회신 온 곳과 미팅, 샘플 기획안 제공, 스튜디오 일정 제시</td><td>미팅 5건 목표</td></tr>
+      <tr><td>4주</td><td>첫 촬영 확정, 성과 리포트 양식 공유</td><td>계약 1~2건 목표</td></tr>
+    </tbody>
+  </table></div>
+  <div class="two">
+    <div class="box"><h3>연락 문구 · 플랫폼</h3><p class="small" style="color:inherit">안녕하세요, 부업·창업 롱폼 인터뷰 채널 돈버튼입니다. 귀사 강사님들의 무료강의를 1시간 인터뷰 영상으로 제작해 소개하고 싶어 연락드립니다. 기획부터 촬영 스튜디오, 편집까지 저희가 준비하고, 귀사 추적 링크로 유입과 신청 수를 투명하게 공유드리겠습니다. 15분 정도 통화가 가능하실지 여쭙고 싶습니다. 감사합니다.</p></div>
+    <div class="box"><h3>연락 문구 · 강사</h3><p class="small" style="color:inherit">안녕하세요 강사님, 돈버튼입니다. 강사님의 노하우를 1시간 인터뷰로 온전히 담아 보고 싶어 연락드립니다. 강사님께 맞는 컨셉과 기획을 함께 준비하고, 촬영 스튜디오는 무료로 대관해 드립니다. 공동 업로드로 강사님 채널에도 함께 노출되도록 진행하려 합니다. 관심 있으시면 편하신 시간에 연락 부탁드립니다. 감사합니다.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="lab">예상 반론과 답</span><span>MONEY BUTTON<b>11</b></span></div>
+  <h2>"구독자 1,660명인데요?"에 <span class="hl">숫자로</span> 답합니다</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>반론</th><th>답 (확인한 숫자 기준)</th></tr></thead>
+    <tbody>
+      <tr><td>구독자가 적다</td><td>구독 1천 이상 퍼널 채널 164곳의 최근 최고 조회 중간값이 약 2만회, 돈버튼은 2.2만회. 구독자가 수만이어도 최근 조회가 수백 회인 채널이 여럿 있습니다. 성과 수수료로 위험을 나눕니다.</td></tr>
+      <tr><td>다른 채널도 1시간 한다</td><td>기획 + 스튜디오 무료 대관 + 1시간 편집본 + 성과 리포트를 한 번에 제공하는 곳은 이번 조사에서 보지 못했습니다(확인 범위 한정).</td></tr>
+      <tr><td>광고 표기가 부담된다</td><td>표기·고지를 기본으로 넣는 채널이라 플랫폼과 강사 모두 분쟁 위험이 줄어듭니다.</td></tr>
+      <tr><td>이미 다른 채널과 한다</td><td>추적 코드 구조라면 채널 하나 더 추가하는 데 부담이 적습니다. 첫 편은 성과 기준으로 판단해 달라고 제안합니다.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="lab">대표님 확인 필요</span><span>MONEY BUTTON<b>12</b></span></div>
+  <h2>제안서를 완성하려면 <span class="hl">네 가지</span>가 필요합니다</h2>
+  <ol class="steps">
+    <li>편당 제작 원가와 희망 단가</li>
+    <li>스튜디오 위치와 대관 가능한 요일·시간</li>
+    <li>성과 수수료형 계약 의향과 기준(신청 1건당 / 결제액 비율)</li>
+    <li>영업 담당자와 회신 받을 연락처(이메일·전화) — 홈페이지 신청 폼과 별도로 쓸 창구</li>
+  </ol>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="lab">부록 · 퍼널 채널 164곳</span><span>MONEY BUTTON<b>13</b></span></div>
+  <h2>구독자 1천~20만, 무료강의·자료 퍼널 채널 <span class="hl">전체 목록</span></h2>
+  <p class="small">구독자순. 최고 조회 = 최근 영상 최대 8편 중 최고. 최장 = 최근 영상 중 가장 긴 영상(분). 랜딩 = 최신 영상 설명란 첫 신청 링크의 도메인. 묶음 = 05장의 같은 운영 정황 묶음 번호. ● = 최근 1주 안에 업로드.</p>
+  <div class="scroll"><table class="stack" id="tf">
+    <thead><tr><th>#</th><th>채널</th><th class="n">구독자</th><th class="n">최고 조회</th><th class="n">최장(분)</th><th>랜딩</th><th>묶음</th><th>최근</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</section>
+</main>
+<footer class="desk small" style="padding-top:20px">돈버튼 MONEY BUTTON · 2026-11-29 조사 · 유튜브 채널·영상·설명란과 열 수 있었던 랜딩 페이지를 직접 확인했습니다.</footer>
+
+<script>
+{
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const k = n => n >= 10000 ? (n / 10000).toLocaleString('ko-KR', {maximumFractionDigits: 2}) + '만' : n >= 1000 ? (n / 1000).toLocaleString('ko-KR', {maximumFractionDigits: 2}) + '천' : String(n);
+  const F = [["두번째월급",192000,5600,33,"m.site.naver.com","G1",1,"UCgtdN6WE3zP3SROEeBByCRQ"],["사는 게 머니 - 보통사람의 돈 버는 이",188000,19000,75,"m.site.naver.com","G18",0,"UCXa2557vQIHgOSpuxuhfE4w"],["몰랐던하루",187000,2200,35,"m.site.naver.com","",0,"UCR_BxjGqrr3AxxhPJvIdjlQ"],["우리동네사장",186000,230000,24,"m.site.naver.com","G8",1,"UCN5PvV8tCLgZFwKTeod1VAw"],["옆집CEO",186000,360000,29,"m.site.naver.com","",0,"UCsneRL02KUIG3B1vGebED4w"],["현장속으로",179000,150000,78,"m.site.naver.com","G6",1,"UCfXp9zjXf49v3mqS6gi1G0Q"],["알파남 - 부업으로 부자되는 방법",169000,13000,25,"m.site.naver.com","",1,"UC-SDn1Rid0XP06ovSQwLnZg"],["돈터치",141000,500000,29,"site.fitchnic.com","G3",1,"UCId55ph0gspBax7VQKBqTYg"],["백만장자 앤더슨",110000,11000,65,"changeus.ai","",1,"UCbVFpnxfmsIhxCYjAi377eA"],["돈버는습관",98500,41000,22,"m.site.naver.com","",0,"UCt-FNE-MPq6oe4PVDQyJhfg"],["부업극장",88900,270000,36,"levelupschool.net","G1",1,"UCE-Dw4nIZxYc1FEBePnTRwQ"],["배워야산다",88200,75000,26,"m.site.naver.com","",1,"UCrIQPjBZzzgw8ovos0pCQtw"],["배움에 끝은없다",81800,550000,29,"m.site.naver.com","",1,"UCn1FIHzmP3kyGhEH-gO6mQg"],["초월스토리 - 돈버는 사장님들",76800,14000,32,"m.site.naver.com","G7",1,"UCS3DMEqxRo-WbPfXYcO7nCA"],["전국부업자랑",71700,2600,23,"m.site.naver.com","",0,"UCeiF1YLabeX9mAuOc_qhm8Q"],["AI로 돈 버는 팔공이",71700,328,6,"sajupartner.com","",0,"UCR5vYjrVIngIwGYY1JuDo8Q"],["사이클픽",67800,2400,25,"m.site.naver.com","G4",0,"UCWA34FUr_rV6JFWId9RQg1A"],["꿈꾸는사람들",65800,190000,27,"m.site.naver.com","G11",1,"UC_ZXDJwBc9ScFlFecaKEVWw"],["돈사이 : 돈버는 사람들 이야기",59300,76000,36,"m.site.naver.com","",0,"UCpdc1ihB0G0m1J2BnENk27A"],["사뚜 Satddu",58500,55000,35,"m.site.naver.com","",0,"UCaxqqlgCP-eUpkJovBWuZIw"],["돈공방",52700,140000,25,"m.site.naver.com","G11",0,"UCwo6j0BBtLR1gYowLwkN3Hw"],["돈벌쥐",52100,7100,27,"bit.ly","G26",0,"UCgArjx0NL02Ulo69__m8k_A"],["YD CLASS 유튜브다마고치",49200,220000,257,"bit.ly","G9",0,"UC3GogLC6KUQj1hKs5QKvTWA"],["부업 연구소",44700,170000,8,"","",0,"UCpK9s1vm-3Ke-03dK6Kv-eA"],["백억 디노 (Dino the nomad)",43800,57000,67,"litt.ly","",1,"UCsi_ieILArHbfZvUf8uCd_Q"],["부업하는 대표님",43700,500,36,"m.site.naver.com","G1",1,"UCutLI_LplJ4jjiaIF4NG2jg"],["최행부",41200,37000,13,"m.site.naver.com","",1,"UC_GxoMVrwIn5CNj8xp7-D4A"],["부업하는 사람들",35300,3700,24,"m.site.naver.com","G1",1,"UCnku8UoTn8YeHRJ8xvvXkng"],["부업꿀단지",33600,6600,35,"","G2",0,"UC3py3AybLt7ky8ir4Hyf3Iw"],["돈버는 대표님",31600,621,33,"m.site.naver.com","G1",1,"UC3Q4uRWdzy5fwnT-JG4HZoA"],["이제고딩",30600,55000,6,"","",0,"UCf4drJA-Mb6wTysy9LBMLbQ"],["뉴머니",30500,8100,28,"hyperschool.co.kr","",1,"UCLOsPoIK68KqJAjCtpP1i_w"],["브랜드위탁, 박홍준의 머니브릿지",30200,4900,24,"","",1,"UChZ5UZLuSmMSRqJiwccOfXA"],["실전부업클럽",30100,55000,43,"m.site.naver.com","",1,"UCAs_TSA-tLyn3VdyphdAsOQ"],["부업왕-보통 사람들의 돈 버는 이야기",29700,110000,29,"m.site.naver.com","",0,"UCmxUOeeuJnDB_rYu6BO71mg"],["부업머니",29100,406,34,"m.site.naver.com","G1",1,"UCcr-7X1Xvrug1kTHyijW60g"],["제이린 유튜브",28600,47000,49,"m.site.naver.com","G4",0,"UCmQA36dXQPC5-sD8-9X1sLQ"],["벼락슈터",27900,23000,176,"m.site.naver.com","",0,"UCTKFkHxp8rCbHrJ5JZpBDmQ"],["성장하는 사람들",27200,60000,32,"bit.ly","",1,"UCEEN8fd5BXWfyue9iXgHutg"],["부업국",25900,29000,25,"site.learningupschool.co","",1,"UCZJuv8TeIOxlMCyByC4Iy5A"],["성실맨",25200,29000,40,"url.kr","",0,"UCYfynKtxFsNHKHts3EQll2A"],["찐으로돈버는사람들이야기",24700,28000,23,"link.inpock.co.kr","",0,"UCzn9wq-fFhjwPAtT5nFAWPw"],["월급만으로 부족해",23800,470000,50,"buchinclass.com","G15",1,"UCDexAyZJ_cFz2UteuElbuEg"],["배움의 현장",22300,38000,31,"site.fitchnic.com","G3",1,"UCicK0GgDHfbRCanpplIfA5Q"],["작은성공 (실행하고 돈 버는 이야기)",20200,8400,23,"m.site.naver.com","",0,"UCLlwW2FBADu17QUSbnCgtDQ"],["돈터뷰",20200,2200,34,"m.site.naver.com","",0,"UCa6mci8JWKiXIKodMDQCDbw"],["10분 동기부여",19800,9900,309,"bit.ly","G9",0,"UCV2zwELp-cF_2kclhaHGo2A"],["특이점연구소",17900,55000,27,"m.site.naver.com","",0,"UCbXOmOpBx2VD1aQl2UdmS5w"],["주노정의 N잡연구소",17400,1900,26,"m.site.naver.com","",1,"UCADS1clc-9mhkGrvRe1RLpQ"],["AI 레벨업클래스",17300,2800,24,"m.site.naver.com","G2",1,"UCCxwr4YwAW_xmi8yay67leQ"],["AI몽상튜브",14300,66000,16,"mongsang.s.gy","",0,"UCkNeK5zio33c54eCs7MPBtA"],["돈 버는 공간 - 최사장",14200,2500,38,"bit.ly","",1,"UC6iV6p_ig9-rM7Y4exZejcA"],["부업의 세계",14000,12000,25,"vo.la","",0,"UC7QCZ3QKtMbAaWdQem8MvLw"],["부업뚝딱",13300,8600,24,"class.tubelab.kr","",0,"UCK6AYYdEWuoqkmO_3FGWExQ"],["셀링메이트 카메 - 일본구매대행 마스터",13100,9600,26,"bit.ly","",1,"UCY9N5MVQOjyHt7BLmT9CyVg"],["이루는사람들",13000,9600,36,"m.site.naver.com","",0,"UCzJd_UPmYI0Egu03v6bH2cA"],["직터뷰",11800,6600,27,"secondschool.liveklass.c","G14",0,"UCjhbnRYao4tHpMCWSoQapKA"],["수익 스토리",11500,74000,30,"site.moneyupclass.com","G3",1,"UCNU9t09cSx--S6H_pceF35w"],["벌이연구소",11500,3900,36,"m.site.naver.com","",0,"UCgqz6ZEZPOIZ3ELBuegazZQ"],["부튜브",11200,45000,47,"m.site.naver.com","G19",0,"UCe8j9qu5SVkksqQ0ej8khiA"],["성장의 순간",11000,16000,28,"m.site.naver.com","G1",1,"UCjjuammqJl6iNyMkynDiBvg"],["머니종결자",10900,73000,21,"m.site.naver.com","G17",1,"UCLyf1k2_vVTGpLQ3CrUKFTg"],["돈터뷰",10700,3200,21,"1773702184113054.dbcart.","G6",0,"UCPra0eAYxIeqmO1I2WRUCVg"],["부업 스토리",10600,150000,30,"m.site.naver.com","",0,"UCstuO78cMWm7FAKB2WaHYTQ"],["두 번째 직업 : 부업으로 돈 버는 사람",9670,890000,24,"m.site.naver.com","",1,"UCS2J0jl-1meCYGSHEKwltWQ"],["앞서가는 사람들",9380,131,35,"m.site.naver.com","G1",1,"UCuUGEUYYNM2fI-7phj9sN8w"],["알고싶던 부업 이야기",9080,60000,26,"","",0,"UCyIrqF2tvnFCICLuriF8rCQ"],["인생수업",9000,370000,27,"m.site.naver.com","G8",1,"UCVR9EIkT5Qtfu8mucXh9a5Q"],["골든 인터뷰",8600,24000,20,"m.site.naver.com","G17",1,"UCbE2gIzYudLleRtWFwvlSXA"],["쇼츠대장",8130,14000,26,"m.site.naver.com","",0,"UCkN7QdB5Fv5siE7k1XQWt4g"],["머니루트",7860,100000,20,"bit.ly","G26",0,"UCauuMVmMBxMud0pYHeimwPQ"],["광땡쇼츠",7740,12000,29,"m.site.naver.com","",0,"UC02Y3HKAGDxjNpO_wgVJFHg"],["진짜 솔직한 돈버는 이야기",7510,3000,23,"bit.ly","",0,"UCi4DN4fy5XU0Nwa8AMhQeDw"],["준휘야 쇼츠하자",7160,4700,22,"m.site.naver.com","",0,"UCLmtOv7IfQtYjIDppLGz_zw"],["라스트원",6720,5200,16,"","",0,"UCLBusIrW9RGgIZiAcpxBUUQ"],["백이진의 월세살이",6530,620000,80,"vo.la","",1,"UC6cR0pgWQ-r-4aePxaGZPsQ"],["다함께 잡잡잡",6200,2800,38,"naver.me","",1,"UC2HFVQW0fwOas7LZ6qtuemw"],["리얼머니다큐",6070,1800,23,"m.site.naver.com","G10",0,"UCnI_2NoUcTT1ZiCENEnOsAQ"],["초실행 최고수준",6040,4700,12,"1773702184113054.dbcart.","G6",0,"UCn15Egv2F-mnEYCxglna5RQ"],["노바작가 AI",6020,28000,58,"m.site.naver.com","",1,"UC75L7Qkm8JlHlvv0uU9bDHQ"],["유생역전",6010,20000,66,"m.site.naver.com","",0,"UCeIwoUIrkt7A066mpEpe6yg"],["밥벌이연구소",5970,6500,27,"m.site.naver.com","G6",0,"UCaOW3ux2y8t-mo3GEXOybaw"],["배움의 순간",5950,20000,44,"sigmaclass.co.kr","G28",1,"UCRu6mbTKRO-mWMYaRLHPFkg"],["김트봇 - 구매대행의 정석",5870,1000,12,"","",1,"UCCX4eadXtp2Y280FWpSn1IA"],["잡담TV",5570,1510000,27,"impacter.liveklass.com","",0,"UC_rj0fJhSdA_-NVLWqzByCQ"],["돈버니",5040,27000,46,"m.site.naver.com","G4",0,"UCRRbSH--ONsBq2NxgxWCRVg"],["하입덕",4860,94000,45,"m.site.naver.com","",0,"UCICg1En9xR9kew4KltcbD4Q"],["인생은 지금부터, 인생2막",4770,64000,33,"m.site.naver.com","G31",0,"UCnihBzZdPrrwwn0Go7tztag"],["건물주친구들",4750,130000,43,"m.site.naver.com","",1,"UCHkxqVHU-x6c0n9gvn26mow"],["돈되는대화",4660,10000,28,"m.site.naver.com","",1,"UC1W9OMAH6anWNLGZM5kNvQQ"],["늦지않았다",4620,87000,24,"m.site.naver.com","",1,"UC5o3kEgd1l44XdqMpoj0NgQ"],["도전월천",4570,22000,27,"site.fitchnic.com","",0,"UCjAuo-9XsJUa5tHq3QONGGw"],["머니클립",4280,77000,23,"s.highclass.io.kr","G20",1,"UCJfgzs1GsIaIdHpfMFsK-Pg"],["저스틴두잇_돈버는 공간",4220,839,17,"justindoit.co.kr","",1,"UCeB5QsWqR5TVNu7pA6rLl7A"],["소자본창업의 신, 금사장",3940,777,11,"naver.me","",1,"UCkzZEJZlzgTyjoYwK4PhCCQ"],["그라운드제로",3890,19000,22,"m.site.naver.com","",0,"UCEzpYGIOq_EAb3vkuiYOQyQ"],["돈버는시간",3840,81000,26,"m.site.naver.com","",1,"UCsDUEsRjWaDmkqmd8JyoIkA"],["실행녀",3830,3300,180,"forms.gle","",1,"UCQ8TtvFfB2nCEeEx4Glq7zg"],["머니피플 - 돈 버는 사람 이야기",3780,5500,22,"m.site.naver.com","G18",0,"UCVxasZpIlQ6_qj22ZwIysPA"],["부업주방 - 노릇노릇 구워지는 돈냄새",3730,8700,50,"m.site.naver.com","",1,"UC1qsAtLK8MvhHBSwybhAvUA"],["부업 뉴스",3570,51000,27,"site.moneyupclass.com","G3",1,"UCQZX8BlFXyiODI0hZ4cpygQ"],["황금농부 - 농산물 위탁판매 압도적 1위",3570,13000,18,"sigmaclass.co.kr","G28",1,"UCUfPxO9dI3kFwwVnRtizz9Q"],["부업돈",3440,67000,43,"m.site.naver.com","",1,"UC11uWwJLfpMgOnIJp2IjH2A"],["제2의 월급",3400,6200,37,"m.site.naver.com","G1",1,"UCfo3zJb6WOWiXTYGNgEWEKg"],["돈되는집이야기",3370,330000,29,"m.site.naver.com","G8",1,"UCogrOO2VV9NWpyHJ5DS_XlQ"],["원대표, 당근 부업으로 건물주",3350,34000,29,"m.site.naver.com","G12",1,"UCwW1kcxE_vOevO1myTSegNg"],["쿠파스마스터",3350,6800,65,"coupasmaster.liveklass.c","",0,"UCMTN18tA-PI6ggQ-dtW5T3Q"],["돈깨비",3260,45000,30,"m.site.naver.com","",0,"UCLnirqeB_n0pkJ8s_LgBSJA"],["워크멘터리",3240,59000,24,"","",0,"UCmQgKigVuhCKjcn2nuC5e2A"],["캐리퀸 AI 챗GPT · N잡부업",3040,28000,13,"njobclass.com","",0,"UC0Z1xe3F_oJYvrbLf1UTWMg"],["돈벌기 연구소",3030,8700,35,"m.site.naver.com","G1",1,"UCkeZB37Ikf4Mri4bB_YTPqw"],["겨울작가",2880,50000,141,"","",1,"UCcksVF0H3jBfihl0oMye5iw"],["돈사장 - 돈버는사장님들",2840,28000,37,"m.site.naver.com","G25",0,"UCLYm7pqioOO22WivK_oXQIQ"],["부업탐정",2800,10000,25,"m.site.naver.com","",1,"UC6BAaeBHdN3lP3OjhNhhDqw"],["배워서벌자",2620,15000,34,"m.site.naver.com","",0,"UC8jK2mKkEM0F8HmbFP-432w"],["유알남, 유튜브 알려주는 남자",2570,1800,7,"kmong.com","",0,"UCpp78Q5ll9iGCdpUiBkwUJA"],["부업왕 김도지",2500,1000,22,"m.site.naver.com","G2",1,"UCVXHsANjn4fcbnarD8By3lA"],["부업의성공학",2450,14000,28,"m.site.naver.com","",1,"UCu6IL-phqQ4bm5tS3Mjqjtg"],["해내는 사람들",2410,1100,36,"m.site.naver.com","G4",0,"UCGbChDKuX0rsuTWFxzG6V-Q"],["인생 사장님들",2400,36000,24,"insightjobs.imweb.me","",0,"UCasRICNzhrkaSY2lqBVz6Ow"],["돈벌고",2320,70000,42,"m.site.naver.com","",0,"UCjDWaWB4LHiguTRpKF_XF1Q"],["어바웃피플",2270,81000,32,"m.site.naver.com","",1,"UCvw5jTtZcMmvPpEni_Iki4w"],["돈벌리는수다",2210,72000,31,"m.site.naver.com","",1,"UCwVW9NAZYkhBXr8-yvc9Ncg"],["배움의 장",2180,46000,48,"m.site.naver.com","G27",0,"UCcwI6mRBJ8z66lHe7x9rtSw"],["돈 버는 글쓰기, 제디피트",2110,3900,8,"wadiz.onelink.me","",0,"UCL2PL1aK2lxIKYSMKF7EpHw"],["두시간 부업만 일로와",2110,2300,45,"araclass.kr","G7",1,"UCMbM5we2iAcmMak0Ytw4lOg"],["수익조사단",2100,1400,20,"m.site.naver.com","G21",1,"UCiz5c59CsKUDIlwD7-6OllQ"],["청오백",2100,22000,25,"clean500.vercel.app","",0,"UCOJfZxonyZDjbi-JpRlUgVw"],["기대표, 당근마켓 부업의 압도적 1위",2060,35000,14,"m.site.naver.com","",1,"UC2XsXieRi3mHhtAwW-rdFpw"],["돈캐는사람들",2050,57000,20,"m.site.naver.com","",1,"UCZiLGybnIrFhuD-T-acEdGg"],["두번째기회",1960,6600,26,"m.site.naver.com","G4",0,"UCl7O-CXmrb9QXIEfRNFf5pw"],["사주왕 김해준",1940,35000,75,"m.site.naver.com","",1,"UCtjWznj5R_-Zmyg2fbwEsfw"],["부업의왕",1870,110,16,"m.site.naver.com","G19",0,"UCaBF1j2LhCxBwB8Cbpx3U-w"],["윙스 AI 부업 날개를 달아드립니다",1860,14000,9,"site.fitchnic.com","",0,"UCnSwWBHQETr6WIa8qKr7Seg"],["돈슐랭 - 블루오션에서 나혼자 돈벌기",1850,12000,60,"bit.ly","",1,"UCZ2iAPp6ffMEA3KQhmqYIIA"],["민대표, 버티컬커머스",1820,13000,41,"m.site.naver.com","G12",1,"UCYCH0Mhh3ofKRXhJd1H3GIQ"],["돈되는 인터뷰",1750,6500,38,"m.site.naver.com","G1",1,"UCoo4-V4dfVMvciuaa2-lzGA"],["온동네 아줌마 부업",1740,99000,33,"primeclass.kr","G7",1,"UCI0Y-fzLmbHeqVyQV79ebGA"],["돈방석",1740,12000,29,"m.site.naver.com","",1,"UC-Ue_P_GU6XoYcME5Ssddsw"],["신기한 부업상점",1700,53000,28,"m.site.naver.com","",0,"UCwPHrIcTNDflawVkUjJ1Tew"],["캐시카우",1660,42,16,"m.site.naver.com","G11",0,"UClnxR3zzuoF-olnXm3wHiYg"],["돈버튼",1660,22000,62,"bit.ly","",1,"UCuCEXpd1nMGx7Lzg1Vu70_w"],["머니정복자들",1620,48000,22,"m.site.naver.com","",0,"UCxtpRqP2rw5qkIwkSV7zsrQ"],["부자수업",1590,49000,31,"m.site.naver.com","",0,"UCxPNztsxK7hqE_zHmDr1U8A"],["단순실행가, SCZ",1580,79000,17,"bit.ly","",0,"UCmBAJrnmxl55vdVoxokB4oA"],["나물투데이ㅣ부업농업",1540,9400,32,"docs.google.com","",1,"UCa5cM00VBzn61VE4W_Udv4g"],["머니게이트",1520,7000,34,"m.site.naver.com","G1",1,"UCNgoIrLmVcWY5_aHeuAUigQ"],["이번 생은 부업이 처음이라",1500,17000,28,"m.site.naver.com","",0,"UCwfdulBSiUTotkx5pt4U-Zw"],["돈바오",1490,5700,22,"m.site.naver.com","G2",1,"UCi7qhryAHBPWRkXHvHA3MbA"],["신종부업",1460,35000,35,"primeclass.kr","G7",1,"UC-DwQ2CIjsp6iHcS_UfhzQw"],["머니적응자",1430,12000,24,"m.site.naver.com","G16",0,"UCyEQq-JzTo3QlARxPzwvfDQ"],["배움로드",1430,14000,39,"m.site.naver.com","G27",1,"UCe9vnGu-MZunJCxbyhnyZKA"],["돈터뷰",1380,30000,35,"bit.ly","",1,"UCX_3ioBcJGHnQaOkXOyeHFg"],["한국의 부자들",1370,41000,34,"catchreal.ai","",1,"UCS-8LkDKKZ15nFJ943rzAjg"],["돈캐치",1260,28000,15,"m.site.naver.com","",0,"UCzDGmlqpynNK8g0mSFBouHg"],["마스터피스 공간임대 숙박업",1250,250000,22,"m.site.naver.com","G8",0,"UCdHIKFhlCaQsZdB44tF9zLQ"],["부업꿀단지",1230,6200,25,"m.site.naver.com","G2",1,"UCDRBEL48ChrwFBuuLFaPlzg"],["머니인터뷰",1130,16000,40,"sigmaclass.co.kr","",1,"UC3tMkudHo1sjVItq3vGOs2g"],["배워서 남 주나",1120,15000,25,"m.site.naver.com","G31",1,"UCm1GscejvPU_hTvHixP4wTA"],["부업의 발견",1110,89000,17,"millmus.com","",0,"UCtviINBLHWqdb2ouvw_I1LQ"],["유한 - 조용히 돈버는 부업",1100,5100,36,"m.site.naver.com","",0,"UC3JpWGKfXsPcH60dPVYNTMA"],["돈버는 스토리",1090,10000,20,"1778154556123781.dbcart.","G20",0,"UCdWAckS45qK-OY73GGlQ7Ww"],["돈리뷰",1060,18000,23,"m.site.naver.com","",1,"UChhizvGulGQy2nl9-mkGjzQ"],["부업의기술",1040,43000,24,"m.site.naver.com","",0,"UCK8cxumLoesEXzwcEsSO-Qg"]];
+  document.querySelector('#tf tbody').innerHTML = F.map((r, i) => `<tr${r[0]==='돈버튼'?' class="me"':''}><td class="n">${i+1}</td><td><a href="https://www.youtube.com/channel/${r[7]}">${esc(r[0])}</a></td><td class="n">${k(r[1])}</td><td class="n">${k(r[2])}</td><td class="n">${r[3]}</td><td>${esc(r[4])}</td><td>${esc(r[5])}</td><td>${r[6]?'●':''}</td></tr>`).join('');
+  const svg = document.getElementById('scene');
+  const draw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+    let s = 11; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+    const vx = W * 0.65, hz = H * 0.55;
+    let g = '<defs><linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6fb6ff" stop-opacity="0"/><stop offset=".7" stop-color="#8fd0ff" stop-opacity=".7"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb4ff" stop-opacity="0"/><stop offset="1" stop-color="#7fb4ff" stop-opacity=".4"/></linearGradient></defs><g stroke="url(#fd)" fill="none">';
+    for (let i = -14; i <= 14; i++) g += `<line x1="${vx + i * 18}" y1="${hz}" x2="${vx + i * W * 0.11}" y2="${H}"/>`;
+    for (let j = 1; j <= 8; j++) { const y = hz + (H - hz) * (j / 8) ** 1.8; g += `<line x1="0" y1="${y}" x2="${W}" y2="${y}"/>`; }
+    g += '</g>';
+    for (let i = 0; i < 28; i++) { const x = W * (0.35 + rnd() * 0.65), b = hz + (H - hz) * (0.3 + rnd() * 0.7), h = 30 + rnd() * (b - 30) * 0.7; g += `<line x1="${x}" y1="${b}" x2="${x}" y2="${b - h}" stroke="url(#lg)"/><circle cx="${x}" cy="${b - h}" r="1.6" fill="#e8f4ff"/>`; }
+    for (let i = 0; i < 50; i++) g += `<circle cx="${rnd() * W}" cy="${rnd() * H * 0.9}" r="${rnd() * 1.1 + 0.3}" fill="#9fc8ff" opacity="${(0.2 + rnd() * 0.5).toFixed(2)}"/>`;
+    svg.innerHTML = g;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(svg);
+}
+</script>
+</body>
+</html>
