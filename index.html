@@ -8,6 +8,15 @@
 <meta property="og:title" content="돈버튼 · 돈 버는 이야기가 시작되는 곳">
 <meta property="og:description" content="당신의 새로운 수익을 위한 첫 번째 버튼, 돈버튼!">
 <meta property="og:type" content="website">
+<meta property="og:url" content="http://moneybutton.kro.kr/">
+<meta property="og:site_name" content="돈버튼">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="http://moneybutton.kro.kr/og.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="돈버튼 · 돈 버는 이야기가 시작되는 곳">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="http://moneybutton.kro.kr/og.png?v=1">
 <meta name="theme-color" content="#FFF3D1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='20' cy='31' rx='17' ry='6' fill='%2319B567' stroke='%2315120F' stroke-width='2.5'/%3E%3Cpath d='M9 25 Q9 9 20 9 Q31 9 31 25 A11 4 0 0 1 9 25Z' fill='%23FFC72C' stroke='%2315120F' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -155,7 +164,7 @@ section{padding:110px 0}
 /* about */
 .about{background:var(--white);border-bottom:var(--line)}
 .about .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
-.quote{font-family:var(--disp);font-size:clamp(34px,4.1vw,52px);line-height:1.3}
+.quote{font-family:var(--disp);font-size:clamp(30px,3.2vw,42px);line-height:1.38}
 .squig{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Cpath d='M0 6 Q5 1 10 6 T20 6 T30 6 T40 6' fill='none' stroke='%2319B567' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 100%/26px 9px;padding-bottom:8px}
 .squig.y{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Cpath d='M0 6 Q5 1 10 6 T20 6 T30 6 T40 6' fill='none' stroke='%23FF5B3A' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E")}
 .about p.body{font-size:19px;color:#3B342C;margin-top:26px;max-width:520px}
@@ -273,14 +282,52 @@ footer{background:var(--ink);color:#d8d0c2;padding:80px 0 40px}
 .fbot p{max-width:640px}
 footer .btn{box-shadow:4px 4px 0 var(--gold-d)}footer .btn:active{box-shadow:0 0 0 var(--gold-d)}
 
-.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
-.rv.in{opacity:1;transform:none}
+/* ---- scroll motion (JS on) ---- */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .door.d1.rv{transform:translateX(-46px) rotate(-2deg)}
+.js .door.d2.rv{transform:translateX(46px) rotate(2deg);transition-delay:.12s}
+.js .door.rv.in{transform:none}
+.js .door.rv.in .ill{animation:wig .7s .45s ease both}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}55%{transform:rotate(7deg)}80%{transform:rotate(-3deg)}}
+.js .rv:not(.in) .kicker b{transform:scale(0) rotate(-25deg)}
+.js .rv.in .kicker b{animation:stamp .55s .1s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes stamp{from{transform:scale(0) rotate(-25deg)}to{transform:none}}
+.js .ln{display:block;opacity:0;transform:translateY(.45em);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.js .in .ln{opacity:1;transform:none}
+.js .in .ln:nth-child(2){transition-delay:.12s}.js .in .ln:nth-child(3){transition-delay:.24s}
+.nw{white-space:nowrap}
+.js .squig{background:none;position:relative;display:inline-block;padding-bottom:0}
+.js .squig::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Cpath d='M0 6 Q5 1 10 6 T20 6 T30 6 T40 6' fill='none' stroke='%2319B567' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 0/26px 9px;clip-path:inset(0 100% 0 0);transition:clip-path .9s .45s cubic-bezier(.6,0,.3,1)}
+.js .squig.y::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Cpath d='M0 6 Q5 1 10 6 T20 6 T30 6 T40 6' fill='none' stroke='%23FF5B3A' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.js .in .squig::after{clip-path:inset(0 0 0 0)}
+.js .stg>*{opacity:0}
+.js .stg.in>*{opacity:1;animation:popIn .6s cubic-bezier(.3,1.35,.5,1) backwards}
+.js .stg.in>*:nth-child(2){animation-delay:.08s}.js .stg.in>*:nth-child(3){animation-delay:.16s}.js .stg.in>*:nth-child(4){animation-delay:.24s}.js .stg.in>*:nth-child(5){animation-delay:.32s}.js .stg.in>*:nth-child(6){animation-delay:.4s}
+@keyframes popIn{from{opacity:0;transform:translateY(30px) rotate(-2deg) scale(.96)}}
+.o .num{transition:color .4s,opacity .4s,-webkit-text-stroke-color .4s}
+.js .ogrid.in .o .num{color:var(--gold);opacity:1;transition-delay:.6s}
+.js .steps .step{transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s,opacity .35s}
+.js .steps:not(.fin) .step:not(.lit){opacity:.35;transform:translateY(10px)}
+.js .steps .step.lit .n{animation:nbump .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes nbump{40%{transform:scale(1.35)}}
+.steps::after{content:"";position:absolute;left:4%;right:4%;top:61px;height:3px;background:var(--ink);z-index:0;transform:scaleX(var(--sp,0));transform-origin:left;transition:transform .3s linear}
+.js .lead b{background-size:0% 100%;background-repeat:no-repeat;transition:background-size 1s .9s cubic-bezier(.6,0,.3,1)}
+.js.ready .lead b{background-size:100% 100%}
+.js .fcta.in .l svg{animation:wig .8s .2s ease both}
+/* progress coin under the nav */
+.prog{position:absolute;left:0;right:0;bottom:-3px;height:5px;pointer-events:none}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--gold);border-bottom:2px solid var(--ink);transform:scaleX(var(--p,0));transform-origin:left}
+.prog svg{position:absolute;top:-9px;left:calc(var(--p,0) * (100% - 22px));width:22px;height:22px;transform:rotate(var(--r,0deg))}
+.nav ul a.on::after{transform:scaleX(1)}
+.nav ul a.on{color:var(--green-d)}
+.js .marquee .track{animation:none}
 
 @media (max-width:980px){
   .hero .wrap,.about .wrap,.apply .wrap{grid-template-columns:1fr}
   .art{max-width:520px;margin:0 auto;width:100%}
   .vgrid{grid-template-columns:1fr 1fr}.v,.v.big{grid-column:span 1}
-  .steps{grid-template-columns:repeat(3,1fr);row-gap:34px}.steps::before{display:none}
+  .steps{grid-template-columns:repeat(3,1fr);row-gap:34px}.steps::before,.steps::after{display:none}
   .ogrid{grid-template-columns:1fr}
   .doors .grid{grid-template-columns:1fr;gap:70px}
   .apply .side .ill{display:none}
@@ -300,10 +347,11 @@ footer .btn{box-shadow:4px 4px 0 var(--gold-d)}footer .btn:active{box-shadow:0 0
   .marquee span{font-size:22px}
   .fcta .l svg{width:60px;height:60px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv,.js .ln,.js .stg>*,.js .steps .step{opacity:1!important;transform:none!important}.js .squig::after{clip-path:none}.js .lead b{background-size:100% 100%}.js .rv .kicker b{transform:none}}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -331,6 +379,7 @@ footer .btn{box-shadow:4px 4px 0 var(--gold-d)}footer .btn:active{box-shadow:0 0
     <a href="#apply" class="btn">출연 신청</a>
     <button class="menu-t" id="menuT" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i><i></i></button>
   </div>
+  <div class="prog" id="prog" aria-hidden="true"><i></i><svg viewBox="-30 -30 60 60"><use href="#coin" x="-30" y="-30" width="60" height="60"/></svg></div>
 </header>
 
 <main id="top">
@@ -426,10 +475,10 @@ footer .btn{box-shadow:4px 4px 0 var(--gold-d)}footer .btn:active{box-shadow:0 0
   <div class="wrap">
     <div class="rv">
       <div class="kicker"><b>01</b>돈버튼은</div>
-      <p class="quote">누군가는 <span class="squig">작은 아이디어</span>로,<br>누군가는 <span class="squig y">새로운 도전</span>으로<br>인생의 기회를 만들어갑니다.</p>
+      <p class="quote">누군가는 <span class="nw"><span class="squig">작은 아이디어</span>로,</span><br>누군가는 <span class="nw"><span class="squig y">새로운 도전</span>으로</span><br>인생의 기회를 만들어갑니다.</p>
       <p class="body">돈버튼은 그 사람들을 만나, 어떻게 시작했고 무엇을 했으며 어디서 막혔는지까지, 수익을 만든 실제 경험과 노하우를 처음부터 끝까지 듣고 전합니다.</p>
     </div>
-    <div class="cats rv">
+    <div class="cats stg">
       <div class="cat c1">
         <svg viewBox="0 0 80 80" fill="none" stroke="#15120F" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="30" width="60" height="38" rx="7" fill="#FFC72C"/><path d="M30 30v-6a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v6M10 46h60"/><rect x="34" y="41" width="12" height="10" rx="2" fill="#FFFDF6"/><path d="M64 5a13 13 0 1 0 11 20a10 10 0 1 1-11-20z" fill="#FFFDF6"/></svg>
         <b>직장인 부업</b><span>퇴근 후, 주말에 시작한 두 번째 수입</span></div>
@@ -456,7 +505,7 @@ footer .btn{box-shadow:4px 4px 0 var(--gold-d)}footer .btn:active{box-shadow:0 0
       </div>
       <a class="btn k" href="https://www.youtube.com/@moneybutton-e8s/videos" target="_blank" rel="noopener"><svg><use href="#play"/></svg>영상 전체 보기</a>
     </div>
-    <div class="vgrid" id="vgrid"></div>
+    <div class="vgrid stg" id="vgrid"></div>
   </div>
 </section>
 
@@ -492,20 +541,20 @@ footer .btn{box-shadow:4px 4px 0 var(--gold-d)}footer .btn:active{box-shadow:0 0
       <h2 class="disp h2">돈버튼이 강사님께<br>드리는 것</h2>
       <p class="sub">강의와 노하우에만 집중하실 수 있도록, 기획부터 촬영 장소까지 함께 준비합니다.</p>
     </div>
-    <div class="ogrid">
-      <div class="o card rv">
+    <div class="ogrid stg">
+      <div class="o card">
         <span class="num">1</span>
         <svg viewBox="0 0 90 90" fill="none" stroke="#15120F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="20" width="44" height="58" rx="5" fill="#FFFDF6"/><rect x="22" y="14" width="20" height="10" rx="3" fill="#19B567"/><path d="M19 38h26M19 48h26M19 58h16"/><path d="M66 8a15 15 0 0 0-9 27v7h18v-7a15 15 0 0 0-9-27z" fill="#FFC72C"/><path d="M59 48h14M61 54h10"/><path d="M62 18q2-4 7-5" stroke="#FFFDF6" stroke-width="3.4"/><path d="M84 12l-4 3M86 26h-5M48 10l4 3" stroke="#FF5B3A"/></svg>
         <h3>맞춤 컨셉과 기획</h3>
         <p>강사님의 강의와 강점에 맞는 컨셉을 함께 정하고, 촬영 전에 질문과 흐름을 담은 기획안을 준비합니다.</p>
       </div>
-      <div class="o card rv">
+      <div class="o card">
         <span class="num">2</span>
         <svg viewBox="0 0 90 90" fill="none" stroke="#15120F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="22" width="60" height="46" rx="6" fill="#FF5B3A"/><path d="M6 32h60M6 58h60"/><path d="M14 22v10M26 22v10M38 22v10M50 22v10M14 58v10M26 58v10M38 58v10M50 58v10" stroke-width="3"/><path d="M30 38v14l11-7z" fill="#FFFDF6"/><circle cx="66" cy="56" r="20" fill="#FFC72C"/><path d="M66 44v12l8 5"/><path d="M66 32v-4M86 56h3"/></svg>
         <h3>1시간 편집본 기본</h3>
         <p>강사님의 이야기와 노하우가 충분히 전달되도록, 약 1시간 분량의 편집본을 기본으로 제작합니다.</p>
       </div>
-      <div class="o card rv">
+      <div class="o card">
         <span class="num">3</span>
         <svg viewBox="0 0 90 90" fill="none" stroke="#15120F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h32l-6 22H12z" fill="#FFFDF6"/><path d="M22 36v20M22 56l-10 26M22 56l10 26M22 56v26"/><path d="M10 44l-4 5M22 44v7M34 44l4 5" stroke="#FF5B3A"/><rect x="46" y="30" width="32" height="23" rx="4" fill="#19B567"/><circle cx="62" cy="41.5" r="6.5" fill="#FFFDF6"/><path d="M78 36l9-4v19l-9-4z" fill="#FFC72C"/><path d="M62 53v11M62 64l-10 18M62 64l10 18M62 64v18"/></svg>
         <h3>스튜디오 무료 대관</h3>
@@ -517,7 +566,7 @@ footer .btn{box-shadow:4px 4px 0 var(--gold-d)}footer .btn:active{box-shadow:0 0
       <h3 class="disp" style="font-size:clamp(26px,3vw,36px)">진행은 이렇게 됩니다</h3>
       <div class="ribbon">"강사의 전문성을 <b>콘텐츠</b>로, 콘텐츠를 <b>수강생</b>으로."</div>
     </div>
-    <div class="steps rv">
+    <div class="steps" id="steps">
       <div class="step"><span class="n">1</span>
         <svg viewBox="0 0 48 48" fill="none" stroke="#15120F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 8h20a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H15l-6 6v-6H6a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4z" fill="#FFC72C"/><path d="M22 21h20a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-2v6l-6-6H22a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z" fill="#FFFDF6"/></svg>
         <b>사전 미팅</b><span>강의 분야와 강점, 원하시는 방향을 듣습니다</span></div>
@@ -622,7 +671,7 @@ footer .btn{box-shadow:4px 4px 0 var(--gold-d)}footer .btn:active{box-shadow:0 0
 
 <footer>
   <div class="wrap">
-    <div class="fcta">
+    <div class="fcta" id="fcta">
       <div class="l"><svg><use href="#bell"/></svg><p class="disp">당신의 새로운 수익을 위한<br>첫 번째 버튼, <em>돈버튼!</em></p></div>
       <a class="btn" href="https://www.youtube.com/@moneybutton-e8s?sub_confirmation=1" target="_blank" rel="noopener"><svg><use href="#play"/></svg>유튜브 구독하기</a>
     </div>
@@ -774,8 +823,52 @@ document.querySelectorAll('form[data-type]').forEach(f => f.addEventListener('su
   } finally { b.disabled = false; b.textContent = label; }
 }));
 
-const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.12});
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
+/* ---------- scroll motion ---------- */
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // split headings into lines so they rise one by one
+  document.querySelectorAll('.rv .h2, .rv .quote').forEach(h => { h.innerHTML = h.innerHTML.split(/<br\s*\/?>/i).map(x => `<span class="ln">${x}</span>`).join(''); });
+  const steps = document.getElementById('steps');
+  const lightSteps = () => {
+    if (steps.dataset.go) return; steps.dataset.go = 1;
+    const list = [...steps.querySelectorAll('.step')];
+    list.forEach((st, i) => setTimeout(() => { st.classList.add('lit'); steps.style.setProperty('--sp', (i + 1) / list.length); if (i === list.length - 1) setTimeout(() => steps.classList.add('fin'), 400); }, RM ? 0 : 160 + i * 230));
+  };
+  const show = el => { el.classList.add('in'); if (el === steps) lightSteps(); };
+  const targets = [...document.querySelectorAll('.rv, .stg, #steps, #fcta')];
+  if (!('IntersectionObserver' in window) || RM) { targets.forEach(show); }
+  else {
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { show(x.target); io.unobserve(x.target); } }), {threshold:0, rootMargin:'0px 0px -12% 0px'});
+    targets.forEach(el => io.observe(el));
+    const sweep = () => targets.forEach(el => { if (!el.classList.contains('in') && el.getBoundingClientRect().top < innerHeight * .9) show(el); });
+    setTimeout(sweep, 2000); addEventListener('scroll', () => { clearTimeout(sweep.t); sweep.t = setTimeout(sweep, 350); }, {passive:true});
+  }
+  requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.add('ready'), 50));
+
+  // active section in the nav
+  const links = [...document.querySelectorAll('#menu a')], secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const prog = document.getElementById('prog'), mqT = document.getElementById('mq'), mqBox = mqT.parentElement, artEl = document.getElementById('art');
+  const wide = matchMedia('(min-width: 981px)');
+  let lastY = scrollY, dir = 1, vel = 0, off = 0, mqOn = true, ticking = false;
+  const onScroll = () => {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, y / max) : 0;
+    prog.style.setProperty('--p', p.toFixed(4)); prog.style.setProperty('--r', (y * .6).toFixed(1) + 'deg');
+    let cur = -1; secs.forEach((sc, i) => { if (sc && sc.getBoundingClientRect().top < innerHeight * .35) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+    if (!RM && wide.matches && y < innerHeight * 1.4) artEl.style.transform = `translateY(${(-y * .07).toFixed(1)}px)`;
+    const d = y - lastY; if (d) dir = d > 0 ? 1 : -1; vel = Math.min(18, Math.abs(d)); lastY = y; ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  addEventListener('resize', onScroll); onScroll();
+
+  // marquee follows scroll direction, speeds up while scrolling
+  new IntersectionObserver(e => { mqOn = e[0].isIntersecting; }).observe(mqBox);
+  const loop = () => {
+    if (mqOn && !RM) { const half = mqT.scrollWidth / 2; off -= (0.55 + vel * .35) * dir; if (off <= -half) off += half; if (off > 0) off -= half; mqT.style.transform = `translateX(${off.toFixed(1)}px)`; vel *= .92; }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+})();
 </script>
 </body>
 </html>
