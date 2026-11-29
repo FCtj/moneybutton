@@ -35,9 +35,9 @@ button{font:inherit;color:inherit}
 section{position:relative;scroll-margin-top:72px}
 
 /* eyebrow + headings */
-.eb{display:inline-flex;align-items:center;gap:16px;font:400 10.5px/1 var(--mi);letter-spacing:.3em;text-transform:uppercase;color:var(--gd);white-space:nowrap}
+.eb{display:inline-flex;align-items:center;flex-wrap:wrap;row-gap:10px;gap:16px;font:400 10.5px/1.5 var(--mi);letter-spacing:.3em;text-transform:uppercase;color:var(--gd)}
 .eb .n{color:var(--tx)}
-.eb i{display:block;width:44px;height:1px;background:linear-gradient(90deg,var(--gd),rgba(217,180,101,0))}
+.eb i{display:block;flex:none;width:44px;height:1px;background:linear-gradient(90deg,var(--gd),rgba(217,180,101,0))}
 .h2{font-size:clamp(34px,4.7vw,64px);font-weight:700;line-height:1.16;letter-spacing:-.045em;margin-top:28px}
 .lead{font-size:clamp(15.5px,1.25vw,18px);color:var(--mu);line-height:1.85;max-width:31em}
 
@@ -96,7 +96,8 @@ body.mopen .hd{background:transparent;backdrop-filter:none;-webkit-backdrop-filt
 .frame i:nth-child(1){top:0;left:0;border-width:1px 0 0 1px}.frame i:nth-child(2){top:0;right:0;border-width:1px 1px 0 0}
 .frame i:nth-child(3){bottom:0;left:0;border-width:0 0 1px 1px}.frame i:nth-child(4){bottom:0;right:0;border-width:0 1px 1px 0}
 .frame .vt{position:absolute;top:50%;right:-6px;transform:translate(50%,-50%) rotate(90deg);font:400 9px/1 var(--mi);letter-spacing:.42em;color:var(--mu2);white-space:nowrap}
-.hero .wrap{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:32px;width:100%}
+.hero .wrap>*{min-width:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:center;gap:32px;width:100%}
 .hero h1{font-size:clamp(46px,6.3vw,96px);line-height:1.06;font-weight:800;letter-spacing:-.055em;margin:34px 0 34px}
 .hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .l>span{display:inline-block;transform:translateY(105%);transition:transform 1.3s var(--ease)}
@@ -106,26 +107,21 @@ body.mopen .hd{background:transparent;backdrop-filter:none;-webkit-backdrop-filt
 .cta{display:flex;gap:12px;margin-top:46px;flex-wrap:wrap}
 .hfade{opacity:0;transform:translateY(16px);transition:opacity 1.2s .5s,transform 1.2s .5s var(--ease)}
 .ready .hfade{opacity:1;transform:none}
-.medal-wrap{position:relative;width:min(100%,620px);aspect-ratio:1;justify-self:end;perspective:1400px}
-.medal{position:relative;width:100%;height:100%;transition:transform .9s var(--ease);opacity:0;scale:.94;transform-style:preserve-3d}
-.ready .medal{opacity:1;scale:1;transition:transform .9s var(--ease),opacity 1.8s .2s,scale 2.2s .2s var(--ease)}
+.medal-wrap{position:relative;width:min(100%,560px);aspect-ratio:1;justify-self:end;perspective:1400px}
+.medal{position:relative;width:100%;height:100%;transition:transform .9s var(--ease);opacity:0;scale:.94}
+.ready .medal{opacity:1;scale:1;transition:transform .9s var(--ease),opacity 1.6s .2s,scale 2s .2s var(--ease)}
 .medal .ly{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.medal .rot{will-change:transform}
-.medal .gl{fill:none;stroke:url(#gM);stroke-width:.9}
-.medal .hl{fill:none;stroke:rgba(217,180,101,.38);stroke-width:.7}
-.medal .tk{fill:none;stroke:url(#gM);stroke-width:1.1}
-.medal .bn{font:400 10.5px var(--mi);fill:#E7CB86;letter-spacing:.05em}
-.medal .ring-t{font:400 10.5px var(--mi);fill:rgba(242,243,239,.7);letter-spacing:.32em}
-#band path{fill:none;stroke:url(#gM);stroke-width:.55;opacity:.75}
-#rosette path{fill:none;stroke:url(#gM);stroke-width:.55;opacity:.8}
-#sun path{stroke:rgba(255,255,255,.075);stroke-width:.8}
-.medal .btnface{cursor:pointer;transform-origin:300px 300px;transform-box:view-box;transition:transform .35s var(--ease);outline:none}
-.medal .btnface:active,.medal .btnface.press{transform:scale(.965)}
-.medal .ripple{fill:none;stroke:#E7CB86;stroke-width:1.2;opacity:0;transform-origin:300px 300px;transform-box:view-box}
+.medal .glow{animation:breathe 5s ease-in-out infinite;transform-origin:300px 300px;transform-box:view-box}
+@keyframes breathe{50%{opacity:.6;transform:scale(.97)}}
+.medal .btnface{cursor:pointer;transform-origin:300px 300px;transform-box:view-box;transition:transform .3s var(--ease),filter .4s;outline:none}
+.medal .btnface:hover{filter:brightness(1.07)}
+.medal .btnface:active,.medal .btnface.press{transform:translateY(5px) scale(.972)}
+.medal .btnface:focus-visible{filter:brightness(1.12)}
+.medal .ripple{fill:none;stroke:#E7CB86;stroke-width:1.4;opacity:0;transform-origin:300px 300px;transform-box:view-box}
 .medal .ripple.go{animation:rip 1.6s var(--ease)}
-@keyframes rip{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.45)}}
+@keyframes rip{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
 .medal .sweep{animation:sweep 7s 2.5s ease-in-out infinite}
-@keyframes sweep{0%{transform:translateX(-420px)}38%,100%{transform:translateX(420px)}}
+@keyframes sweep{0%{transform:translateX(-460px)}38%,100%{transform:translateX(460px)}}
 .press-cue{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;font:400 9.5px/1 var(--mi);letter-spacing:.34em;color:var(--mu2);white-space:nowrap}
 .press-cue i{width:28px;height:1px;background:var(--gd2)}
 .hbar{position:absolute;left:0;right:0;bottom:56px}
@@ -364,8 +360,8 @@ footer{padding:clamp(100px,12vw,160px) 0 36px;position:relative;overflow:hidden;
 }
 @media (max-width:960px){
   .hero{padding:118px 0 64px;min-height:auto;flex-direction:column;align-items:stretch}
-  .hero .wrap{grid-template-columns:1fr;gap:12px}
-  .medal-wrap{order:-1;justify-self:center;width:min(86vw,440px)}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:12px}
+  .medal-wrap{order:-1;justify-self:center;width:min(78vw,380px)}
   .hero h1{margin:26px 0 26px}
   .hbar{position:relative;bottom:auto;margin-top:56px}
   .hbar .wrap{flex-direction:column;align-items:stretch;gap:0}
@@ -392,7 +388,8 @@ footer{padding:clamp(100px,12vw,160px) 0 36px;position:relative;overflow:hidden;
   .hero h1{font-size:clamp(38px,11vw,54px)}
   .cta .btn{flex:1 1 100%}
   .medal-wrap{margin-bottom:26px}
-  .press-cue{bottom:-26px}
+  .press-cue{bottom:-26px;letter-spacing:.26em}
+  .eb{font-size:9.5px;letter-spacing:.22em;gap:12px}.eb i{width:28px}
   .fgrid{grid-template-columns:1fr;margin-top:52px}
   .fd,.fd:first-child,.fd:last-child,.fd:nth-child(3){display:grid;grid-template-columns:64px 1fr;column-gap:22px;padding:30px 0 34px;border-right:0;border-top:0;border-bottom:1px solid var(--ln)}
   .fd .idx{grid-column:1/-1;margin-bottom:24px}
@@ -523,40 +520,41 @@ footer{padding:clamp(100px,12vw,160px) 0 36px;position:relative;overflow:hidden;
       </div>
     </div>
     <div class="medal-wrap" id="mw">
-      <div class="medal" id="medal" role="img" aria-label="돈버튼 메달">
-        <svg class="ly" viewBox="0 0 600 600" aria-hidden="true">
-          <circle cx="300" cy="300" r="300" fill="url(#gHalo)"/>
-          <circle class="gl" cx="300" cy="300" r="291"/>
-          <circle class="hl" cx="300" cy="300" r="284"/>
-          <circle class="hl" cx="300" cy="300" r="238"/>
-          <circle class="gl" cx="300" cy="300" r="224" opacity=".7"/>
-          <circle class="gl" cx="300" cy="300" r="204" opacity=".7"/>
-          <circle class="hl" cx="300" cy="300" r="166"/>
-        </svg>
-        <svg class="ly rot" id="band" viewBox="0 0 600 600" aria-hidden="true"></svg>
-        <svg class="ly rot" id="ringt" viewBox="0 0 600 600" aria-hidden="true">
-          <defs><path id="cir" d="M300 118a182 182 0 1 1 0 364a182 182 0 1 1 0-364"/></defs>
-          <text class="ring-t"><textPath href="#cir" textLength="1130" lengthAdjust="spacing">MONEY BUTTON · LONG-FORM INTERVIEW · YOUTUBE CHANNEL · MONEY BUTTON · LONG-FORM INTERVIEW · YOUTUBE CHANNEL ·</textPath></text>
-        </svg>
-        <svg class="ly rot" id="rosette" viewBox="0 0 600 600" aria-hidden="true"></svg>
-        <svg class="ly rot" id="bezel" viewBox="0 0 600 600" aria-hidden="true"></svg>
-        <svg class="ly" viewBox="0 0 600 600">
-          <defs><clipPath id="cBtn"><circle cx="300" cy="300" r="118"/></clipPath></defs>
-          <circle class="ripple" id="ripple" cx="300" cy="300" r="118"/>
+      <div class="medal" id="medal">
+        <svg class="ly" viewBox="0 0 600 600" role="img" aria-label="돈버튼">
+          <defs>
+            <radialGradient id="bGlow" cx=".5" cy=".52" r=".5"><stop offset=".45" stop-color="#127A5A" stop-opacity=".42"/><stop offset=".75" stop-color="#0F4A39" stop-opacity=".14"/><stop offset="1" stop-color="#0F4A39" stop-opacity="0"/></radialGradient>
+            <radialGradient id="bHouse" cx=".5" cy=".28" r=".8"><stop offset="0" stop-color="#3B423E"/><stop offset=".42" stop-color="#1C221F"/><stop offset=".78" stop-color="#0D110F"/><stop offset="1" stop-color="#070908"/></radialGradient>
+            <linearGradient id="bSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
+            <linearGradient id="bPit" x1=".5" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#0B0F0D"/><stop offset="1" stop-color="#2A322E"/></linearGradient>
+            <radialGradient id="bCap" cx=".38" cy=".26" r=".9"><stop offset="0" stop-color="#3FAE88"/><stop offset=".28" stop-color="#1C7556"/><stop offset=".6" stop-color="#0E4A38"/><stop offset=".86" stop-color="#072A20"/><stop offset="1" stop-color="#04170F"/></radialGradient>
+            <linearGradient id="bBevel" x1=".5" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+            <radialGradient id="bGlare" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            <filter id="bShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#000" flood-opacity=".7"/></filter>
+            <clipPath id="cBtn"><circle cx="300" cy="300" r="174"/></clipPath>
+          </defs>
+          <circle class="glow" cx="300" cy="300" r="300" fill="url(#bGlow)"/>
+          <circle cx="300" cy="300" r="278" fill="none" stroke="rgba(217,180,101,.32)" stroke-width=".8"/>
+          <g fill="url(#gM)"><path d="M300 16l5 6-5 6-5-6z"/><path d="M584 300l-6 5-6-5 6-5z"/><path d="M300 584l-5-6 5-6 5 6z"/><path d="M16 300l6-5 6 5-6 5z"/></g>
+          <circle cx="300" cy="300" r="238" fill="url(#bHouse)"/>
+          <circle cx="300" cy="300" r="238" fill="url(#bSheen)"/>
+          <g id="brush" fill="none" stroke="#fff" stroke-opacity=".035" stroke-width=".6"></g>
+          <circle cx="300" cy="300" r="238" fill="none" stroke="url(#gM)" stroke-width="1.8"/>
+          <circle cx="300" cy="300" r="231" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width=".8"/>
+          <circle cx="300" cy="300" r="190" fill="#030504" stroke="url(#bPit)" stroke-width="3"/>
+          <circle class="ripple" id="ripple" cx="300" cy="300" r="174"/>
           <g class="btnface" id="btnface" tabindex="0" role="button" aria-label="돈버튼 누르기">
-            <circle cx="300" cy="306" r="120" fill="#020806" opacity=".55"/>
-            <circle cx="300" cy="300" r="118" fill="url(#gE)"/>
-            <g id="sun" clip-path="url(#cBtn)"></g>
-            <circle cx="300" cy="300" r="118" fill="none" stroke="url(#gM)" stroke-width="2.2"/>
-            <circle cx="300" cy="300" r="108" fill="none" stroke="rgba(231,203,134,.35)" stroke-width=".7"/>
-            <circle cx="300" cy="300" r="74" fill="none" stroke="rgba(231,203,134,.25)" stroke-width=".7" stroke-dasharray="1 4"/>
-            <g transform="translate(255.6 255.6) scale(1.85)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <use href="#won" width="48" height="48" stroke="#03130E" stroke-width="3.6" transform="translate(.5 .9)" opacity=".7"/>
-              <use href="#won" width="48" height="48" stroke="url(#gWon)" stroke-width="2.6"/>
+            <circle cx="300" cy="300" r="174" fill="url(#bCap)" filter="url(#bShadow)"/>
+            <g id="grain" clip-path="url(#cBtn)" fill="none" stroke="#fff" stroke-opacity=".035" stroke-width=".7"></g>
+            <circle cx="300" cy="300" r="171" fill="none" stroke="url(#bBevel)" stroke-width="6"/>
+            <circle cx="300" cy="300" r="174" fill="none" stroke="url(#gM)" stroke-width="2.4"/>
+            <circle cx="300" cy="300" r="158" fill="none" stroke="rgba(231,203,134,.26)" stroke-width=".8"/>
+            <g transform="translate(237.6 233.6) scale(2.6)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <use href="#won" width="48" height="48" stroke="#02110C" stroke-width="3.2" transform="translate(.35 .7)" opacity=".75"/>
+              <use href="#won" width="48" height="48" stroke="url(#gWon)" stroke-width="2.4"/>
             </g>
-            <text x="300" y="232" text-anchor="middle" style="font:400 8.5px var(--mi);letter-spacing:.42em;fill:rgba(242,243,239,.6)">PRESS</text>
-            <text x="300" y="378" text-anchor="middle" style="font:400 7.5px var(--mi);letter-spacing:.36em;fill:rgba(231,203,134,.75)">MONEY BUTTON</text>
-            <g clip-path="url(#cBtn)"><path d="M214 246a118 118 0 0 1 120-62" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="10" stroke-linecap="round" opacity=".45" style="filter:blur(3px)"/><rect class="sweep" x="150" y="160" width="120" height="280" fill="url(#gSweep)" transform="rotate(20 300 300)"/></g>
+            <text x="300" y="392" text-anchor="middle" style="font:400 9px var(--mi);letter-spacing:.4em;fill:rgba(231,203,134,.72)">MONEY BUTTON</text>
+            <g clip-path="url(#cBtn)"><ellipse cx="262" cy="206" rx="124" ry="64" fill="url(#bGlare)" transform="rotate(-20 262 206)" opacity=".6"/><rect class="sweep" x="110" y="100" width="130" height="400" fill="url(#gSweep)" transform="rotate(20 300 300)"/></g>
           </g>
         </svg>
       </div>
@@ -831,31 +829,20 @@ const f1 = n => n.toFixed(1);
 const mk = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; };
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* ---------- medallion ---------- */
+/* ---------- money button ---------- */
 (() => {
-  const C = 300, bez = document.getElementById('bezel'), band = document.getElementById('band'), ros = document.getElementById('rosette'), sun = document.getElementById('sun');
-  let d = '';
-  for (let i = 0; i < 120; i++) { const a = i / 120 * Math.PI * 2, r1 = i % 10 === 0 ? 262 : i % 5 === 0 ? 268 : 273, r2 = 279; d += `M${f1(C + r1 * Math.sin(a))} ${f1(C - r1 * Math.cos(a))}L${f1(C + r2 * Math.sin(a))} ${f1(C - r2 * Math.cos(a))}`; }
-  mk('path', {d, class:'tk'}, bez);
-  for (let i = 1; i <= 12; i++) { const t = mk('text', {class:'bn', x:C, y:C - 246, 'text-anchor':'middle', transform:`rotate(${i * 30} ${C} ${C})`}, bez); t.textContent = String(i * 5).padStart(2, '0'); }
-  for (let k = 0; k < 12; k++) { let p = ''; for (let j = 0; j <= 720; j++) { const t = j / 720 * Math.PI * 2, r = 214 + 7.5 * Math.sin(22 * t + k * Math.PI / 6); p += (j ? 'L' : 'M') + f1(C + r * Math.cos(t)) + ' ' + f1(C + r * Math.sin(t)); } mk('path', {d:p + 'Z'}, band); }
-  const R = 100, r = 20, dd = 46, n = (R + r) / r;
-  for (let k = 0; k < 16; k++) { const o = k / 16 * (Math.PI * 2 / 6), co = Math.cos(o), so = Math.sin(o); let p = ''; for (let j = 0; j <= 900; j++) { const t = j / 900 * Math.PI * 2, x = (R + r) * Math.cos(t) - dd * Math.cos(n * t), y = (R + r) * Math.sin(t) - dd * Math.sin(n * t); p += (j ? 'L' : 'M') + f1(C + x * co - y * so) + ' ' + f1(C + x * so + y * co); } mk('path', {d:p + 'Z'}, ros); }
-  let s = ''; for (let i = 0; i < 160; i++) { const a = i / 160 * Math.PI * 2; s += `M${f1(C + 22 * Math.cos(a))} ${f1(C + 22 * Math.sin(a))}L${f1(C + 118 * Math.cos(a))} ${f1(C + 118 * Math.sin(a))}`; }
-  mk('path', {d:s}, sun);
-
+  const C = 300, br = document.getElementById('brush'), gr = document.getElementById('grain');
+  let d = ''; for (let r = 200; r <= 234; r += 1.6) d += `M${C - r} ${C}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+  mk('path', {d}, br);
+  let g = ''; for (let r = 14; r <= 168; r += 4.2) g += `M${C - r} ${C}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+  mk('path', {d:g}, gr);
   const medal = document.getElementById('medal'), mw = document.getElementById('mw'), face = document.getElementById('btnface'), rip = document.getElementById('ripple');
-  const press = () => { face.classList.add('press'); rip.classList.remove('go'); void rip.getBoundingClientRect(); rip.classList.add('go'); setTimeout(() => face.classList.remove('press'), 220); };
+  const press = () => { face.classList.add('press'); rip.classList.remove('go'); void rip.getBoundingClientRect(); rip.classList.add('go'); setTimeout(() => face.classList.remove('press'), 200); };
   face.addEventListener('click', press);
   face.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); press(); } });
-  if (!RM) {
-    const rt = document.getElementById('ringt'); let vis = true; new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(mw);
-    const loop = t => { if (vis) { const sy = scrollY; bez.style.transform = `rotate(${(t / 1000 * 1.2 + sy * .08) % 360}deg)`; ros.style.transform = `rotate(${(-t / 1000 * .8 - sy * .03) % 360}deg)`; band.style.transform = `rotate(${(t / 1000 * .35) % 360}deg)`; rt.style.transform = `rotate(${(-t / 1000 * .5) % 360}deg)`; } requestAnimationFrame(loop); };
-    requestAnimationFrame(loop);
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      mw.addEventListener('pointermove', e => { const b = mw.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5; medal.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`; });
-      mw.addEventListener('pointerleave', () => { medal.style.transform = ''; });
-    }
+  if (!RM && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    mw.addEventListener('pointermove', e => { const b = mw.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5; medal.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`; });
+    mw.addEventListener('pointerleave', () => { medal.style.transform = ''; });
   }
 })();
 
