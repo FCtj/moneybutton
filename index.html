@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>돈버튼 경쟁사 분석</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a consulting proposal deck, navy and blue, each section a slide
+   IDEA the printed strategy deck: dark navy cover with rising data lights, white slides with a navy edge strip
+   PICTURE cover scene of a perspective grid and glowing lines with stat badges; competitor dot plot; staircase and roadmap
+   COLOUR navy #0b1650 / #13226b, royal blue #2d4bb4, sky #6fb6ff glow, pale blue #eef3fd, grey page #eef1f6
+   TYPE Noto Sans KR 900 titles + 400/500 text
+   LAYOUT slides on a grey desk, 1180px wide; contents + summary side by side; phone: everything stacks */
+:root{color-scheme:light dark;--page:light-dark(#eef1f6,#060b22);--slide:light-dark(#ffffff,#0e1842);--ink:light-dark(#111a36,#e7ecfb);--muted:light-dark(#5a6684,#a6b2d4);--line:light-dark(#dfe5f2,#24326b);--pale:light-dark(#eef3fd,#15225a);--pale2:light-dark(#dbe5fb,#1c2c6e);--navy:#0b1650;--navy2:#13226b;--blue:#2d4bb4;--blue2:#4a6fe0;--sky:#6fb6ff;--warn:light-dark(#c2412d,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.7 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit;text-underline-offset:3px}
+.desk{max-width:1180px;margin:0 auto;padding:0 max(3vw,16px) 40px}
+.cover{position:relative;background:radial-gradient(120% 90% at 70% 100%,#1b3aa8 0%,#0e1d66 38%,#08113d 75%);color:#fff;overflow:hidden;border-radius:0 0 28px 28px}
+.cover svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.cover .in{position:relative;max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) max(3vw,16px) clamp(36px,5vw,72px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;min-height:520px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:#cfe0ff}
+.brand i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9fd0ff,#2d6bff 60%,#1638a8);box-shadow:0 0 0 4px rgba(111,182,255,.18),0 0 18px rgba(111,182,255,.6)}
+.cover h1{font-size:clamp(34px,5.2vw,58px);line-height:1.08;letter-spacing:-.03em;font-weight:900;margin:22px 0 14px;text-wrap:balance}
+.cover h1 span{display:block;font-size:.5em;font-weight:700;color:#bcd4ff;letter-spacing:-.01em;margin-top:14px;line-height:1.35}
+.cover .note{font-size:14px;color:#a9bde8;max-width:34em}
+.cover .date{display:inline-block;margin-top:22px;padding:8px 18px;border:1px solid rgba(160,195,255,.45);border-radius:999px;font-size:14px;color:#dbe7ff;background:rgba(20,40,120,.35)}
+.badges{position:relative}
+.bd{position:absolute;display:grid;place-items:center;text-align:center;border-radius:50%;background:radial-gradient(circle at 50% 35%,rgba(70,110,230,.55),rgba(13,28,95,.85));border:1px solid rgba(150,195,255,.5);box-shadow:0 0 30px rgba(80,150,255,.35),inset 0 0 18px rgba(150,200,255,.18)}
+.bd small{display:block;font-size:12px;color:#b8cdf7;line-height:1.2}
+.bd b{display:block;font-size:20px;font-weight:900;line-height:1.15;white-space:nowrap}
+.bd.b1{width:150px;height:150px;left:6%;top:14%}
+.bd.b2{width:126px;height:126px;right:6%;top:4%}
+.bd.b3{width:136px;height:136px;right:12%;top:46%}
+.bd.b4{width:118px;height:118px;left:22%;top:60%}
+.row2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;margin-top:-34px;position:relative}
+.slide{position:relative;background:var(--slide);border-radius:18px;box-shadow:0 10px 30px rgba(15,30,90,.10),0 1px 0 rgba(15,30,90,.04);padding:clamp(22px,3vw,40px) clamp(18px,3vw,44px) clamp(22px,3vw,36px) clamp(26px,3.6vw,52px);margin-top:22px;overflow:hidden}
+.slide::before{content:'';position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 70%,var(--sky) 100%)}
+.slide.dark{background:linear-gradient(160deg,#0d1a5c,#081036);color:#fff}
+.slide.dark::before{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font-size:13px;color:var(--muted)}
+.top .lab{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--blue2)}
+.top .lab::before{content:'';width:22px;height:2px;background:var(--blue2)}
+.top .pg{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.top .pg b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pale);color:var(--blue);font-size:12px}
+h2{font-size:clamp(22px,2.8vw,30px);line-height:1.3;letter-spacing:-.02em;font-weight:900;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 8px;font-weight:700}
+p{margin:0 0 12px;max-width:72ch}
+.lead{font-size:17px;color:var(--muted)}
+.lead b,.hl{color:var(--blue2);font-weight:700}
+.tagj{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--pale);color:var(--blue);margin-right:4px;white-space:nowrap}
+.toc h2{font-size:32px;color:#fff;margin-bottom:6px}
+.toc .rule{width:44px;height:3px;background:var(--sky);border-radius:2px;margin-bottom:18px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;border-bottom:1px solid rgba(160,190,255,.16)}
+.toc a{display:flex;align-items:center;gap:14px;padding:11px 4px;text-decoration:none;color:#dce6ff;font-weight:500;min-height:44px}
+.toc a::before{content:counter(t,decimal-leading-zero);font-size:13px;font-weight:900;color:var(--sky);width:24px}
+.toc a:hover,.toc a:focus-visible{color:#fff;outline:none;background:rgba(111,182,255,.08)}
+ol.sum{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.sum li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+ol.sum li:last-child{border-bottom:0}
+ol.sum li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(160deg,var(--blue2),var(--navy2));color:#fff;font-weight:900;font-size:14px}
+ol.sum b{color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px)}
+.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,2.4vw,32px);align-items:start}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;margin:6px 0 12px}
+th{text-align:left;font-size:13px;font-weight:700;color:#fff;background:var(--navy2);padding:10px 12px}
+th:first-child{border-radius:10px 0 0 0}
+th:last-child{border-radius:0 10px 0 0}
+td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--pale) 55%,transparent)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.me td{color:var(--blue2);font-weight:700}
+.grpt{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap;background:var(--pale);color:var(--muted)}
+.grpt.a{background:linear-gradient(160deg,var(--blue2),var(--navy2));color:#fff}
+.small{font-size:13px;color:var(--muted)}
+.box{background:var(--pale);border-radius:14px;padding:18px 20px}
+.box.navy{background:linear-gradient(165deg,#13226b,#0b1650);color:#e8eeff}
+.box.navy .small{color:#b6c6ee}
+.chart{background:var(--slide);border:1px solid var(--line);border-radius:14px;padding:16px clamp(12px,2vw,20px) 12px}
+.chart .note{font-size:13px;color:var(--muted);margin:0 0 6px}
+.gl{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--navy2);border-radius:999px;padding:2px 12px;margin:12px 0 4px}
+.gl.a{background:var(--blue2)}
+.pr{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;align-items:center;gap:10px;height:28px}
+.pr .nm{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr .v{font-size:13px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.trk{position:relative;height:100%}
+.trk i{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.trk::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.dot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--navy2);z-index:1;box-shadow:0 0 0 3px var(--slide)}
+.me .nm,.me .v{color:var(--blue2);font-weight:900}
+.me .dot{background:radial-gradient(circle at 35% 30%,#a9d6ff,#2d6bff 65%);width:18px;height:18px;margin:-9px 0 0 -9px;box-shadow:0 0 0 5px rgba(74,111,224,.18),0 0 16px rgba(74,140,255,.7)}
+.axis{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;gap:10px;margin-top:4px}
+.axis div{position:relative;height:18px}
+.axis span{position:absolute;transform:translateX(-50%);font-size:12px;color:var(--muted);white-space:nowrap}
+.flow{display:flex;gap:0;margin:16px 0 8px}
+.chev{flex:1 1 0;position:relative;padding:14px 18px 14px 30px;color:#fff;text-align:center;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%);margin-left:-8px}
+.chev:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);margin-left:0;padding-left:18px}
+.chev b{display:block;font-size:15px;line-height:1.3}
+.chev span{font-size:12px;opacity:.85}
+.c1{background:#8fb1f5;color:#0b1650}.c2{background:#6d93ec}.c3{background:#4a73df}.c4{background:#3557c4}.c5{background:#22399a}.c6{background:#0b1650}
+.mbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));font-size:13px;color:var(--muted)}
+.mbar div{grid-column:2 / span 3;border-top:2px dashed var(--blue2);padding-top:6px;text-align:center;margin:0 10px}
+ol.nums{list-style:none;padding:0;margin:0;counter-reset:n}
+ol.nums li{counter-increment:n;position:relative;padding:0 0 12px 36px}
+ol.nums li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:1px;font-weight:900;font-size:14px;color:var(--blue2)}
+.box.navy ol.nums li::before{color:var(--sky)}
+.hd{display:flex;align-items:center;gap:10px;margin:-18px -20px 14px;padding:12px 20px;border-radius:14px 14px 0 0;background:var(--navy2);color:#fff;font-weight:700}
+.hd.b{background:var(--blue2)}
+.risk{border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px}
+.risk h3{margin:0;padding:10px 16px;background:var(--pale2);font-size:15px}
+.risk div{padding:12px 16px;font-size:15px}
+.stairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;margin:16px 0 8px}
+.st{border-radius:14px;padding:18px;color:#fff;box-shadow:0 8px 20px rgba(15,30,90,.12)}
+.st h3{font-size:17px;margin-bottom:4px}
+.st .who{font-size:12px;font-weight:700;opacity:.8;margin-bottom:6px;display:block}
+.st p{font-size:14px;margin:0 0 8px}
+.st .ev{font-size:13px;border-top:1px solid rgba(255,255,255,.25);padding-top:8px;opacity:.92}
+.s1{background:linear-gradient(170deg,#9bb9f6,#6f95ec);color:#0b1650;min-height:220px}
+.s2{background:linear-gradient(170deg,#4a73df,#2a4cb8);min-height:262px}
+.s3{background:linear-gradient(170deg,#1a2e86,#0b1650);min-height:304px}
+.road{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;padding-top:30px}
+.road::before{content:'';position:absolute;left:0;right:22px;top:12px;height:10px;border-radius:5px;background:linear-gradient(90deg,#9bb9f6,#2d4bb4 60%,#0b1650)}
+.road::after{content:'';position:absolute;right:0;top:3px;border-left:26px solid #0b1650;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.stp{background:var(--slide);border:1px solid var(--line);border-radius:14px;padding:16px 18px;position:relative}
+.stp .k{display:inline-block;font-size:12px;font-weight:900;color:#fff;background:var(--navy2);border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.check{list-style:none;padding:0;margin:0}
+.check li{padding-left:28px;position:relative;margin-bottom:8px;font-size:15px}
+.check li::before{content:'';position:absolute;left:0;top:5px;width:16px;height:16px;border:2px solid var(--blue2);border-radius:4px}
+.src{font-size:14px;padding-left:1.2em}
+.src li{margin-bottom:6px;overflow-wrap:anywhere}
+.disc{font-size:13px;color:var(--muted);margin-top:4px}
+footer{max-width:1180px;margin:0 auto;padding:10px max(3vw,16px) 40px;font-size:13px;color:var(--muted)}
+@media(max-width:900px){.cover .in{grid-template-columns:minmax(0,1fr);min-height:0}.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}.bd{position:static;width:auto!important;height:auto!important;aspect-ratio:1;max-width:130px}.row2,.split,.two{grid-template-columns:minmax(0,1fr)}.row2{margin-top:-24px}}
+@media(max-width:600px){.badges{grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center}.bd{width:128px!important}.bd b{font-size:18px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;white-space:normal;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--muted);font-size:12px;padding-top:2px}.stack td:empty{display:none}.pr,.axis{grid-template-columns:7.2em minmax(0,1fr) 3.6em;gap:8px}.pr .nm{font-size:13px}.flow{flex-direction:column;gap:6px}.chev,.chev:first-child{clip-path:none;margin-left:0;border-radius:10px;padding:10px 14px}.mbar{display:none}.stairs,.road{grid-template-columns:minmax(0,1fr)}.st{min-height:0!important}.road::before,.road::after{display:none}.road{padding-top:0}}
+@media(prefers-reduced-motion:no-preference){.glow{animation:rise 3.2s ease-out both}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="cover">
+  <svg class="scene" id="scene" aria-hidden="true"></svg>
+  <div class="in">
+    <div>
+      <div class="brand"><i></i>돈버튼 MONEY BUTTON</div>
+      <h1>돈버튼 기획 &amp; 경쟁사 분석<span>확인한 강사 퍼널형 채널 중 가장 작고, 조회수는 1시간 영상이 이끌고 있습니다</span></h1>
+      <p class="note">2026년 11월 29일에 직접 열어 확인한 내용만 사실로 적었고, 판단과 제안은 따로 표시했습니다.</p>
+      <span class="date">2026. 11. 29 · 1단계 보고</span>
+    </div>
+    <div class="badges">
+      <div class="bd b1"><div><small>구독자</small><b>1,660명</b><small>첫 영상 약 3주 전</small></div></div>
+      <div class="bd b2"><div><small>업로드</small><b>5편</b></div></div>
+      <div class="bd b3"><div><small>최고 조회수</small><b>22,184회</b></div></div>
+      <div class="bd b4"><div><small>비교 채널</small><b>12곳</b></div></div>
+    </div>
+  </div>
+</header>
+
+<main class="desk">
+  <div class="row2">
+    <nav class="slide dark toc" aria-label="목차">
+      <h2>Contents</h2><div class="rule"></div>
+      <ol>
+        <li><a href="#summary">핵심 요약</a></li>
+        <li><a href="#status">돈버튼 현황 진단</a></li>
+        <li><a href="#map">경쟁 채널 지도</a></li>
+        <li><a href="#learn">배울 점과 빈틈</a></li>
+        <li><a href="#risk">리스크: 규제와 여론</a></li>
+        <li><a href="#position">포지셔닝 제안</a></li>
+        <li><a href="#content">콘텐츠 기획</a></li>
+        <li><a href="#revenue">수익 모델</a></li>
+        <li><a href="#next">다음 단계</a></li>
+      </ol>
+    </nav>
+    <section class="slide" id="summary">
+      <div class="top"><span class="lab">핵심 요약</span><span class="pg">MONEY BUTTON <b>01</b></span></div>
+      <h2>같은 방식의 채널이 이미 있고, <span class="hl">검증과 성과 리포트</span>로 차별화합니다</h2>
+      <ol class="sum">
+        <li><div><b>경쟁 구도.</b> 머니로드(22.7만)·사는 게 머니(18.8만)·부업하는부부(4.82만)·뉴머니(3.05만)의 최근 영상 설명란에서 무료특강·무료자료 신청 링크를 확인했습니다. 사주왕 김해준 대표는 머니로드와 뉴머니 양쪽에 공동 업로드로 출연했습니다.</div></li>
+        <li><div><b>영상 길이.</b> 머니로드 최근 12편은 15~43분, 뉴머니 최근 12편은 13~28분입니다. 돈버튼은 5편 중 2편이 1시간이고, 이 2편이 조회수 1·2위입니다.</div></li>
+        <li><div><b>광고 표기.</b> 돈버튼 2편과 경쟁 채널 6편의 플레이어 데이터에 유튜브 '유료 프로모션 포함' 표시 항목이 없었습니다. 강사에게 대가를 받는 영상이라면 공정위 지침상 경제적 이해관계 표시가 필요합니다.</div></li>
+        <li><div><b>시장 분위기.</b> 고액 온라인 부업 강의 피해구제 신청이 2024년 11건에서 2025년 42건으로 늘었고(소비자원 집계, 2026-02-18 보도), KBS 추적60분은 돈 주고 만든 '성공 강사 인터뷰' 증언을 방송했습니다(2026-02-06).</div></li>
+        <li><div><span class="tagj">제안</span>강사 검증 기준과 성과 리포트로 차별화하고, 제작비 + 성과 수수료로 과금합니다. 영업은 이미 다른 채널에 출연한 강사부터 시작합니다.</div></li>
+      </ol>
+    </section>
+  </div>
+
+  <section class="slide" id="status">
+    <div class="top"><span class="lab">돈버튼 현황 진단</span><span class="pg">MONEY BUTTON <b>02</b></span></div>
+    <h2>퍼널은 갖춰져 있고, <span class="hl">숫자와 기준</span>이 비어 있습니다</h2>
+    <p class="lead">첫 영상이 약 3주 전에 올라왔고, 구독자 1,660명·영상 5편입니다. 조회수 1·2위가 모두 <b>1시간짜리 영상</b>입니다(표본 5편).</p>
+    <div class="split">
+      <table class="stack">
+        <thead><tr><th>업로드</th><th>영상(요약)</th><th class="n">길이</th><th class="n">조회수</th></tr></thead>
+        <tbody>
+          <tr><td>6일 전</td><td>일본 브랜드 구매대행</td><td class="n">1:01:01</td><td class="n">14,207</td></tr>
+          <tr><td>10일 전</td><td>학원원장 '클릭 부업' 4,800만원</td><td class="n">20:14</td><td class="n">약 4,400</td></tr>
+          <tr><td>10일 전</td><td>청담동 미용실 → 틈새시장 월 8천</td><td class="n">22:29</td><td class="n">약 3,200</td></tr>
+          <tr><td>3주 전</td><td>'아파트 샀어요' 왕초보 부업</td><td class="n">25:50</td><td class="n">약 6,000</td></tr>
+          <tr><td>11월 5일</td><td>빚 1억 99년생 쿠팡 틈새상품 (빌리브로 공동)</td><td class="n">1:02:29</td><td class="n">22,184</td></tr>
+        </tbody>
+      </table>
+      <div class="box">
+        <div class="hd">대표님 기획안 평가 <span class="tagj" style="margin-left:auto">판단</span></div>
+        <p style="font-size:15px">사업 구조(섭외 → 제작 → 유입 → 전환)가 명확하고, '강의 판매 중심'이라는 방향이 강사의 언어로 쓰여 있습니다. 빠진 것은 네 가지입니다.</p>
+        <ol class="nums" style="font-size:15px">
+          <li><b>숫자:</b> 가격, 영상당 무료강의 신청 수 같은 성과 지표</li>
+          <li><b>검증:</b> 어떤 강사를 받고 거절하는지에 대한 기준</li>
+          <li><b>컴플라이언스:</b> 유료광고 표기, 수익 비보장 고지 정책</li>
+          <li><b>차별점:</b> 콘텐츠 분야가 머니로드·뉴머니와 많이 겹침(두 채널 최근 영상 제목 기준)</li>
+        </ol>
+      </div>
+    </div>
+    <h3 style="margin-top:10px">현재 퍼널 <span class="small">11/5 영상 설명란 기준</span></h3>
+    <div class="flow">
+      <div class="chev c1"><b>영상 시청</b><span>롱폼 1시간</span></div>
+      <div class="chev c2"><b>댓글 키워드</b><span>참여 신호</span></div>
+      <div class="chev c3"><b>단톡방 입장</b><span>bit.ly 링크</span></div>
+      <div class="chev c4"><b>무료 라이브</b><span>세미나</span></div>
+      <div class="chev c5"><b>자료 제공</b><span>160쪽 전자책 등</span></div>
+      <div class="chev c6"><b>유료강의</b><span>강사 매출</span></div>
+    </div>
+    <div class="mbar"><div>제안: 성과 리포트로 측정할 구간 · 댓글 · 입장 · 참석 수</div></div>
+  </section>
+
+  <section class="slide" id="map">
+    <div class="top"><span class="lab">경쟁 채널 지도</span><span class="pg">MONEY BUTTON <b>03</b></span></div>
+    <h2>직접 연 채널 12곳을 <span class="hl">신청 링크 유무</span>로 나눴습니다</h2>
+    <p class="lead"><b>A. 강사 퍼널형</b>은 최신 영상 설명란에 무료특강·무료자료 신청 링크가 있는 채널, <b>B. 인물 인터뷰형</b>은 그런 링크를 확인하지 못했거나 설명란을 열어보지 않은 인터뷰 채널입니다.</p>
+    <div class="split">
+      <div class="chart" aria-label="경쟁 채널 구독자 규모">
+        <h3 style="margin:0">구독자 규모</h3>
+        <p class="note">로그 눈금 · 한 칸이 10배 · 11/29 유튜브 채널 페이지 기준</p>
+        <div id="plot"></div>
+        <div class="axis" aria-hidden="true"><div></div><div id="ticks"></div><div></div></div>
+      </div>
+      <div class="box navy">
+        <h3>한눈에 보기</h3>
+        <ol class="nums">
+          <li>강사 퍼널형 4곳 중 가장 큰 곳은 머니로드(22.7만)이고, 돈버튼(1,660명)이 가장 작습니다.</li>
+          <li>인물 인터뷰형 상위권은 신사임당(284만)·김작가 TV(273만)입니다.</li>
+          <li>신사임당·김작가 TV·뉴머니·요즘 것들은 채널 소개에 출연 문의 연락처를 공개합니다.</li>
+        </ol>
+        <p class="small" style="margin:0">구독자·영상 수는 유튜브 표시 반올림 값. 분류는 최신 영상 1~2편 설명란 기준이라 채널 전체를 대표하지 않을 수 있습니다.</p>
+      </div>
+    </div>
+    <table class="stack" id="comp" style="margin-top:18px">
+      <thead><tr><th>채널</th><th>구분</th><th class="n">구독자</th><th class="n">영상 수</th><th>확인한 내용</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="slide" id="learn">
+    <div class="top"><span class="lab">배울 점과 빈틈</span><span class="pg">MONEY BUTTON <b>04</b></span></div>
+    <h2>가장 가까운 경쟁자는 <span class="hl">머니로드</span>입니다</h2>
+    <p class="lead">돈버튼과 같은 퍼널로 최근 약 한 달간 12편을 올렸습니다.</p>
+    <div class="two">
+      <div class="box">
+        <div class="hd">배울 점</div>
+        <ol class="nums">
+          <li><b>설명란 템플릿.</b> 머니로드는 첫 줄 신청 링크 → 3단계 신청법 → 특강 일시 → 제공 자료 → 출연자·출연문의 → 수익 비보장 고지 순서입니다. 돈버튼 11/5 영상 설명란에는 출연문의와 수익 비보장 고지가 없었습니다.</li>
+          <li><b>강사와 공동 업로드.</b> 머니로드·뉴머니·돈버튼 모두 유튜브 공동 업로드를 씁니다. 돈버튼 최고 조회수 영상(22,184회)도 빌리브로와 공동 업로드였습니다. 조회수와의 인과관계는 확인하지 않았습니다.</li>
+          <li><b>제목 공식.</b> 따옴표 인용 + 나이·직업 + 금액 + 투입 시간("하루 30분", "월 1억") 형식이 머니로드·뉴머니·돈버튼 최근 제목에 반복됩니다.</li>
+          <li><b>출연 문의 창구 공개.</b> 신사임당·김작가 TV·뉴머니·요즘 것들은 채널 소개에, 휴먼스토리·머니로드는 영상 설명란에 연락처를 둡니다. <span class="tagj">제안</span>돈버튼은 홈페이지 신청 폼으로 받습니다.</li>
+        </ol>
+      </div>
+      <div class="box">
+        <div class="hd b">빈틈</div>
+        <ol class="nums">
+          <li><b>검증·성과 언급 없음 (확인 범위 한정).</b> 제가 연 경쟁 영상 설명란 6개에는 강사 선정 기준이나 강사용 성과 리포트 언급이 없었습니다. 채널 전체를 조사한 것은 아닙니다.</li>
+          <li><b>강사가 여러 채널에 출연.</b> 사주왕 김해준 대표가 머니로드·뉴머니 양쪽에 출연했습니다. <span class="tagj">판단</span>돈버튼도 같은 강사가 비교하는 채널 중 하나가 될 수 있습니다.</li>
+          <li><b>1시간 포맷.</b> 머니로드·뉴머니 최근 영상은 13~43분이었습니다. <span class="tagj">판단</span>돈버튼의 1시간 포맷은 이 두 채널과 구별되는 점입니다.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="risk">
+    <div class="top"><span class="lab">리스크: 규제와 여론</span><span class="pg">MONEY BUTTON <b>05</b></span></div>
+    <h2>규제와 여론을 먼저 관리하는 것이 <span class="hl">곧 영업 포인트</span>입니다</h2>
+    <p class="disc">법률 자문이 아니며, 계약·표기 문구는 전문가 확인을 권합니다.</p>
+    <div class="two" style="margin-top:12px">
+      <div>
+        <div class="risk"><h3>소비자원 피해구제 집계 · 2026-02-18 보도</h3><div>고액 온라인 부업 강의 피해구제 신청은 2021년 1건, 2022년 3건, 2023년 2건, 2024년 11건, 2025년 42건입니다. 89.8%(53건)가 100만~400만원 결제였고, 주제(47건 기준)는 브랜드 홍보 알선 29.8%, 유튜브 채널 수익화 23.4%, SNS 마케팅 19.1%, 쇼핑몰 창업·운영 17.1%, AI 구매대행 6.4% 순입니다.</div></div>
+        <div class="risk"><h3>유튜브 광고발 강의 사기·환불 소송 · 2026년 11월 보도</h3><div>유튜브의 고수익 부업 강의 광고를 보고 239만원을 결제했지만 약속한 정보·상담을 받지 못했고, 강사는 연락이 끊겨 경찰이 사기미수 혐의로 입건했습니다. 267만원 4주 강의 항소심에서는 수강료 절반(133만5천원) 반환 판결이, 다른 사건(서울동부지법, 2025년 9월)에서는 유튜브 창업설명회 홍보 내용이 증거가 돼 803만원 전액 반환 판결이 났습니다.</div></div>
+        <div class="risk"><h3>KBS 추적60분 · 2026-02-06 방송</h3><div>고액 강의 업체 전 직원이 홍보 과정에서 '성공' 강사의 인터뷰도 돈을 주고 제작한다고 증언했습니다. <span class="tagj">판단</span>돈버튼 포맷이 이 의심을 받을 수 있는 자리입니다.</div></div>
+      </div>
+      <div class="box navy">
+        <h3>돈버튼 현재 상태</h3>
+        <p style="font-size:15px">최근 영상 2편의 플레이어 데이터에 '유료 프로모션 포함' 표시 항목이 없었고, 11/5 영상 설명란에 수익 비보장 고지가 없었습니다. 공정위 추천·보증 심사지침은 경제적 대가를 받거나 고용된 상태의 추천·보증에 경제적 이해관계 표시를 요구합니다(2026-06-01 개정 시행, AI 가상인물 표시 의무 추가).</p>
+        <h3 style="margin-top:16px">대응 원칙 <span class="tagj">제안</span></h3>
+        <ol class="nums" style="font-size:15px">
+          <li>유료 협업 영상은 유튜브 유료 프로모션 설정 + 제목·설명란 표기를 기본값으로</li>
+          <li>설명란 끝에 수익 비보장 고지</li>
+          <li>강사 검증 체크리스트: 사업자등록, 수익 증빙, 유료강의 가격과 환불 규정, 수강생 후기 출처</li>
+          <li>피해 다발 주제(브랜드 홍보 알선, 유튜브 수익화)와 고액 백엔드 강의는 별도 심사</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="position">
+    <div class="top"><span class="lab">포지셔닝 제안</span><span class="pg">MONEY BUTTON <b>06</b></span></div>
+    <h2><span class="tagj" style="vertical-align:middle">제안</span> 검증된 강사만, <span class="hl">화면으로 증명하는</span> 1시간 실전 부업 채널</h2>
+    <p class="lead">대표님 슬로건(강사의 전문성을 콘텐츠로, 콘텐츠를 수강생으로)은 강사용으로 그대로 쓰고, 시청자용 약속을 하나 더 둡니다. 구독자 수로 머니로드(22.7만)와 정면 대결하지 않고 <b>안심하고 맡길 수 있는 채널</b>이라는 다른 기준으로 영업합니다.</p>
+    <div class="stairs">
+      <div class="st s1"><span class="who">시청자</span><h3>따라 할 수 있는 실전</h3><p>비용·실패 사례까지 말함</p><div class="ev">실제 화면 시연, 수익 증빙 캡처, '이런 분은 하지 마세요' 코너</div></div>
+      <div class="st s2"><span class="who">강사</span><h3>신청자 확보 + 신뢰도 상승</h3><p>무료강의 신청으로 연결</p><div class="ev">영상별 성과 리포트(조회수, 댓글 키워드, 단톡방 입장, 라이브 참석)</div></div>
+      <div class="st s3"><span class="who">플랫폼·교육업체</span><h3>소속 강사를 안전하게 노출</h3><p>표기·고지 준수</p><div class="ev">검증 기준 공개, 광고 표기·수익 비보장 고지 준수</div></div>
+    </div>
+  </section>
+
+  <section class="slide" id="content">
+    <div class="top"><span class="lab">콘텐츠 기획</span><span class="pg">MONEY BUTTON <b>07</b></span></div>
+    <h2><span class="tagj" style="vertical-align:middle">제안</span> 롱폼 주 2편, 쇼츠로 유입, <span class="hl">월 1편은 광고 없는 신뢰 콘텐츠</span></h2>
+    <div class="split" style="margin-top:12px">
+      <div>
+        <table class="stack">
+          <thead><tr><th>포맷</th><th>길이·주기</th><th>역할</th></tr></thead>
+          <tbody>
+            <tr><td><b>실전 시연 롱폼</b><br><span class="small">강사 1명, 현장 방문</span></td><td>50~60분 · 주 2편 목표</td><td>매출 상품. 무료강의 신청으로 연결</td></tr>
+            <tr><td><b>롱폼 클립 쇼츠</b></td><td>1분 이내 · 롱폼 1편당 3~5개</td><td>롱폼·강사 추가 노출, 패키지 옵션</td></tr>
+            <tr><td><b>신뢰 콘텐츠</b><br><span class="small">강의 고르는 법, 피해 사례, 환불 규정 체크</span></td><td>15~20분 · 월 1편</td><td>비광고. 검색 유입 + 채널 신뢰</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:15px"><b>주제 우선순위.</b> 구매대행·위탁판매·쿠팡/스마트스토어처럼 실물 거래가 있어 화면으로 증명하기 쉬운 분야부터 합니다. 피해 다발 분야는 검증 후 제한적으로 다룹니다.</p>
+        <p style="font-size:15px"><b>제목·썸네일.</b> 현재 공식을 유지하되 금액은 증빙 가능한 숫자만 씁니다. '누구나', '무조건', '보장'은 피합니다.</p>
+      </div>
+      <div class="box navy">
+        <h3>롱폼 구성 틀 (1시간)</h3>
+        <ol class="nums" style="font-size:15px">
+          <li><b>0~3분</b> 결과와 증빙(매출 화면), 이 영상으로 배울 것</li>
+          <li><b>3~15분</b> 강사 스토리와 실패 경험</li>
+          <li><b>15~45분</b> 화면 시연: 준비 → 상품·수요 찾기 → 마진 계산 → 등록</li>
+          <li><b>45~55분</b> 비용·리스크·이런 분은 하지 마세요</li>
+          <li><b>마지막</b> 무료 자료·라이브 안내, 유료광고·수익 비보장 고지</li>
+        </ol>
+        <p class="small" style="margin:0">영상별 추적 지표: 조회수, 댓글 키워드 수, 단톡방 입장 수, 라이브 참석 수, 유료 전환 수(강사와 공유). 이 숫자가 곧 영업 자료가 됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="revenue">
+    <div class="top"><span class="lab">수익 모델</span><span class="pg">MONEY BUTTON <b>08</b></span></div>
+    <h2><span class="tagj" style="vertical-align:middle">제안</span> 제작비로 원가를 지키고, <span class="hl">성과 수수료</span>로 반론을 막습니다</h2>
+    <p class="lead">고정비는 채널이 작아도 원가를 지키고, 수수료는 "구독자 1천명 채널에 왜 돈을 내냐"는 반론을 막아줍니다.</p>
+    <div>
+      <table class="stack">
+        <thead><tr><th>수익원</th><th>방식</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td><b>제작·노출비</b></td><td>롱폼 1편당 고정 금액(기획·촬영·편집·썸네일·발행)</td><td>주 수익. 초기 3~5명은 런칭 단가</td></tr>
+          <tr><td><b>성과 수수료</b></td><td>추적 링크 기준 유료강의 매출의 일정 비율, 또는 무료강의 신청 1건당</td><td>단톡방·신청 링크를 돈버튼이 관리해야 측정 가능. 운영 주체가 강사마다 다르므로, 돈버튼 운영이면 수수료형, 강사 운영이면 고정비형 + 신청·입장 수 공유 조건 (제안)</td></tr>
+          <tr><td><b>옵션</b></td><td>쇼츠 추가, 공동 업로드, 라이브 공동 진행, 광고 집행 대행</td><td>객단가 상승</td></tr>
+          <tr><td><b>애드센스·멤버십</b></td><td>조회수 수익</td><td>보조 수익</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <div class="stairs" style="margin-top:4px">
+          <div class="st s1" style="min-height:170px"><span class="who">패키지 1</span><h3>베이직</h3><p>롱폼 1편 + 설명란·고정 댓글 퍼널 세팅</p></div>
+          <div class="st s2" style="min-height:210px"><span class="who">패키지 2</span><h3>스탠다드</h3><p>베이직 + 쇼츠 3개 + 공동 업로드 + 성과 리포트</p></div>
+          <div class="st s3" style="min-height:250px"><span class="who">패키지 3</span><h3>파트너</h3><p>스탠다드 + 무료 라이브 공동 진행 + 성과 수수료(고정비 인하)</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="small" style="margin-top:12px">가격 참고점: 헤럴드경제(2023-11-26)는 인기 유튜브 채널의 연예인 출연비가 통상 3천만~5천만원이라고 보도했고, 당근 구인 공고(게시자 '패시브인컴')는 인터뷰 채널 출연을 '유료 광고비로 진행할 경우 견적 300~1000만원의 효과'라고 썼습니다. 둘 다 돈버튼 규모의 가격 근거로는 약하므로, 실제 단가는 제작 원가와 첫 영상들의 신청자 수를 확인한 뒤 정합니다.</p>
+  </section>
+
+  <section class="slide" id="next">
+    <div class="top"><span class="lab">다음 단계</span><span class="pg">MONEY BUTTON <b>09</b></span></div>
+    <h2>대표님 확인 세 가지가 <span class="hl">가격과 제안서</span>를 채웁니다</h2>
+    <div class="road">
+      <div class="stp"><span class="k">STEP 1</span><h3>대표님 확인</h3>
+        <ul class="check">
+          <li>현재 출연 강사에게 비용을 받는지, 받는다면 금액과 조건</li>
+          <li>영상 1편 제작 원가(인력·촬영일·편집 시간)</li>
+          <li>기존 5편의 댓글 키워드 수, 단톡방 입장 수, 라이브 참석 수</li>
+          <li>유료 협업 영상에 유료 프로모션 표기와 수익 비보장 고지 추가</li>
+        </ul>
+      </div>
+      <div class="stp"><span class="k">STEP 2</span><h3>영업 전략</h3><p style="font-size:15px;margin:0">타깃 리스트(다른 인터뷰 채널 출연 강사, 강의 플랫폼의 부업·창업 강사, 전자책 상위 판매자, 강사 육성 교육업체), 접근 채널별 메시지, 제안서 1장.</p></div>
+      <div class="stp"><span class="k">STEP 3</span><h3>홈페이지</h3><p style="font-size:15px;margin:0">강사 협업 신청 폼(분야, 유료강의 가격대, 무료강의 유무, 수익 증빙 가능 여부), 시청자 사연 신청 폼, 포트폴리오(영상 + 성과), 공개된 강사 검증 기준.</p></div>
+    </div>
+  </section>
+
+  <section class="slide" id="sources">
+    <div class="top"><span class="lab">출처</span><span class="pg">MONEY BUTTON <b>10</b></span></div>
+    <p class="small">모두 2026-11-29에 직접 열어 확인한 페이지입니다.</p>
+    <ul class="src">
+      <li><a href="https://www.youtube.com/@moneybutton-e8s">돈버튼 채널</a> · <a href="https://www.youtube.com/watch?v=HoujkvsAZtI">빌리브로 공동 영상</a> · <a href="https://www.youtube.com/watch?v=9onPH6Age48">일본 구매대행 영상</a></li>
+      <li><a href="https://www.youtube.com/watch?v=7QO7Nem0TxY">머니로드 사주왕 김해준 편</a> · <a href="https://www.youtube.com/watch?v=AcT7--HOlW0">머니로드 과일남 편</a> · <a href="https://www.youtube.com/watch?v=UbwFuSLv8FQ">뉴머니 코스트코 리셀 편</a></li>
+      <li><a href="https://www.youtube.com/watch?v=Jkcx2D-JPQI">사는 게 머니 당근 편</a> · <a href="https://www.youtube.com/watch?v=cypKTTnkWdk">부업하는부부 마블쇼츠 편</a> · <a href="https://www.youtube.com/watch?v=iJSO3EA0R6g">휴먼스토리 액정필름 편</a> · <a href="https://www.youtube.com/watch?v=9NheK_MplyE">요즘 것들 최신 영상</a></li>
+      <li>채널 구독자·영상 수: 경쟁 채널 표의 채널명 링크(유튜브 채널 페이지)</li>
+      <li><a href="https://www.mdtoday.co.kr/news/view/1065595245063274">메디컬투데이: 고액 온라인 부업 강의 피해 (2026-02-18)</a></li>
+      <li><a href="https://www.fnnews.com/news/202611240724598382">파이낸셜뉴스: 239만원 강의 사기 (2026-11-24)</a> · <a href="https://www.fnnews.com/news/202611251102577736">파이낸셜뉴스: 성공팔이 강의 환불 소송 (2026-11-25)</a></li>
+      <li><a href="https://www.youtube.com/watch?v=v4q3fuOlJRA">KBS 추적60분: 돈으로 '성공'을 조작하는 일부 고액 강의들 (2026-02-06 방송)</a></li>
+      <li><a href="https://www.lawsection.ai.kr/briefings/7484">공정위 추천·보증 심사지침 개정 (2026-06-01 시행)</a></li>
+      <li><a href="https://biz.heraldcorp.com/article/3267939">헤럴드경제: 유튜브 출연비 (2023-11-26)</a> · <a href="https://jobs.daangn.com/job-posts/u5dcq2j26uv2">당근 구인 공고: 유튜브 직업채널 인터뷰</a></li>
+    </ul>
+  </section>
+</main>
+<footer>돈버튼 MONEY BUTTON · 기획 &amp; 경쟁사 분석 1단계 · 2026-11-29</footer>
+
+<script>
+{
+  const C = [
+    {n:'돈버튼', g:'A', s:1660, v:'5', f:'5편 중 1시간 영상 2편. 댓글 → 단톡방 → 무료 라이브 퍼널(11/5 영상 설명란)', u:'https://www.youtube.com/@moneybutton-e8s', me:true},
+    {n:'머니로드 - 돈 길치 가이드', short:'머니로드', g:'A', s:227000, v:'227', f:'최근 12편 15~43분. 설명란 첫 줄 무료특강 신청 링크, 단톡방, 수익 비보장 고지, 출연문의 이메일', u:'https://www.youtube.com/@%EB%A8%B8%EB%8B%88%EB%A1%9C%EB%93%9C'},
+    {n:'사는 게 머니', g:'A', s:188000, v:'13', f:'최신 영상 설명란에 무료자료 신청 링크. 최신 업로드 1개월 전', u:'https://www.youtube.com/channel/UCXa2557vQIHgOSpuxuhfE4w'},
+    {n:'부업하는부부', g:'A', s:48200, v:'62', f:'최신 영상 설명란에 자체 무료특강 신청 링크. 최신 업로드 5개월 전', u:'https://www.youtube.com/channel/UCssMAfwEpQF0GZ8V0a57vuQ'},
+    {n:'뉴머니', g:'A', s:30500, v:'137', f:'최근 12편 13~28분. 강사 공동 업로드(냐미쌤, 사주왕 김해준), 설명란 무료특강 신청 링크, 채널 소개에 출연 신청·광고 제안 이메일', u:'https://www.youtube.com/@newmoney_story'},
+    {n:'신사임당', g:'B', s:2840000, v:'1.4만', f:'채널 소개에 출연신청·제휴·광고 문의 이메일', u:'https://www.youtube.com/@ch%EC%8B%A0%EC%82%AC%EC%9E%84%EB%8B%B9'},
+    {n:'김작가 TV', g:'B', s:2730000, v:'7천', f:'채널 소개에 출연 신청/제휴 문의 이메일', u:'https://www.youtube.com/channel/UCvil4OAt-zShzkKHsg9EQAw'},
+    {n:'휴먼스토리', g:'B', s:1270000, v:'774', f:'최근 10편 18분~1시간 10분. 설명란에 출연문의 이메일, 카페24 드랍쉬핑 가입 링크, 멤버십·네이버 카페', u:'https://www.youtube.com/@youtubehumanstory'},
+    {n:'부티플 - 부의 배수를 높여라', short:'부티플', g:'B', s:1210000, v:'5.7천', f:'구독자·영상 수만 확인', u:'https://www.youtube.com/@money-multiple'},
+    {n:'직업의모든것', g:'B', s:1060000, v:'1.1천', f:'구독자·영상 수만 확인', u:'https://www.youtube.com/channel/UCIueALBHAyPPU7e7C2zVYRQ'},
+    {n:'30대 자영업자 이야기', short:'30대 자영업자', g:'B', s:586000, v:'465', f:'구독자·영상 수만 확인', u:'https://www.youtube.com/@stories30'},
+    {n:'일터뷰', g:'B', s:497000, v:'2.2천', f:'구독자·영상 수만 확인', u:'https://www.youtube.com/channel/UCc666E6MZ5NEzWnRs_JFifA'},
+    {n:'요즘 것들의 돈버는 이야기', short:'요즘 것들의…', g:'B', s:147000, v:'175', f:'최신 영상(인물 인터뷰) 설명란에 신청 링크 없음. 채널 소개에 출연 문의 이메일', u:'https://www.youtube.com/channel/UC0nurP_anZMgJ_uhLICP8cA'}
+  ];
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = s => s >= 10000 ? (s / 10000).toLocaleString('ko-KR', {maximumFractionDigits: 2}) + '만' : s.toLocaleString('ko-KR');
+  const LO = 3, HI = Math.log10(5e6);
+  const pos = s => ((Math.log10(s) - LO) / (HI - LO) * 100).toFixed(2);
+  const ticks = [[1e3,'1천'],[1e4,'1만'],[1e5,'10만'],[1e6,'100만']];
+  const grid = ticks.map(t => `<i style="left:${pos(t[0])}%"></i>`).join('');
+  const rows = g => C.filter(c => c.g === g).sort((a, b) => b.s - a.s).map(c =>
+    `<div class="pr${c.me ? ' me' : ''}"><span class="nm" title="${esc(c.n)}">${esc(c.short || c.n)}</span><span class="trk">${grid}<span class="dot" style="left:${pos(c.s)}%"></span></span><span class="v">${fmt(c.s)}</span></div>`).join('');
+  document.getElementById('plot').innerHTML = `<span class="gl">B. 인물 인터뷰형</span>${rows('B')}<span class="gl a">A. 강사 퍼널형 · 설명란에 신청 링크 확인</span>${rows('A')}`;
+  document.getElementById('ticks').innerHTML = ticks.map(t => `<span style="left:${pos(t[0])}%">${t[1]}</span>`).join('');
+  const order = [...C].sort((a, b) => a.g.localeCompare(b.g) || b.s - a.s);
+  document.querySelector('#comp tbody').innerHTML = order.map(c =>
+    `<tr${c.me ? ' class="me"' : ''}><td><a href="${esc(c.u)}">${esc(c.n)}</a></td><td><span class="grpt${c.g === 'A' ? ' a' : ''}">${c.g === 'A' ? 'A 퍼널형' : 'B 인터뷰형'}</span></td><td class="n">${fmt(c.s)}</td><td class="n">${esc(c.v)}</td><td>${esc(c.f)}</td></tr>`).join('');
+
+  const svg = document.getElementById('scene');
+  const draw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight;
+    if (!W || !H) return;
+    let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const vx = W * 0.62, hz = H * 0.58;
+    let g = '<defs><linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6fb6ff" stop-opacity="0"/><stop offset=".7" stop-color="#8fd0ff" stop-opacity=".75"/><stop offset="1" stop-color="#ffffff" stop-opacity="1"/></linearGradient><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb4ff" stop-opacity="0"/><stop offset="1" stop-color="#7fb4ff" stop-opacity=".45"/></linearGradient></defs>';
+    g += '<g stroke="url(#fade)" stroke-width="1" fill="none">';
+    for (let i = -14; i <= 14; i++) g += `<line x1="${vx + i * 18}" y1="${hz}" x2="${vx + i * W * 0.11}" y2="${H}"/>`;
+    for (let k = 1; k <= 9; k++) { const y = hz + (H - hz) * (k / 9) ** 1.8; g += `<line x1="0" y1="${y}" x2="${W}" y2="${y}"/>`; }
+    g += '</g><g class="glow">';
+    for (let i = 0; i < 34; i++) {
+      const x = W * (0.3 + rnd() * 0.7), base = hz + (H - hz) * (0.3 + rnd() * 0.7), h = 40 + rnd() * (base - 40) * 0.8;
+      const w = rnd() < 0.25 ? 2 : 1;
+      g += `<line x1="${x}" y1="${base}" x2="${x}" y2="${base - h}" stroke="url(#lg)" stroke-width="${w}"/><circle cx="${x}" cy="${base - h}" r="${w + 0.8}" fill="#e8f4ff"/>`;
+    }
+    for (let i = 0; i < 60; i++) g += `<circle cx="${rnd() * W}" cy="${rnd() * H * 0.9}" r="${rnd() * 1.2 + 0.3}" fill="#9fc8ff" opacity="${(0.2 + rnd() * 0.5).toFixed(2)}"/>`;
+    g += '</g>';
+    svg.innerHTML = g;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(svg);
+}
+</script>
+</body>
+</html>
